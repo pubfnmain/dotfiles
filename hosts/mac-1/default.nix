@@ -24,7 +24,7 @@
   homebrew = {
     enable = true;
     # telegram is the native macOS client, not the Qt telegram-desktop pc-1 gets from nixpkgs
-    casks = [ "affinity" "telegram" "ungoogled-chromium" ];
+    casks = [ "affinity" "steam" "telegram" "ungoogled-chromium" ];
   };
 
   users.users.${username}.home = "/Users/${username}";
