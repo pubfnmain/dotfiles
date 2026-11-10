@@ -1,16 +1,35 @@
 { pkgs, username, ... }: {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [ ./hardware-configuration.nix ./minecraft ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "pc-1";
+  time.timeZone = "Asia/Bishkek";
   # iwd only handles wifi auth, dhcpcd (NixOS default) still assigns addresses
   networking.wireless.iwd.enable = true;
 
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    # Linux defaults to ignoring subnet routes (macOS accepts them); split-DNS server 192.168.1.201
+    # sits behind debian-208's 192.168.1.0/24 route, so without this *.ipc lookups go out wlan0 and die
+    extraSetFlags = [ "--accept-routes" ];
+    # loosens rp_filter so replies arriving over tailscale0 for subnet routes aren't dropped
+    useRoutingFeatures = "client";
+  };
   services.openssh.enable = true;
 
+  # proprietary userspace on the open kernel modules (required for this Blackwell card);
+  # replaces nouveau, which has no HDMI 2.1 FRL and caps the Dell at 4K 60 Hz
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics.enable = true;
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+  };
+
+  # TUI login on tty1; lists the niri session that programs.niri registers
+  services.displayManager.ly.enable = true;
   programs.niri.enable = true;
   # niri has no font option, its UI text is hardcoded to "sans 14px"; --replace-fail flags upstream changes on bump
   programs.niri.package = pkgs.niri.overrideAttrs (old: {
@@ -20,7 +39,14 @@
     '';
   });
   # chromium/electron wrappers in nixpkgs switch to native Wayland when this is set
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    __GL_THREADED_OPTIMIZATIONS = "0";
+  };
+
+  programs.steam.enable = true;
+  # steam's client is X11-only; niri starts xwayland-satellite on demand when it's on PATH
+  environment.systemPackages = [ pkgs.xwayland-satellite ];
 
   # Google as default search; recommended (not managed) so it stays changeable in settings
   programs.chromium = {

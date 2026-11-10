@@ -69,13 +69,19 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
+// Keep in sync with home.pointerCursor in home.nix.
+cursor {
+    xcursor-theme "capitaine-cursors"
+    xcursor-size 36
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
-// Remember to uncomment the node by removing "/-"!
-/-output "eDP-1" {
+// Dell S2725QS, 27" 4K over HDMI; matched by make/model/serial so it survives a port change
+output "Dell Inc. DELL S2725QS B2ZPT84" {
     // Uncomment this line to disable this output.
     // off
 
@@ -85,10 +91,10 @@ input {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "1920x1080@120.030"
+    mode "3840x2160@120.000"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 2
+    scale 1.5
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
@@ -103,7 +109,7 @@ input {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    position x=1280 y=0
+    position x=0 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -612,6 +618,9 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    // macOS-style: Cmd+Shift+3 whole screen, Cmd+Shift+4 pick an area
+    Mod+Shift+3 { screenshot-screen; }
+    Mod+Shift+4 { screenshot; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here

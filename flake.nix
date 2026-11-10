@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    prismlauncher.url = "github:Diegiwg/PrismLauncher-Cracked";
+    prismlauncher.inputs.nixpkgs.follows = "nixpkgs";
+
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -11,12 +14,16 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     nixvim.url = "github:nix-community/nixvim";
+    nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
     ergo.url = "github:pubfnmain/ergo";
     ergo.inputs.nixpkgs.follows = "nixpkgs";
+
+    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+    nix-minecraft.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, ergo }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, ergo, nix-minecraft, prismlauncher }:
   let
     username = "pubfnmain";
     specialArgs = { inherit self username; };
@@ -26,7 +33,7 @@
       home-manager.useUserPackages = true;
       home-manager.backupFileExtension = "backup";
       # ergo only builds for x86_64-linux, so modules get the flake and pc-1 picks the package
-      home-manager.extraSpecialArgs = { inherit ergo; };
+      home-manager.extraSpecialArgs = { inherit ergo; inherit prismlauncher; };
       home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
       home-manager.users.${username} = import ./home;
     };
@@ -47,6 +54,8 @@
       modules = [
         ./modules/common.nix
         ./hosts/pc-1
+        nix-minecraft.nixosModules.minecraft-servers
+        { nixpkgs.overlays = [ nix-minecraft.overlay ]; }
         home-manager.nixosModules.home-manager
         homeManager
       ];

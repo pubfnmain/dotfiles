@@ -3,6 +3,7 @@
   home.stateVersion = "25.11";
 
   home.packages = with pkgs; [
+    btop
     claude-code
     just
     nodejs
@@ -29,7 +30,7 @@
       window-padding-x = 20;
       window-padding-y = 20;
       focus-follows-mouse = true;
-      font-size = 14;
+      font-size = 12;
       shell-integration = "detect";
       font-family = "Iosevka Extended";
       # Iosevka cv47 picks the lowercase l variant, 8 = tailed-serifed
@@ -71,6 +72,13 @@
       fish_add_path -P "$HOME/.cargo/bin"
       fish_add_path -Pa "$HOME/.pi/agent/bin" "$HOME/.local/bin"
     '';
+    # an empty fish_greeting function suppresses the startup welcome message
+    functions.fish_greeting = "";
+  };
+  # fish hook is on by default once fish is enabled; nix-direnv caches `use flake` shells
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
   programs.gh.enable = true;
   programs.zellij.enable = true;

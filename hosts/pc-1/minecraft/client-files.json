@@ -1,0 +1,1556 @@
+[
+  {
+    "dir": "mods",
+    "name": "ae2-emi-crafting-1.3.1.jar",
+    "hash": "sha256-vewi2gAiLqxv5ifi43le8Ux27KAyWTMIwEuF0hThTqI=",
+    "url": "https://mediafilez.forgecdn.net/files/5160/115/ae2-emi-crafting-1.3.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "AE2-MouseTweaks-Fix-2.0.0+1.20.1+fabric.jar",
+    "hash": "sha256-p7ACExAAd7o/bxE6hfUyariKwl/otzacgmxgYgh0Ifw=",
+    "url": "https://mediafilez.forgecdn.net/files/5086/122/AE2-MouseTweaks-Fix-2.0.0%2B1.20.1%2Bfabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "AmbientSounds_FABRIC_v6.3.11_mc1.20.1.jar",
+    "hash": "sha256-JtkiVtS8QNS8/MUQ7776CPPWfWOwQgHHaJdM1yy9yI8=",
+    "url": "https://mediafilez.forgecdn.net/files/9254/820/AmbientSounds_FABRIC_v6.3.11_mc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "amecs-bundle-1.6.3+mc1.20.jar",
+    "hash": "sha256-6Jo+ef6esHRPuOB1B3TQaSK3+Dcy8HI8rr5KTdyAwTY=",
+    "url": "https://mediafilez.forgecdn.net/files/7806/395/amecs-bundle-1.6.3%2Bmc1.20.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "Animation_Overhaul-fabric-1.20.x-1.3.1.jar",
+    "hash": "sha256-QJe4OeQEQgWuBZRvpoF6qeHsLXsj15UhbxefGT2kW2s=",
+    "url": "https://mediafilez.forgecdn.net/files/5422/339/Animation_Overhaul-fabric-1.20.x-1.3.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "attribute_tooltip_order-1.0.1+1.20.1.jar",
+    "hash": "sha256-CtqEkIThqSQWMy32zXZpqMWJJCBwVfuBQORnFMhOwFE=",
+    "url": "https://mediafilez.forgecdn.net/files/9114/946/attribute_tooltip_order-1.0.1%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "auudio_fabric_1.0.3_MC_1.20.jar",
+    "hash": "sha256-gP17sQ2M+/fAxKzMqvl1Zxj2fJmfhMcgMRsAToqqDzM=",
+    "url": "https://mediafilez.forgecdn.net/files/4581/988/auudio_fabric_1.0.3_MC_1.20.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "BadOptimizations-2.2.3-1.20.1.jar",
+    "hash": "sha256-tjog5vTb8bwUp3FIEHOW+hSAyL3wGoiD4vKmRU5MBzk=",
+    "url": "https://mediafilez.forgecdn.net/files/6673/591/BadOptimizations-2.2.3-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "BetterAdvancements-Fabric-1.20.1-0.4.2.60.jar",
+    "hash": "sha256-aJ1L5ytdOcyS3W7/AcWCSOx4XFV6knnxrMPZIYc3Unk=",
+    "url": "https://mediafilez.forgecdn.net/files/8129/39/BetterAdvancements-Fabric-1.20.1-0.4.2.60.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "betterbeds-1.3.0-1.19.3.jar",
+    "hash": "sha256-q1cSZJ2cnzraY2u8xS5xCZ7cXsZ0p9UvJ/K2H/3M8vQ=",
+    "url": "https://mediafilez.forgecdn.net/files/4369/573/betterbeds-1.3.0-1.19.3.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "BHMenu-Fabric-1.20.1-2.4.2.jar",
+    "hash": "sha256-8ooCGgtDPrWrl6yY3ro1Ro8C72HOyHYYNB8vw6V+xg8=",
+    "url": "https://mediafilez.forgecdn.net/files/7205/249/BHMenu-Fabric-1.20.1-2.4.2.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "blur-3.1.0.jar",
+    "hash": "sha256-uIbdqsexnJ4tueDlMxIQ3MW0h3Q9P52NCK1m6QJ42ec=",
+    "url": "https://mediafilez.forgecdn.net/files/4578/291/blur-3.1.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "Boat-Item-View-Fabric-1.20.1-0.0.5.jar",
+    "hash": "sha256-44+1DMGiZwS6BmLoZRjRxDYQnNZ4jnzANVCbH17BLLo=",
+    "url": "https://mediafilez.forgecdn.net/files/4590/983/Boat-Item-View-Fabric-1.20.1-0.0.5.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "bobby-5.0.1.1.jar",
+    "hash": "sha256-7Bfkwj/5r3BkUzZp0iXZYYLwMiG5fHi+v7q8XC7mdoo=",
+    "url": "https://mediafilez.forgecdn.net/files/8417/437/bobby-5.0.1.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "cat_jam-fabric-mc1.20-1.3.1.jar",
+    "hash": "sha256-8EZw6F2TX/C6ci9IGrCZZRyGkVWQAGPDMGMvgL13x34=",
+    "url": "https://mediafilez.forgecdn.net/files/5917/470/cat_jam-fabric-mc1.20-1.3.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "chat_heads-0.15.7-fabric-1.20.jar",
+    "hash": "sha256-u0Sp7bpKL3lD5iQ0KuItnxBIsj20rDA3pPpreSrwjrk=",
+    "url": "https://mediafilez.forgecdn.net/files/8642/488/chat_heads-0.15.7-fabric-1.20.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "chatanimation-fabric-1.3.5+mc1.20.1.jar",
+    "hash": "sha256-aNObpOMCEULOC4fi4pg+XKCDM/Wz1PNrhoVmkm76u8Q=",
+    "url": "https://mediafilez.forgecdn.net/files/9206/401/chatanimation-fabric-1.3.5%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "cherishedworlds-fabric-6.1.7+1.20.1.jar",
+    "hash": "sha256-wbpS/gBjH3hHWjI/ifCzpIPxWRA3UJfYFeRp1rmEnwA=",
+    "url": "https://mediafilez.forgecdn.net/files/5955/877/cherishedworlds-fabric-6.1.7%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "citresewn-1.2.2+1.20.1.jar",
+    "hash": "sha256-HFu5EqWLMP+r5VSSeQPYv4HyH8ki32uoc/o3y1iB6QM=",
+    "url": "https://mediafilez.forgecdn.net/files/5821/272/citresewn-1.2.2%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "clientfixes-fabric-1.20.1-1.0.jar",
+    "hash": "sha256-MZW4M8jW/OH9Wx2+jsPl68YJOc04p0JekM4V9LiFBnY=",
+    "url": "https://mediafilez.forgecdn.net/files/9060/447/clientfixes-fabric-1.20.1-1.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "colorwheel-fabric-1.3.0+mc1.20.1.jar",
+    "hash": "sha256-UI1otRUoWfCKYhz6rKB56uXUryQWcHtvpAKJEtR1w0I=",
+    "url": "https://mediafilez.forgecdn.net/files/8990/883/colorwheel-fabric-1.3.0%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "colorwheel_patcher-fabric-1.0.5+mc1.20.1.jar",
+    "hash": "sha256-v4bAYAJsa+xworC4Ho5A0aChCbNMrAF9pMvOmyRg2Rg=",
+    "url": "https://mediafilez.forgecdn.net/files/7924/939/colorwheel_patcher-fabric-1.0.5%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "custom_tooltip_api-fabric-5.2.1+1.20.1.jar",
+    "hash": "sha256-2yHaw62CQrzoes6jc9Q28cYl+uP2/xbx4SqA4gp3ZBA=",
+    "url": "https://mediafilez.forgecdn.net/files/9253/275/custom_tooltip_api-fabric-5.2.1%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "distraction_free_recipes-fabric-1.2.1-1.20.1.jar",
+    "hash": "sha256-w7nqLzt0I0CVAGgV9Jrfw8GIaUFDDdcnp4Vgq4kbtm8=",
+    "url": "https://mediafilez.forgecdn.net/files/6110/176/distraction_free_recipes-fabric-1.2.1-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "drb_formatting-1.0.0+1.20.1.jar",
+    "hash": "sha256-shSzhwT7inOxKd+z5XRrVtPxZwW+/4EzBOyHgM9+Hug=",
+    "url": "https://mediafilez.forgecdn.net/files/9062/246/drb_formatting-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "drippyloadingscreen_fabric_3.0.12_MC_1.20.1.jar",
+    "hash": "sha256-OU1/fUEchOD0bkU5PsbKi+zVcD71LDxoccdRBYnrDE8=",
+    "url": "https://mediafilez.forgecdn.net/files/6412/204/drippyloadingscreen_fabric_3.0.12_MC_1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "eating-animation-1.20+1.9.61.jar",
+    "hash": "sha256-/4/hhLMQS5TJ4Q51H1cw07H+wZiUF5dDokRzZ8t1JGM=",
+    "url": "https://mediafilez.forgecdn.net/files/5212/742/eating-animation-1.20%2B1.9.61.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "emicompat-1.1.4.jar",
+    "hash": "sha256-txxq3z6eyDH7rE7931kkIPvQUCHulmQMmQb69oWAQ1w=",
+    "url": "https://mediafilez.forgecdn.net/files/9067/919/emicompat-1.1.4.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "emiffect-fabric-2.1.5+mc1.20.1.jar",
+    "hash": "sha256-Xg7aggDrt+KxJ9kMldgr5ZpId7WynYX0DvFydi0YDsw=",
+    "url": "https://mediafilez.forgecdn.net/files/6840/839/emiffect-fabric-2.1.5%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "emitrades-fabric-1.2.1+mc1.20.1.jar",
+    "hash": "sha256-w/+xgHRG87RNGHA6BGzDDQnj55sdCasbE+3GnDql29I=",
+    "url": "https://mediafilez.forgecdn.net/files/4901/193/emitrades-fabric-1.2.1%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "entity_model_features_1.20.1-fabric-3.0.12.jar",
+    "hash": "sha256-ukILQR8zIQ1hduLy0Undm8S3edx7KmMBZ4NbR6ntcwg=",
+    "url": "https://mediafilez.forgecdn.net/files/7647/254/entity_model_features_1.20.1-fabric-3.0.12.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "entity_texture_features_1.20.1-fabric-7.0.9.jar",
+    "hash": "sha256-00PgDVr9y5w6wGrAI5vRY3lmx79xPOxu31/kdroCB94=",
+    "url": "https://mediafilez.forgecdn.net/files/7623/546/entity_texture_features_1.20.1-fabric-7.0.9.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "entityculling-fabric-1.11.3-mc1.20.1.jar",
+    "hash": "sha256-iUSUKDLpPXF7rEY5wn28f7iDRTACmCMEOT7a07OM0XE=",
+    "url": "https://mediafilez.forgecdn.net/files/9100/266/entityculling-fabric-1.11.3-mc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "Essential_1-5-1_fabric_1-20-1.jar",
+    "hash": "sha256-Q7VG7ZRVfexnRUZB/+IZxIbMzP24iFvrW7w2d43bCls=",
+    "url": "https://mediafilez.forgecdn.net/files/9189/697/Essential_1-5-1_fabric_1-20-1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "EuphoriaPatcher-1.10.5-r5.9.3-fabric.jar",
+    "hash": "sha256-9r5jjWNGLXZQBNCPkSoQXbmB3Gokui3WteIrX6tBZYk=",
+    "url": "https://mediafilez.forgecdn.net/files/8884/683/EuphoriaPatcher-1.10.5-r5.9.3-fabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "fallingleaves-1.15.6+1.20.1.jar",
+    "hash": "sha256-J7LFoqnOvgmv1K3Mw5icQ6bM65Ls5gptrqc1uheBFPA=",
+    "url": "https://mediafilez.forgecdn.net/files/5240/313/fallingleaves-1.15.6%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "fancymenu_fabric_3.7.0_MC_1.20.1.jar",
+    "hash": "sha256-y9m2NdqsWUdf0LfuMCeXgEx+5vkVpcXvB9H1J16KzHo=",
+    "url": "https://mediafilez.forgecdn.net/files/6918/983/fancymenu_fabric_3.7.0_MC_1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ftbquestsfreezefix-fabric-1.0.0-1.20.1.jar",
+    "hash": "sha256-azwR5PKnr2/P1/tY4Nl2wBx1/P7Us69wpMLfuD3iY0g=",
+    "url": "https://mediafilez.forgecdn.net/files/5777/387/ftbquestsfreezefix-fabric-1.0.0-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ftbquesttransl-1.20.1-fabric-1.5.0.jar",
+    "hash": "sha256-ovBI+NPzqTFHfADpawWThBBlv/8Dc1Tb6YqeTaQvk+E=",
+    "url": "https://mediafilez.forgecdn.net/files/9171/632/ftbquesttransl-1.20.1-fabric-1.5.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ftbxemicompat-1.0.3.jar",
+    "hash": "sha256-UzmAlb4YsTZX/Y3waSjklwn0loNEAcA3ajCcZbhNN3M=",
+    "url": "https://mediafilez.forgecdn.net/files/8615/295/ftbxemicompat-1.0.3.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "glfw-x11-fix-1.0.0.jar",
+    "hash": "sha256-dpd9ld95w/ftXQD0n1OqbhA8hEdy1JD1JwrCe8/U/9o=",
+    "url": "https://mediafilez.forgecdn.net/files/8834/0/glfw-x11-fix-1.0.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "gpumemleakfix-fabric-1.20.1-1.8.jar",
+    "hash": "sha256-f4T9V1JTPyzMKtYqdGt+Xhi68vfn8UHhKB2ulOGpqPg=",
+    "url": "https://mediafilez.forgecdn.net/files/4884/979/gpumemleakfix-fabric-1.20.1-1.8.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "Highlighter-1.20.1-fabric-1.1.9.jar",
+    "hash": "sha256-xw5r2ADaJOUPfL6q4b9WzwNgCeNxzBAC5we/qkwBxYg=",
+    "url": "https://mediafilez.forgecdn.net/files/4940/605/Highlighter-1.20.1-fabric-1.1.9.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "htp-citoptimizer-1.0.0.jar",
+    "hash": "sha256-NJgjjEXEfM9dHlItHvQYsM8fnbV+EinQg700DWynSeE=",
+    "url": "https://mediafilez.forgecdn.net/files/7698/170/htp-citoptimizer-1.0.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "icaruswings_transmog_compat-1.0.1.jar",
+    "hash": "sha256-KNaNPcOX74M3WsB4RtHsWCBNquA7n37WSVyMeGWXnFw=",
+    "url": "https://mediafilez.forgecdn.net/files/7924/45/icaruswings_transmog_compat-1.0.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ImmediatelyFast-Fabric-1.5.5+1.20.4.jar",
+    "hash": "sha256-XupCavRnVkYY4Bfo86YvHFxCJKsyoKFyYxPeEwoteD0=",
+    "url": "https://mediafilez.forgecdn.net/files/8348/480/ImmediatelyFast-Fabric-1.5.5%2B1.20.4.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "immersivelanterns-fabric-1.0.6-1.20.1.jar",
+    "hash": "sha256-32FMVoeWw36NlYxNB8V8bNnckqFtGSIOpCdM/hHXtUU=",
+    "url": "https://mediafilez.forgecdn.net/files/6052/949/immersivelanterns-fabric-1.0.6-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "immersivemessages-fabric-1.0.18-1.20.1.jar",
+    "hash": "sha256-OrQB46EA2LvGpuFIP+1bQ45ACCRhQUaIqppIqkG87JU=",
+    "url": "https://mediafilez.forgecdn.net/files/6480/771/immersivemessages-fabric-1.0.18-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "indium-1.0.36+mc1.20.1.jar",
+    "hash": "sha256-hDTQq8iCbiVAwmdB/qRaGrnUj2UHRt4oKzaFD6HQGZk=",
+    "url": "https://mediafilez.forgecdn.net/files/6237/37/indium-1.0.36%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "iris_dimension_switch-1.0.0+1.20.1.jar",
+    "hash": "sha256-DHcjZ5GLBqqrgRsODS53EDM8TcwrqkEg80KnU9hW9dM=",
+    "url": "https://mediafilez.forgecdn.net/files/9062/384/iris_dimension_switch-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "IrisSearch-1.8.3-fabric.jar",
+    "hash": "sha256-GGl0/8bI82aWrn0iFtPwjSz6UQ4Oztp1YocnrqPYLiw=",
+    "url": "https://mediafilez.forgecdn.net/files/9122/540/IrisSearch-1.8.3-fabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ItemBorders-1.20.1-fabric-1.2.2.jar",
+    "hash": "sha256-YD0cNicFmMnbBpvfdpZbzOvUh/xTS77wBV5lN48CK7k=",
+    "url": "https://mediafilez.forgecdn.net/files/5108/408/ItemBorders-1.20.1-fabric-1.2.2.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ItemLocks-Fabric-1.20.1-1.3.13.jar",
+    "hash": "sha256-8/Y1htgmbmlcKl5SboLHOKik5BsvmobRuNG1MamGpnU=",
+    "url": "https://mediafilez.forgecdn.net/files/7892/218/ItemLocks-Fabric-1.20.1-1.3.13.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "jade_prettier_hp-1.0.0+1.20.1.jar",
+    "hash": "sha256-FmOmzWxo1RM3YW4ibJ5BNb9XXYCI1xo9QnUn8XuwtUs=",
+    "url": "https://mediafilez.forgecdn.net/files/9071/663/jade_prettier_hp-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "lambdynamiclights-4.4.0+1.20.1.jar",
+    "hash": "sha256-aeSHTCA0//r3qCKYeyftL07+wRYZ1LvIOkC4BS4yZpk=",
+    "url": "https://mediafilez.forgecdn.net/files/7010/532/lambdynamiclights-4.4.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "lang_load_fixes-1.0.0+1.20.1.jar",
+    "hash": "sha256-devJEFJYScvtGf+PYczYqzAVEETOmyw5qc8pzhU5U0w=",
+    "url": "https://mediafilez.forgecdn.net/files/9061/655/lang_load_fixes-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "language-reload-1.7.5+1.20.1.jar",
+    "hash": "sha256-v+FYxXWp0x+vlAGb62Kn+m7w7XXN8Zz0pTVuDnVcwzI=",
+    "url": "https://mediafilez.forgecdn.net/files/7213/313/language-reload-1.7.5%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "lazy-language-loader-0.3.3.jar",
+    "hash": "sha256-rHN2qnHuhD0EoKjtI/d5k6iVoClDKJ6v2sPjixWMYcM=",
+    "url": "https://mediafilez.forgecdn.net/files/4572/345/lazy-language-loader-0.3.3.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "leawind_third_person-v2.2.0-mc1.20-1.20.1-fabric.jar",
+    "hash": "sha256-KJuFQmoaJC+ObjFWXK6eBkRp1HQoMmbFxDt7dbTwFUM=",
+    "url": "https://mediafilez.forgecdn.net/files/5961/736/leawind_third_person-v2.2.0-mc1.20-1.20.1-fabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "LegendaryTooltips-1.20.1-fabric-1.4.5.jar",
+    "hash": "sha256-DYV/7V3Z6BXHKtQl2rBP8ElzS/ezvzKFO9RvX3Dj+tg=",
+    "url": "https://mediafilez.forgecdn.net/files/4940/615/LegendaryTooltips-1.20.1-fabric-1.4.5.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "loadmyresources_fabric_1.0.4-1_MC_1.20.jar",
+    "hash": "sha256-xgKJHEq5qa7EIrGQroER//VxU1E94axp+YQf8UE1ZCg=",
+    "url": "https://mediafilez.forgecdn.net/files/4583/333/loadmyresources_fabric_1.0.4-1_MC_1.20.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "MindfulDarkness-v8.0.3-1.20.1-Fabric.jar",
+    "hash": "sha256-pLCcpGB0HkHREAyJzHcXD03gukiD7Pudq0b0EnTauEk=",
+    "url": "https://mediafilez.forgecdn.net/files/5081/355/MindfulDarkness-v8.0.3-1.20.1-Fabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "mobhealthbar_tweaks-1.0.0+1.20.1.jar",
+    "hash": "sha256-fAqhZ6BGCtkdTBLcqvBgrbeTYDuXlPygQjLVhBri9Ig=",
+    "url": "https://mediafilez.forgecdn.net/files/9073/65/mobhealthbar_tweaks-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "MouseTweaks-fabric-mc1.20-2.26.jar",
+    "hash": "sha256-Hrnwx4eFmKOn37Us0OgVnr+LM7BObfIyU0/tL7tmFuQ=",
+    "url": "https://mediafilez.forgecdn.net/files/5230/279/MouseTweaks-fabric-mc1.20-2.26.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "mousetweaks-x-accessories-fix-1.4.0.jar",
+    "hash": "sha256-Bw+WOG23NW3SAlEf28lKuAdx+LfSIeqKIvos1HAxS8s=",
+    "url": "https://mediafilez.forgecdn.net/files/8291/252/mousetweaks-x-accessories-fix-1.4.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "no-report-button-fabric-1.5.0.jar",
+    "hash": "sha256-4eNFpJW0ABkt+uuf05d1mmZfNmeo0irhhJ7LjQehv6w=",
+    "url": "https://mediafilez.forgecdn.net/files/4594/976/no-report-button-fabric-1.5.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "notenoughanimations-fabric-1.12.6-mc1.20.1.jar",
+    "hash": "sha256-zs0/QtmUIFdCJBMqeVbxRoYR4zZJZbu+DP49rPVirIY=",
+    "url": "https://mediafilez.forgecdn.net/files/8925/62/notenoughanimations-fabric-1.12.6-mc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "opacui-fabric-1.20.1-1.0.4.jar",
+    "hash": "sha256-lVYEk3Rm0y5jTptuFIBDeqgmDpuKlG4uFMwinAT7qaY=",
+    "url": "https://mediafilez.forgecdn.net/files/9007/2/opacui-fabric-1.20.1-1.0.4.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "PickUpNotifier-v8.0.0-1.20.1-Fabric.jar",
+    "hash": "sha256-6ouKTS/IpRbMSjcAkSzuu+c7F1s4z4NJuxuhvdXvCnY=",
+    "url": "https://mediafilez.forgecdn.net/files/4613/539/PickUpNotifier-v8.0.0-1.20.1-Fabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "PresenceFootsteps-1.10.1+1.20.1.jar",
+    "hash": "sha256-cPNU5ezYmTkIYB/N/LTpj3uB9CGSKHKCpbhnEummvpU=",
+    "url": "https://mediafilez.forgecdn.net/files/5956/100/PresenceFootsteps-1.10.1%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "Prism-1.20.1-fabric-1.0.5.jar",
+    "hash": "sha256-2+PsjRnHWhsE6/3JPcN/CE0bKDVoZzzj5Mwquc/3w0g=",
+    "url": "https://mediafilez.forgecdn.net/files/4650/327/Prism-1.20.1-fabric-1.0.5.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "PVelocity-Prom2-Patch-0.2.0.jar",
+    "hash": "sha256-XKnqRg6lEbye6IDRZp3+ewMEJ66nO3Q2Njgc4LEI5w8=",
+    "url": "https://mediafilez.forgecdn.net/files/9175/619/PVelocity-Prom2-Patch-0.2.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "quests_customizer-1.0.0+1.20.1.jar",
+    "hash": "sha256-n14YesL393YfZUJ+F/NvG9ZfhfXWG0RwLMxHmPuU9wM=",
+    "url": "https://mediafilez.forgecdn.net/files/9073/506/quests_customizer-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "reactivemusic-1.2.2+1.20.1.jar",
+    "hash": "sha256-ofQno1/c7FpPlMGYl1Qg+JyOpJ4dC62Aj/Ry02Kxn60=",
+    "url": "https://mediafilez.forgecdn.net/files/7281/604/reactivemusic-1.2.2%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "reeses_sodium_options-1.7.2+mc1.20.1-build.101.jar",
+    "hash": "sha256-YntrkOMNGN5J3Ylgr9XItTDPLG8hskjRSoSNECP/C+w=",
+    "url": "https://mediafilez.forgecdn.net/files/5075/462/reeses_sodium_options-1.7.2%2Bmc1.20.1-build.101.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "ResourcePackOverrides-v8.0.3-1.20.1-Fabric.jar",
+    "hash": "sha256-txPsm7nVq+4ZgrxdGAdU6u6Y7UvH3ccglNyJ/uJl7X4=",
+    "url": "https://mediafilez.forgecdn.net/files/5101/542/ResourcePackOverrides-v8.0.3-1.20.1-Fabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "Searchables-fabric-1.20.1-1.0.3.jar",
+    "hash": "sha256-03fsxOQhdwXRYhZOqINPcfj5GIEBbtuUH21FX3et3gk=",
+    "url": "https://mediafilez.forgecdn.net/files/5284/14/Searchables-fabric-1.20.1-1.0.3.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "shut-up-mcd-1.2.0.jar",
+    "hash": "sha256-MvjXLb3C1IZCreKswMdYrWnm9RsS1Tfo8/JXFauMOFQ=",
+    "url": "https://mediafilez.forgecdn.net/files/7849/649/shut-up-mcd-1.2.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "SimpleDiscordRichPresence-fabric-4.0.3-build.40+mc1.20.1.jar",
+    "hash": "sha256-P8LWv2RIwTZY6YRrlRlz16In155I+Z4Sg9X1od0OIb8=",
+    "url": "https://mediafilez.forgecdn.net/files/4964/549/SimpleDiscordRichPresence-fabric-4.0.3-build.40%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "skinlayers3d-fabric-1.11.4-mc1.20.1.jar",
+    "hash": "sha256-cn37CKPRAu5c5/H+Wtyo12PsR6aypIn7/7pYhLiQsf4=",
+    "url": "https://mediafilez.forgecdn.net/files/9243/643/skinlayers3d-fabric-1.11.4-mc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "smart_tooltip_scroll-fabric-2.4.0+1.20.1.jar",
+    "hash": "sha256-p0Za5XEljuA5uNYaEqm/v7fDai+y0SIUiwNwjofBt5w=",
+    "url": "https://mediafilez.forgecdn.net/files/9016/498/smart_tooltip_scroll-fabric-2.4.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "smwyg-fix-1.0.3.jar",
+    "hash": "sha256-jpfl6qffr1QKc3kd3qvOPdT1zYlWIK+0go5vw3mm5T4=",
+    "url": "https://mediafilez.forgecdn.net/files/8759/899/smwyg-fix-1.0.3.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "sodium-extra-0.5.9+mc1.20.1.jar",
+    "hash": "sha256-XK5laDi1leJ9UTMmQ3Tl2Q9fNaOeNDv8Wna5CP7JfJ8=",
+    "url": "https://mediafilez.forgecdn.net/files/6298/804/sodium-extra-0.5.9%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "sodium-fabric-0.5.13+mc1.20.1.jar",
+    "hash": "sha256-aIwmApzmnwsffPk2hmZWymcjIorEbErvW195Ox5qvSI=",
+    "url": "https://mediafilez.forgecdn.net/files/6260/639/sodium-fabric-0.5.13%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "sodiumextras-fabric-1.0.7-1.20.1.jar",
+    "hash": "sha256-w7JOIwvrHmnWwR/j1cn5aD/7FB1pbWC4v2wimwrtVJU=",
+    "url": "https://mediafilez.forgecdn.net/files/6041/696/sodiumextras-fabric-1.0.7-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "sodiumoptionsapi-fabric-1.0.10-1.20.1.jar",
+    "hash": "sha256-LjTE7Kwp0q42PUM7UQSq6YYWHohyUuFF+oSifQR2FhI=",
+    "url": "https://mediafilez.forgecdn.net/files/6100/811/sodiumoptionsapi-fabric-1.0.10-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "sorted_enchantments-2.0.0+1.19.3+fabric.jar",
+    "hash": "sha256-m+3Fxd0kCfp2Y6kaefcw//DKuZzCAxWzIUkprsiRZWw=",
+    "url": "https://mediafilez.forgecdn.net/files/6965/525/sorted_enchantments-2.0.0%2B1.19.3%2Bfabric.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "tbtransmog_compat-1.0.0.jar",
+    "hash": "sha256-XGL/WgeaKxX+p5C5q9DSVEr+a0pWsV0oNZ7X72eXP5E=",
+    "url": "https://mediafilez.forgecdn.net/files/7607/137/tbtransmog_compat-1.0.0.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "visuality-0.7.1+1.20.jar",
+    "hash": "sha256-+Vr8eNlEoG+AfGg/WVmHjYIU13XNgey7vAdvxDdjICo=",
+    "url": "https://mediafilez.forgecdn.net/files/4760/21/visuality-0.7.1%2B1.20.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "welcomescreen-fabric-1.0.0-1.20.1.jar",
+    "hash": "sha256-q/SWCZekWnn+kOu7jVjNQiADKMJdnwU44QLSdSI58uI=",
+    "url": "https://mediafilez.forgecdn.net/files/6158/675/welcomescreen-fabric-1.0.0-1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "xaero_optimizations-1.0.0+1.20.1.jar",
+    "hash": "sha256-ZtTb/lFQ41N9c7vKCeRP96aihG2JRkruZ3cQ1qP5V7k=",
+    "url": "https://mediafilez.forgecdn.net/files/9073/945/xaero_optimizations-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "xaero_ui_tweaks-1.0.0+1.20.1.jar",
+    "hash": "sha256-n/49SU2ExXZ7tQwTGYZ22h0aPKHsyMeT6BG/BtvIlJ8=",
+    "url": "https://mediafilez.forgecdn.net/files/9074/101/xaero_ui_tweaks-1.0.0%2B1.20.1.jar"
+  },
+  {
+    "dir": "mods",
+    "name": "YeetusExperimentus-Fabric-2.3.1-build.6+mc1.20.1.jar",
+    "hash": "sha256-8kReo6XTyjCO/7p2h/1CPhi2JlA7gAiAZfGB66aiTlY=",
+    "url": "https://mediafilez.forgecdn.net/files/4680/831/YeetusExperimentus-Fabric-2.3.1-build.6%2Bmc1.20.1.jar"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "12_Prominence_2_IrCh.zip",
+    "hash": "sha256-ah/G3lan/DKVjGlslewhg0h9w99/kBe0XtStEoJBIVU=",
+    "url": "https://mediafilez.forgecdn.net/files/5967/714/12_Prominence_2_IrCh.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "[1.6] Enhanced Boss Bars.zip",
+    "hash": "sha256-eaajgDDL+UMJKJ4Lr/GR1RxbF38XYUsN7WRJO6h9Qbg=",
+    "url": "https://mediafilez.forgecdn.net/files/8240/428/%5B1.6%5D%20Enhanced%20Boss%20Bars.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ad_astra-PT-BR-v1.zip",
+    "hash": "sha256-rosrEy9UAxY5mvzwk1CUfVA4vGsEIFb4CxzhqUKEhcY=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/288/Ad_astra-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "AdAstraEs-Spanish-v1.0.0.zip",
+    "hash": "sha256-TBPB2ylgfeIjJGfjvoVDRh+8XdUDA0p7Lg9wZMWkhJY=",
+    "url": "https://mediafilez.forgecdn.net/files/9053/294/AdAstraEs-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Adventurez-PT-BR-v1.zip",
+    "hash": "sha256-HxRLyJNptqbCWWubGsAlP649GuNysqMeAVAo7r+PJJA=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/408/Adventurez-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Adventurez-Spanish-v1.0.0.zip",
+    "hash": "sha256-pyeUsivuW08W8XtRxDAjdBMfSkio93Tmaq6yaxJnErs=",
+    "url": "https://mediafilez.forgecdn.net/files/8588/569/Adventurez-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ae2wtlib-Spanish-v1.0.0.zip",
+    "hash": "sha256-O2mffC1PUonnH1Byl7EzsAgFo4lbbQplcK98RxW7LWo=",
+    "url": "https://mediafilez.forgecdn.net/files/8402/677/Ae2wtlib-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Appbot-PT-BR-v1.zip",
+    "hash": "sha256-iUgcSm8j/XVGGOeTChXTIEC1ILRfanCVA8tt7yI4bwY=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/317/Appbot-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "ArchersExpansion-Spanish-v1.0.0.zip",
+    "hash": "sha256-YjmkWj2R+qfSdMYrv0HvrwMfdIdie4aTmT3SgsNJaDE=",
+    "url": "https://mediafilez.forgecdn.net/files/8520/664/ArchersExpansion-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Archon Reforged.zip",
+    "hash": "sha256-74hXHsDIhoCergkPBJk3OlVRn02+kJF8qgGa5hdRAcY=",
+    "url": "https://mediafilez.forgecdn.net/files/7012/532/Archon%20Reforged.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Archon-PT-BR-v1.zip",
+    "hash": "sha256-p62dyijTvJqRgFI2AG8OBibVYTeNp7BnMgk7d5dhe8I=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/414/Archon-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Archon-Spanish-v1.0.0.zip",
+    "hash": "sha256-ZdXD1e6QRIvbgkSwaY9SlJQM4xK9qe6QdvokV8phr8M=",
+    "url": "https://mediafilez.forgecdn.net/files/8612/672/Archon-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Artifacts-PT-BR-v1.zip",
+    "hash": "sha256-8rmEVOhLAelnu1t6cD77rdBuukHM5Y8PfmozfoEjuBc=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/419/Artifacts-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen AlloyForgery Support.zip",
+    "hash": "sha256-AL1DclwFZr+8QDAuUha6ZxDHhE/kqnDFiomiWJO/Uws=",
+    "url": "https://mediafilez.forgecdn.net/files/8691/676/Ashen%20AlloyForgery%20Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen Betternether Items Support.zip",
+    "hash": "sha256-xpfORVPpwM5dDdZ4hVkJBO2Sc+LWBlAXshXuPHph7gg=",
+    "url": "https://mediafilez.forgecdn.net/files/8585/748/Ashen%20Betternether%20Items%20Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen Build Wands Support.zip",
+    "hash": "sha256-kxUqEklIyqk478kiF49fNSpzv5yUSpEqLnFhm17gZU0=",
+    "url": "https://mediafilez.forgecdn.net/files/8691/622/Ashen%20Build%20Wands%20Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen FriendsFoes Support.zip",
+    "hash": "sha256-j63QFOhn97AE8shBh+JUW5iFNzeYY1rmMVlDJl2GcHg=",
+    "url": "https://mediafilez.forgecdn.net/files/8691/695/Ashen%20FriendsFoes%20Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen JustHammers Support.zip",
+    "hash": "sha256-HWsHvQD3RJE+GgXxfCNEedUMQ0HECv64bHi0Q4sktJM=",
+    "url": "https://mediafilez.forgecdn.net/files/8629/781/Ashen%20JustHammers%20Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen Oxidized Support.zip",
+    "hash": "sha256-6He2fMbgrgMwhUR4FKEX1NEfGBG6HP5LU3yFu13qZg4=",
+    "url": "https://mediafilez.forgecdn.net/files/8629/794/Ashen%20Oxidized%20Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_16x.zip",
+    "hash": "sha256-c4aJHWVT9IZnSw+hRpVtNQpOkLn9uC6zteN1U26gCnE=",
+    "url": "https://mediafilez.forgecdn.net/files/7806/813/Ashen_16x.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Advanced_Netherite_Support_1.0.zip",
+    "hash": "sha256-v15/MmrhdWkRhkrOmvoDAZjADvY8ZKbk0ZUA/VH3MWI=",
+    "url": "https://mediafilez.forgecdn.net/files/5690/846/Ashen_Advanced_Netherite_Support_1.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Better_End_Support_1.1.zip",
+    "hash": "sha256-X/e7q896hXKIqI0J36w35nyZg9Hd59ZoGTfgYYDsO38=",
+    "url": "https://mediafilez.forgecdn.net/files/5726/983/Ashen_Better_End_Support_1.1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Custom_Mobs.zip",
+    "hash": "sha256-MZZHazpFA4eNBjuZ6xJAuqHJ2Usp+IgbgxYZQd6MJdY=",
+    "url": "https://mediafilez.forgecdn.net/files/5529/826/Ashen_Custom_Mobs.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Custom_Mobs_x_Fresh_Animations.zip",
+    "hash": "sha256-NMAVfFy8kHXDryU4QMI7rynTomk9SEI+aNworOKKRdE=",
+    "url": "https://mediafilez.forgecdn.net/files/5529/835/Ashen_Custom_Mobs_x_Fresh_Animations.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Eating_Animation_Support_1.0.zip",
+    "hash": "sha256-ot378Y11XEccx/MT2qlD2SHIccL1LglUFI3TDzdfdS0=",
+    "url": "https://mediafilez.forgecdn.net/files/5730/289/Ashen_Eating_Animation_Support_1.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Eldritch_End_Support_1.0.zip",
+    "hash": "sha256-bapoql5CX5Pu+oxlXV9M7HPhCWe6ogCRef1FVcF2P6s=",
+    "url": "https://mediafilez.forgecdn.net/files/5690/754/Ashen_Eldritch_End_Support_1.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Lets_Do_Support_1.0.zip",
+    "hash": "sha256-HtfPcel9bxU+0OcQ6CEFlmwpgcdbI0o95WhNc9eTV3U=",
+    "url": "https://mediafilez.forgecdn.net/files/5690/829/Ashen_Lets_Do_Support_1.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Mod_Compatibility.zip",
+    "hash": "sha256-hj4A0XNCF6Sm1QHGZeOzF0CF9t5tQIuPEp/dfvqVWkc=",
+    "url": "https://mediafilez.forgecdn.net/files/5424/221/Ashen_Mod_Compatibility.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Prominence_OST_Support.zip",
+    "hash": "sha256-rqQNwLRHTW0lpNUyOK3cBVhg8Q4kfxTzRg1RKdwJUNc=",
+    "url": "https://mediafilez.forgecdn.net/files/5793/482/Ashen_Prominence_OST_Support.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Regions_Unexplored_Support_1.0.zip",
+    "hash": "sha256-UXbcZZCQXJ/rhc4uWbHDZQEKpjwQG8JQCPCh7HkzN1s=",
+    "url": "https://mediafilez.forgecdn.net/files/5690/860/Ashen_Regions_Unexplored_Support_1.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Simple_Foliage.zip",
+    "hash": "sha256-7IPOqQ1xHBQ4TriCwpeqywd3DdM3PJlKQjb6jPvCPtM=",
+    "url": "https://mediafilez.forgecdn.net/files/6663/340/Ashen_Simple_Foliage.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ashen_Visuality_Support_1.1.zip",
+    "hash": "sha256-ZkvHLu+e0fy6dYUjn7zCiOUE1KcNsaCMO3w1Pata56s=",
+    "url": "https://mediafilez.forgecdn.net/files/5717/694/Ashen_Visuality_Support_1.1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Betterarcheology-PT-BR-v1.zip",
+    "hash": "sha256-nOZvQg5KzPCvclmjE0QEn0Tdmy4OcS0W8sKZLOcEz4Y=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/322/Betterarcheology-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Betterend-PT-BR-v1.zip",
+    "hash": "sha256-B28SN+JABujUyZXDyDgG9HKUbg9CPkL7fDvzrcrDxjw=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/330/Betterend-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Betternether-PT-BR-v1.zip",
+    "hash": "sha256-M/teje3PFG7i7u4CAOTWtcmhxBI5KhDSqjzRlIE1nTg=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/335/Betternether-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "betternether_x_ashen.zip",
+    "hash": "sha256-dsGr5tjoKwCpU5WEeN9PtXUvMJhvREzblG1BgsITqVc=",
+    "url": "https://mediafilez.forgecdn.net/files/7741/418/betternether_x_ashen.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Blades Of Majestica Prominence.zip",
+    "hash": "sha256-wdJo/3b6z8TMLujt2jQly24L95E0mvCAImjNOdkEMGg=",
+    "url": "https://mediafilez.forgecdn.net/files/6231/973/Blades%20Of%20Majestica%20Prominence.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Bosses_of_mass_destruction-PT-BR-v1.zip",
+    "hash": "sha256-W0rofVcXU+jHnePl/bUUsOxdoBG7QVq7K7G6OHnp/IE=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/434/Bosses_of_mass_destruction-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Brewery-PT-BR-v1.zip",
+    "hash": "sha256-zzQxHHq7wJqKTPc5dK09uIpLnzhKy/+IWKkU2npwVyI=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/342/Brewery-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Convenientdecor-PT-BR-v1.zip",
+    "hash": "sha256-/hkwSI68xJRg4I6lYhTbnayM82L72eUUlpRvpExCbSo=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/345/Convenientdecor-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Convenientdecor-Spanish-v1.0.0.zip",
+    "hash": "sha256-emCCmVqDo82yCN7mRMdV3r3HpPzWmg4S6nyyfHBw5Is=",
+    "url": "https://mediafilez.forgecdn.net/files/8540/341/Convenientdecor-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Copycats-Spanish-v1.0.0.zip",
+    "hash": "sha256-Pw3Hmkd34qWxGKin643rO6fLvSfzajS9wu/4Sus6PqU=",
+    "url": "https://mediafilez.forgecdn.net/files/8499/810/Copycats-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Create_Applied_Energistics_2.zip",
+    "hash": "sha256-kqR5RmZ2tdOu4i7C33BQ7CQdkvL+18tfjnB3RA2syOE=",
+    "url": "https://mediafilez.forgecdn.net/files/5299/593/Create_Applied_Energistics_2.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Create_new_age-PT-BR-v1.zip",
+    "hash": "sha256-a/VHL9dXD8wAW4Q2Eh87C4Xx/J/fw1PqSaEyKoC5YOo=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/349/Create_new_age-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Createaddition-PT-BR-v1.zip",
+    "hash": "sha256-M65coUuGW8Qdfwbz3zSySNtToza1xMnFjY1l/lWClW8=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/438/Createaddition-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Croptopia-PT-BR-v1.zip",
+    "hash": "sha256-I3hM69J0MCPd05/xVL66LNIv52cyxdymuv70ihYgkyM=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/443/Croptopia-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Darkutils-Spanish-v1.0.0.zip",
+    "hash": "sha256-p1xa84Fetz9jL2PUVC240fp0hl/uVRHTuIK2BDuTRSA=",
+    "url": "https://mediafilez.forgecdn.net/files/8582/139/Darkutils-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Death_knights-PT-BR-v1.zip",
+    "hash": "sha256-Y+lwPnJ911Uc6hnnwJ+Oz8IzHxU9vgYTJ625cTAon4U=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/353/Death_knights-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "DeathKnights-Spanish-v1.0.0.zip",
+    "hash": "sha256-FuIPDIYLpMh+RomJGC11BRvmLsOjXxe+8LWU7MRAMM0=",
+    "url": "https://mediafilez.forgecdn.net/files/8533/382/DeathKnights-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Decorative_blocks-PT-BR-v1.zip",
+    "hash": "sha256-BpyFO55CdUO2qrqLvhUHmsOv1gEmSK+lxoB+ipa7fAg=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/449/Decorative_blocks-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Derelict Arachnofobia.zip",
+    "hash": "sha256-E4ShwCW1t1W/HhRDZ5+4ECIu3V/VA9xml1NLhEjVMrg=",
+    "url": "https://mediafilez.forgecdn.net/files/8691/577/Derelict%20Arachnofobia.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Derelict-PT-BR-v1.zip",
+    "hash": "sha256-798oRL7ywZlJkvtS4zoRgAfr/iYlY4h/Fofxpecr6Jc=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/363/Derelict-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Eldritch_end-PT-BR-v1.zip",
+    "hash": "sha256-eZGBCustdFoanaSD+YYJNKH6DCnsTLxJFkCbB4150V4=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/451/Eldritch_end-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ends_delight-PT-BR-v1.zip",
+    "hash": "sha256-DqDOU91JZoTY2BN/Njn6foJLk7qtB+XASNxvs3KueA4=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/365/Ends_delight-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Estrogen-PT-BR-v1.zip",
+    "hash": "sha256-AOAOEm4ZtDCyQmKRvdECM2ON4i9TI1vb5FWuq3cWwJU=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/456/Estrogen-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Expandeddelight-PT-BR-v1.zip",
+    "hash": "sha256-LcuYmnYt2fZKXmqwidH+KGbQ9mmW9w92QLM1os9wgtg=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/366/Expandeddelight-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Farmersknives-Spanish-v1.0.0.zip",
+    "hash": "sha256-Hx0UzrDcvBg2wC1pL7pZFOr7GwEN22EXVUi95AXA6Ew=",
+    "url": "https://mediafilez.forgecdn.net/files/8486/223/Farmersknives-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "FreshAnimations_v1.9.2.zip",
+    "hash": "sha256-fs7kVnvZmc5tRYl7Cxlqk0L/Ml9VADGhX/+q+BNC3Bs=",
+    "url": "https://mediafilez.forgecdn.net/files/5494/142/FreshAnimations_v1.9.2.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Frostiful-PT-BR-v1.zip",
+    "hash": "sha256-YbjOnIOW5dRVrxlyRynp68+8UHdTR2GLhrbKi3uOQYU=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/466/Frostiful-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Frostiful-Spanish-v1.0.0.zip",
+    "hash": "sha256-qwhvL9qSf7cpuw+/6TITs9stqS33nKFscVmhyMWavco=",
+    "url": "https://mediafilez.forgecdn.net/files/8677/456/Frostiful-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Frosty-Deathchill.zip",
+    "hash": "sha256-tjgv7xSSDioJzuc1TYeEKSu1tFRvZQ5ly4TitwBCGwU=",
+    "url": "https://mediafilez.forgecdn.net/files/5038/452/Frosty-Deathchill.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Fwaystones-PT-BR-v1.zip",
+    "hash": "sha256-rw9L0oYArALjAgTWHa2mf7TYyRXN5cKyS0D30t0xzWw=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/369/Fwaystones-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Grassoverhaul-PT-BR-v1.zip",
+    "hash": "sha256-ZSZL4hEgmW9EaSOVW683MWylRhQpBMs+wgRVieTUZaI=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/371/Grassoverhaul-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Graveyard-PT-BR-v1.zip",
+    "hash": "sha256-4kikgA7vFfRcLEtpuX94FNmwYlikc+k8/QRahkTjcyw=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/469/Graveyard-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Handcrafted-PT-BR-v1.zip",
+    "hash": "sha256-UAHFWTulTBVEhDRkmC0FFt/fVaagfLZ14mCS5VebCRg=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/375/Handcrafted-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Herbalbrews-PT-BR-v1.zip",
+    "hash": "sha256-JgKAaArdtGxttBZbPRb1EVj42iSLdQo7q8A8tX2gihs=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/476/Herbalbrews-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Herbalbrews-Spanish-v1.0.0.zip",
+    "hash": "sha256-GZRJBabGVOgmkRtb/oox/QXXb7lTLJCwPoQVlOz2dKs=",
+    "url": "https://mediafilez.forgecdn.net/files/8579/844/Herbalbrews-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Accessories-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-un4zXqkFk+QKPPgT2f9EAA9fUTS8CL3+/5fN5x9lyXg=",
+    "url": "https://mediafilez.forgecdn.net/files/5734/187/HTP-Accessories-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Alloy_forgery-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-g21GVAgMsr5ETZzFkczk1ODt4XuQkOB0ulFvmsaASWs=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/883/HTP-Alloy_forgery-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Amendments-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-jbS+ePVBOqHFJdgNkc9PbfRiyNXz9+yBZBd+y7bJqas=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/289/HTP-Amendments-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Applied energistics 2-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-ZQZSatgbyM9gJ/PX65ztAMY0UeKKFPQdDFeXGUFiBfM=",
+    "url": "https://mediafilez.forgecdn.net/files/7743/224/HTP-Applied%20energistics%202-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Archers_expansion-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-GIaDp9tXYVIB8P7b1KAg7X8BXLwQ9zytpD3u6V7ZCK8=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/719/HTP-Archers_expansion-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Betterarcheology-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-OBfGB3cHgJsExgcC3gvgzfHaFzlULzZy3DqXSEw3VSg=",
+    "url": "https://mediafilez.forgecdn.net/files/5059/784/HTP-Betterarcheology-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Betterendisland-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-s9Mx4IqtpRVXDaYIZ0LR69jODwb2gWxZvEJQbEf+f/Q=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/773/HTP-Betterendisland-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Betterfortresses-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-gKFWDOph/fwgbQYRhdFz3CNc2b3YXbv8MJtuKlUIdqE=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/778/HTP-Betterfortresses-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Create steam n rails-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-zQzoGwIKMbkzIayqopiMqB09+6gBVFciT1ZmhLiO2ho=",
+    "url": "https://mediafilez.forgecdn.net/files/7747/442/HTP-Create%20steam%20n%20rails-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Croptopia-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-3qUNIZxA8v42PWlEnoX6wOpd0GPczcOt98FadFxy4Zo=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/910/HTP-Croptopia-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Eldritch_end-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-x4nvienW4Hs5hDpbwyDIEO/VU/94QGgakX2vYdWVMSg=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/829/HTP-Eldritch_end-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Extendedae-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-ApH4mnJbztRhslsB5t73qDZ7ppWgfnp5mm9Kp4h+H7c=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/566/HTP-Extendedae-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Grassoverhaul-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-uS5Ix2UZzRc2noHYSDoJ/H96IG2c6KQG02yjHwMFTCs=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/821/HTP-Grassoverhaul-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Graveyard-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-Bk1xUK19vOcjwO9u9yao7oS2NeD+8+WDWNvwL/P7fCQ=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/689/HTP-Graveyard-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Handcrafted-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-LoMLHb8cy6DfsI9ipOo6PyGs1gRTDn0YhCHlnwakK+0=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/668/HTP-Handcrafted-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Icarus-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-hZmked2OhP5NtQ9LIDGZisoypYaVlIPlUYmV3qgb3lg=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/870/HTP-Icarus-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Industrial revolution-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-MXr077VGMc5k5bn+3YpfMEULTT/MBXxY1l7NvIgyxzg=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/258/HTP-Industrial%20revolution-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Invoke-TranslationPack-vunknown.zip",
+    "hash": "sha256-H/Sc2d/fZ5SDXAZDB0X0kVHNhDX5nNPUSVzyI6vrYv8=",
+    "url": "https://mediafilez.forgecdn.net/files/5060/594/HTP-Invoke-TranslationPack-vunknown.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Macaw's holidays-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-2BnIHSOzXIyrL90XoeXEnVHsb2v2RQURFKxpmoQA7HY=",
+    "url": "https://mediafilez.forgecdn.net/files/7340/486/HTP-Macaw%27s%20holidays-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Magnumtorch-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-1myBEdup/q+omBIwyIeBTZm9SKaqfUVgFmg6Hf34HwU=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/863/HTP-Magnumtorch-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Mcda-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-B/hLCquqx6fpy/GFSknA8KWJLGUy78ol1l4sRQXJnzM=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/762/HTP-Mcda-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Mcdw-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-wQhemVtZyIP27zZ2rIb20uerJnGVO7SdTvqSqtqrLTU=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/813/HTP-Mcdw-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Megacells-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-sEWIDGJaeOL0bMMzk+kLzbSSysFahbLOyMUT3E38L/s=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/683/HTP-Megacells-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Minecells-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-iFCA7xIC4nUdIgfR0u0xSIp0WhrpREfffttgFylgVmE=",
+    "url": "https://mediafilez.forgecdn.net/files/5059/712/HTP-Minecells-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Modern industralization-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-YqaZmvqTxfCwGG1CrO+MxbVIGKcHcGcjcVkCQmH/hFo=",
+    "url": "https://mediafilez.forgecdn.net/files/7747/455/HTP-Modern%20industralization-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-More_rpg_classes-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-yL9UCQnLNsEQG9Rul4eMNs69ukVh+YKGxri35p7NZMs=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/241/HTP-More_rpg_classes-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Mutant monsters-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-sYd0NajtDebaWajae6KvJsjOVkk4SC1MeMq158dfucs=",
+    "url": "https://mediafilez.forgecdn.net/files/7747/660/HTP-Mutant%20monsters-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Mythic upgrade-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-EqjiYN3MyY4KoFdgV0OrhxorlqsHV1Lh2/TTDP8KwCE=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/263/HTP-Mythic%20upgrade-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Nether depths upgrade-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-ArBOoRMGK1oKKuaqmyLzA6CSkjGgR8bnRIz6HGuCF2I=",
+    "url": "https://mediafilez.forgecdn.net/files/7743/255/HTP-Nether%20depths%20upgrade-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Oxidized-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-oC2Oxw3YQzsQK0mUEuo/2jnEaU6+8occlh6cYPuUf7E=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/842/HTP-Oxidized-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Promenade-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-Anu6FJ67wFSPgU4ToHtk39tvgLQgDKV5QdyvEtwLNuE=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/850/HTP-Promenade-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Spell_power-TranslationPack-vunknown.zip",
+    "hash": "sha256-tmiUhF+8zRsndxbKCB+9Ks9kU7SccAYF5vRSRSXlTtM=",
+    "url": "https://mediafilez.forgecdn.net/files/5060/621/HTP-Spell_power-TranslationPack-vunknown.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Spellblade and such-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-gf/+vQWztMcArGKnX7rpW5v5mwKq8MyJthm9Tg4hfm8=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/248/HTP-Spellblade%20and%20such-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Stoneworks-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-7400AVhoif3NBWjmUWjCToXEMKAUSk+O5en2mDHRSC0=",
+    "url": "https://mediafilez.forgecdn.net/files/7743/260/HTP-Stoneworks-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Thaumon-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-aNimaCKwIMkrDVsSV6ZWVor5aLkFdaSYs924euKEsFc=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/919/HTP-Thaumon-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Things-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-nDyYC+RqJ6A4oPgtX+mst5g9aVQ5f0q28gxQkl/9i4E=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/877/HTP-Things-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Tierify-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-WRxSIBG9+7unTe9qAKCMKPOhbmK2KZ5jFob2Ts5gwDE=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/892/HTP-Tierify-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Tradingpost-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-nDHB45x3bUT5Nk+sgNx5x9QF/BGwFxHYfqHxITC+hY0=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/863/HTP-Tradingpost-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Twigs-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-1E1hptHAlmPV5F7Gk3aEZswdgeNhAleD99Eq99F9Rsk=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/835/HTP-Twigs-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Windchimes-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-pPohibZntrqxHTLUJDpHR0pYzotXK6BrgsYfl7IJJQM=",
+    "url": "https://mediafilez.forgecdn.net/files/6932/855/HTP-Windchimes-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Winterly-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-BD0nUJGWj9rNzyGe6RPy7thtIwqhpsOrT4gncfDON2E=",
+    "url": "https://mediafilez.forgecdn.net/files/6934/786/HTP-Winterly-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "HTP-Zenith_attributes-TranslationPack-v1.0.0.zip",
+    "hash": "sha256-i0iWSg8u/j4rzfGvaN5pSVPGELQXmqsMD/lWeOdTkZk=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/236/HTP-Zenith_attributes-TranslationPack-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Ironchests-Spanish-v1.0.0.zip",
+    "hash": "sha256-kTdMjksN2e3hlGoGzKOjR+7z+pbYdnJUo08J/fO2UGs=",
+    "url": "https://mediafilez.forgecdn.net/files/8384/537/Ironchests-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Justhammers-PT-BR-v1.zip",
+    "hash": "sha256-9/Ua7EcRPo0rND8aufeBV7ve8E/UWHHP8FsPvtiaUR0=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/480/Justhammers-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Justhammers-Spanish-v1.0.0.zip",
+    "hash": "sha256-PZXph7TEJX77NnQ3zc8F3MiGUaqYx/KUVyGMmMO1o7k=",
+    "url": "https://mediafilez.forgecdn.net/files/8384/399/Justhammers-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Kibe-Spanish-v1.0.0.zip",
+    "hash": "sha256-5bfkEHfil6qni5q3ri8VMjN7AzkDv+lbxVyp98WKvYw=",
+    "url": "https://mediafilez.forgecdn.net/files/8644/30/Kibe-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mandala_x_Prominent_UI.zip",
+    "hash": "sha256-FtpDos4Rzdrzup/mMUgvSmIk82/tEjXZJAdqVFRZrh4=",
+    "url": "https://mediafilez.forgecdn.net/files/5038/504/Mandala_x_Prominent_UI.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mcda-PT-BR-v1.zip",
+    "hash": "sha256-CqUr0rYCVF42D6b7n3zNMyQFdXzTyJIIJAizgsivMRg=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/483/Mcda-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mcdw-PT-BR-v1.zip",
+    "hash": "sha256-w0rzKVCfJflFYtHL9rPH0c2QIHTzBxZYt0pe9CAjZRk=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/379/Mcdw-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mcwholidays-PT-BR-v1.zip",
+    "hash": "sha256-9XutPddB9Iz441j3wy2rjyxYBBIjb8wD68ObNCl1IQA=",
+    "url": "https://mediafilez.forgecdn.net/files/7354/584/Mcwholidays-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Megacells-PT-BR-v1.zip",
+    "hash": "sha256-G3D6XE9ny2TA54MF/1G10/aPcr4pPXCCjgy3zLwPYg8=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/380/Megacells-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Merequester-Spanish-v1.0.0.zip",
+    "hash": "sha256-4j0c9bB+MDqZPLlMWmIxrJ8tl4ID4ODyT0ZMKO77hdA=",
+    "url": "https://mediafilez.forgecdn.net/files/8479/570/Merequester-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "MobsOfMythology-Spanish-v1.0.0.zip",
+    "hash": "sha256-MxIz0cjSbeCF42h681Cblzna/AeoTlogHkPSfreo/Uc=",
+    "url": "https://mediafilez.forgecdn.net/files/8516/879/MobsOfMythology-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "MoreRpgClasses-Spanish-v1.0.0.zip",
+    "hash": "sha256-RSIBYZQNQ61kcUWhO+kMhSy+Xz/ApX+n1SGQ+rTlcbk=",
+    "url": "https://mediafilez.forgecdn.net/files/8474/479/MoreRpgClasses-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mythicmounts-PT-BR-v1.zip",
+    "hash": "sha256-hlbOJDeBUG1vl7vJNiR4G/J5o3XWyQ9j2gc7PgjZ/54=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/384/Mythicmounts-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mythicmounts-Spanish-v1.0.0.zip",
+    "hash": "sha256-jP6rg7f1k0+OY71mrBAZ4qyw4ueRfoLxB48Ovlo/8dU=",
+    "url": "https://mediafilez.forgecdn.net/files/8530/156/Mythicmounts-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mythicupgrades-PT-BR-v1.zip",
+    "hash": "sha256-GPM2F6J79u4tSGwCeDgs+2CkzAF9Z35LemcDQK3GdRY=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/387/Mythicupgrades-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Mythicupgrades-Spanish-v1.0.0.zip",
+    "hash": "sha256-jtMhB03VU0k68c7LRK+dC+0vER6GFRhSMn8ZWOSL3Gk=",
+    "url": "https://mediafilez.forgecdn.net/files/8586/296/Mythicupgrades-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Naturalist-PT-BR-v1.zip",
+    "hash": "sha256-yWj3IvWBrfN//iQqJwhlhZlrlR1+FiTmLH9Atv09l5A=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/490/Naturalist-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "NaturalistEs-Spanish-v1.0.0.zip",
+    "hash": "sha256-Kg2Q+A7Su5x1miSHBML2yqWhrcbu3Ck6Nj4idptiIQI=",
+    "url": "https://mediafilez.forgecdn.net/files/9022/407/NaturalistEs-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Nature Compass Refreshed.zip",
+    "hash": "sha256-x8Q1mbf42tf605WHrKj084Q1GrpwOGkDAKIjamHVbfc=",
+    "url": "https://mediafilez.forgecdn.net/files/9168/286/Nature%20Compass%20Refreshed.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Oceansdelight-PT-BR-v1.zip",
+    "hash": "sha256-MeVmetNMc7XwBhkWRlYWYL2rlDX3a3txrYY4SzYl0Go=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/494/Oceansdelight-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Only Excavators - Ashen AddOn.zip",
+    "hash": "sha256-it8ZuMYN4wCwluv8I8XGAqNlN4XgG/IyGsyzyjz+kdM=",
+    "url": "https://mediafilez.forgecdn.net/files/7272/441/Only%20Excavators%20-%20Ashen%20AddOn.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Oxidized-PT-BR-v1.zip",
+    "hash": "sha256-7mmPUGq0pq+jpvxSm/wTUVSdyeI5V27RYxG8iOhJqQ0=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/407/Oxidized-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Paladins-PT-BR-v1.zip",
+    "hash": "sha256-LA+FiOzyvC0YM3s6cIlqjOOuIObWuWa2fzzSU8n3uis=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/500/Paladins-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Philipsruins-PT-BR-v1.zip",
+    "hash": "sha256-YhE/xdsrQHZ30qUNSWIb9c8Oqi7OKLyZ6pETi23HRa4=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/411/Philipsruins-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Philipsruins-Spanish-v1.0.0.zip",
+    "hash": "sha256-eH5vsXfOVs1Fv0soSY6xaNnyXlVlSwPLCf6LIWR7OuQ=",
+    "url": "https://mediafilez.forgecdn.net/files/8495/97/Philipsruins-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Powah-PT-BR-v1.zip",
+    "hash": "sha256-Mcs9P0cbW9gd/PIs9AmIMHnc02LI4k++OH4M4gq7t9M=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/501/Powah-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Promenade-PT-BR-v1.zip",
+    "hash": "sha256-OeDzpPeVbmWf8RnXTYRMekfFCHwnLxKZ1TZnTsei+nE=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/413/Promenade-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Prominence-Custom-Lootr.zip",
+    "hash": "sha256-BSrbS5EqHXO73slx4EEwpEj/jCWG5glcLoq33DxjggI=",
+    "url": "https://mediafilez.forgecdn.net/files/5052/991/Prominence-Custom-Lootr.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "ProminenceFancyServerListing.zip",
+    "hash": "sha256-RkOofCNW4el1Se3xQc2NEL2nRtz9fm4mi2vVl4wWuBE=",
+    "url": "https://mediafilez.forgecdn.net/files/5068/299/ProminenceFancyServerListing.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Quartzelv-Spanish-v1.0.0.zip",
+    "hash": "sha256-KNF23gvYOLHRR+Od8RiM3+5EL1yWvy9PM4v0LSu9+64=",
+    "url": "https://mediafilez.forgecdn.net/files/8384/580/Quartzelv-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "railways-PT-BR-v1.zip",
+    "hash": "sha256-WqW+X+ZMSaslElNuQtYoO95CLkmyhPdTgLYBIgkPbzU=",
+    "url": "https://mediafilez.forgecdn.net/files/7282/101/railways-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Regions_unexplored-PT-BR-v1.zip",
+    "hash": "sha256-OXHlPkoG/kH233I4aBZva5WCQgkBbEh6x5eUlZ10sxM=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/505/Regions_unexplored-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Rogues-PT-BR-v1.zip",
+    "hash": "sha256-5C9HBVwa6bGNEd4X6rlzvTNarpof5asUDpqkT5NoG4c=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/515/Rogues-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Simply Bows Reforged.zip",
+    "hash": "sha256-Yfc2H31eMBof9+s9wd+x3LAuslesuj/Mx5e0Q4fkCE0=",
+    "url": "https://mediafilez.forgecdn.net/files/9168/366/Simply%20Bows%20Reforged.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Simply Swords Reforged v2.1.zip",
+    "hash": "sha256-FtgLkE50wGa5LxaVVZj7s62JQWrCcFA94Cb2j0cg0oE=",
+    "url": "https://mediafilez.forgecdn.net/files/8898/630/Simply%20Swords%20Reforged%20v2.1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "simplyswordsashen.zip",
+    "hash": "sha256-lW5jIARuu7hUrXX9nrelt01dKuVcUEx7qCzsJZkrIv4=",
+    "url": "https://mediafilez.forgecdn.net/files/8295/723/simplyswordsashen.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Soulsweapons-PT-BR-v1.zip",
+    "hash": "sha256-612rZSFfjGelk29bL4f/RxfxDhq8r/p9C1ThAsADVe8=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/525/Soulsweapons-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Spellbladenext-PT-BR-v1.zip",
+    "hash": "sha256-Urytu7FYEtiIFpemqhrFuZEf2Sn3TNiP+0Pon97fNHI=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/422/Spellbladenext-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Stoneworks-PT-BR-v1.zip",
+    "hash": "sha256-uYdl1B/6nWN2t3iuR3qZKnmRyYwBsovI/ZMrJM0SfKw=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/442/Stoneworks-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Supplementaries-PT-BR-v1.zip",
+    "hash": "sha256-CpmBL2KW9FNfv4dhpQWYC7fraCw32MCiSLEOo3hx1bw=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/534/Supplementaries-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Thaumon-PT-BR-v1.zip",
+    "hash": "sha256-tEhId5MPTX2INZLe25o69sTBdIFKmzo3jQkUGXWDNBo=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/448/Thaumon-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Transmog-Spanish-v1.0.0 (1).zip",
+    "hash": "sha256-2SD7f1y0zRQp0z+9kbq2CNaJBMQKz/QztirzQ+IONXI=",
+    "url": "https://mediafilez.forgecdn.net/files/8421/571/Transmog-Spanish-v1.0.0%20%281%29.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Travelersbackpack-Spanish-v1.0.0.zip",
+    "hash": "sha256-SFoIr3FM1T5m3kvZsbGVeDi7udkuWQiJvW1sPKJOW54=",
+    "url": "https://mediafilez.forgecdn.net/files/9003/933/Travelersbackpack-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Twigs-PT-BR-v1.zip",
+    "hash": "sha256-BzQC9/R5VLrtDKEpDo88utiIrSdVw+zw5z/7bvH9dqw=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/537/Twigs-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Villagersplus-PT-BR-v1.zip",
+    "hash": "sha256-9DRoLcfavANfBzRrVU0bd0W0PYJ26xsOv3d9EsHELvI=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/453/Villagersplus-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Villagersplus-Spanish-v1.0.0.zip",
+    "hash": "sha256-C+fslXxNJBjYHPw5Zb2EjUsYgYAlCkZQUapMJ74L1kQ=",
+    "url": "https://mediafilez.forgecdn.net/files/8384/560/Villagersplus-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Vinery-PT-BR-v1.zip",
+    "hash": "sha256-lhfe81vXBXWrVnbjWcmF7K2USfYT7RV3Ra3JrrnCIWQ=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/467/Vinery-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "VineryEs-Spanish-v1.0.0.zip",
+    "hash": "sha256-KFpy1fYQAAZ7h8PwBkvZBfK5ZcvGkvo+4GZ2+aSLE0A=",
+    "url": "https://mediafilez.forgecdn.net/files/9009/492/VineryEs-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Winterly-PT-BR-v1.zip",
+    "hash": "sha256-Z28BHnVDtmNLV4UjL3Gia4vUOzbL0vA5UOFa85AS3IY=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/540/Winterly-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Wizards-PT-BR-v1.zip",
+    "hash": "sha256-ifGWJjtLI+v8Y5B243F9u7JAZvIBHZNfxgzEQrY5j3k=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/470/Wizards-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "Zenith-PT-BR-v1.zip",
+    "hash": "sha256-AT3RCe5TcqUrjB80tbGJqVw68/nDC55S+bHZogOj6GQ=",
+    "url": "https://mediafilez.forgecdn.net/files/7194/544/Zenith-PT-BR-v1.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "ZenithEs-Spanish-v1.0.0.zip",
+    "hash": "sha256-vnxJl/CBL74aIeRlbXOxk5EX3WAb4gG9BXYfHHG7bWw=",
+    "url": "https://mediafilez.forgecdn.net/files/8636/491/ZenithEs-Spanish-v1.0.0.zip"
+  },
+  {
+    "dir": "resourcepacks",
+    "name": "§cMine_Cells§6_3D_Weapons§8_1.0.1.zip",
+    "hash": "sha256-qnKXfE7HynERfg0yIf1reE684oMVXLA8nvIDKMgpQcw=",
+    "url": "https://mediafilez.forgecdn.net/files/5132/915/%C2%A7cMine_Cells%C2%A76_3D_Weapons%C2%A78_1.0.1.zip"
+  },
+  {
+    "dir": "shaderpacks",
+    "name": "ComplementaryReimagined_r5.9.3.zip",
+    "hash": "sha256-/tbIeecyz3/HvGVw67He9DI1qn6W9ihZ+9vb+gtISzg=",
+    "url": "https://mediafilez.forgecdn.net/files/8884/654/ComplementaryReimagined_r5.9.3.zip"
+  },
+  {
+    "dir": "shaderpacks",
+    "name": "Hysteria-Shaders-Universal-v1.2.2.zip",
+    "hash": "sha256-lv1k+QWKlk1wFJM8VPjV2IM/yghUsgqC+MdyxYOPdtY=",
+    "url": "https://mediafilez.forgecdn.net/files/8162/208/Hysteria-Shaders-Universal-v1.2.2.zip"
+  },
+  {
+    "dir": "shaderpacks",
+    "name": "Insanity-Shader-Universal-v1.650.zip",
+    "hash": "sha256-7Q7OdQAwdYSnu6Cahy/eOd94/PobkPPk+sNtpg6WpRE=",
+    "url": "https://mediafilez.forgecdn.net/files/5424/730/Insanity-Shader-Universal-v1.650.zip"
+  },
+  {
+    "dir": "shaderpacks",
+    "name": "Pastel-Shaders-Universal-v1.200.zip",
+    "hash": "sha256-ctEAqodxdyR6avzmRPBch/12s0GueMpUmrDP7I6GqtE=",
+    "url": "https://mediafilez.forgecdn.net/files/5424/733/Pastel-Shaders-Universal-v1.200.zip"
+  }
+]
