@@ -30,15 +30,13 @@
       window-padding-x = 20;
       window-padding-y = 20;
       focus-follows-mouse = true;
-      font-size = 12;
+      font-size = lib.mkDefault 12;
       shell-integration = "detect";
       font-family = "Iosevka Extended";
       # Iosevka cv47 picks the lowercase l variant, 8 = tailed-serifed
       font-feature = "cv47=8";
       font-shaping-break = "no-cursor";
       window-decoration = "none";
-      # every window starts a fresh zellij session
-      command = "${config.programs.zellij.package}/bin/zellij";
     };
   };
   xdg.configFile."ghostty/shaders".source = pkgs.fetchFromGitHub {

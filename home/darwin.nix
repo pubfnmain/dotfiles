@@ -7,6 +7,7 @@
     package = pkgs.ghostty-bin;
     # nix owns the version, stop Sparkle updating the app
     settings.auto-update = "off";
+    settings.font-size = 14;
   };
 
   # mkAfter keeps this after the shared paths, matching append order
