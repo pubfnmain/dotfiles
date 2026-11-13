@@ -31,7 +31,7 @@
   # caffeinate -i blocks idle sleep while it runs (lid-close sleep still wins)
   launchd.user.agents.claude-remote-control.serviceConfig = {
     ProgramArguments = [ "/usr/bin/caffeinate" "-i" "${pkgs.claude-code}/bin/claude" "remote-control" ];
-    WorkingDirectory = "/Users/${username}/projects/dotfiles";
+    WorkingDirectory = "/Users/${username}";
     # launchd agents get a bare PATH; give spawned sessions the same tools as the shell
     EnvironmentVariables.PATH = "/Users/${username}/.cargo/bin:/etc/profiles/per-user/${username}/bin:/run/current-system/sw/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
     RunAtLoad = true;

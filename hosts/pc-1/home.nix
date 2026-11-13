@@ -34,7 +34,7 @@
     Unit.Description = "Claude Code Remote Control";
     Service = {
       ExecStart = "${pkgs.claude-code}/bin/claude remote-control";
-      WorkingDirectory = "%h/projects/dotfiles";
+      WorkingDirectory = "%h";
       Restart = "on-failure";
       RestartSec = 10;
       # user units get a bare PATH; give spawned sessions the same tools as the shell
