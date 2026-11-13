@@ -74,6 +74,8 @@
     # wheel also grants iwctl access via iwd's D-Bus policy
     extraGroups = [ "wheel" ];
     shell = pkgs.fish;
+    # starts user services at boot without a login, for claude-remote-control in home.nix
+    linger = true;
   };
 
   system.stateVersion = "25.11";

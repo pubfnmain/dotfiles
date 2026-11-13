@@ -29,6 +29,20 @@
     gtk.enable = true;
   };
 
+  # Remote Control server for claude.ai/code and the mobile app; logs via journalctl --user -u claude-remote-control
+  systemd.user.services.claude-remote-control = {
+    Unit.Description = "Claude Code Remote Control";
+    Service = {
+      ExecStart = "${pkgs.claude-code}/bin/claude remote-control";
+      WorkingDirectory = "%h/projects/dotfiles";
+      Restart = "on-failure";
+      RestartSec = 10;
+      # user units get a bare PATH; give spawned sessions the same tools as the shell
+      Environment = "PATH=%h/.cargo/bin:/etc/profiles/per-user/%u/bin:/run/current-system/sw/bin";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   # based on upstream's default-config.kdl; niri ignores its built-in defaults once this file exists
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
 }
