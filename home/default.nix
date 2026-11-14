@@ -8,9 +8,12 @@
     just
     nodejs
     obsidian
+    pandoc
     postgresql
     # toolchains install to ~/.cargo, already on PATH via fish shellInit
     rustup
+    # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
+    typst
   ];
 
   # rustup ships without a toolchain; pick stable once, later switches via `rustup default` stick
@@ -100,6 +103,9 @@
       number = true;
       relativenumber = true;
       shiftwidth = 2;
+      # literal tabs (Go, Makefiles) display 4 cols wide; indenting still uses shiftwidth
+      tabstop = 4;
+      swapfile = false;
       # no statusline, tabline and cmdline cover what it showed
       laststatus = 0;
     };
@@ -156,6 +162,27 @@
       ts_ls.enable = true;
       gopls.enable = true;
       rust_analyzer.enable = true;
+    };
+
+    plugins.conform-nvim = {
+      enable = true;
+      # adds formatter packages to nvim's PATH only, not home.packages
+      autoInstall.enable = true;
+      # use rustup's rustfmt so it matches the project's toolchain/edition
+      autoInstall.overrides.rustfmt = null;
+      settings = {
+        formatters_by_ft = {
+          go = [ "goimports" ];
+          rust = [ "rustfmt" ];
+          javascript = [ "prettierd" ];
+          javascriptreact = [ "prettierd" ];
+          typescript = [ "prettierd" ];
+          typescriptreact = [ "prettierd" ];
+          json = [ "prettierd" ];
+        };
+        # filetypes without a formatter above fall back to LSP formatting
+        format_on_save = { timeout_ms = 500; lsp_format = "fallback"; };
+      };
     };
 
     # buffer list tabline, replaces mini.tabline

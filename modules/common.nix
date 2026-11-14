@@ -4,7 +4,8 @@
   environment.shells = [ pkgs.fish ];
   programs.fish.enable = true;
 
-  fonts.packages = [ pkgs.iosevka-bin ];
+  # ibm-plex builds every Plex family (mono, serif, CJK...) unless narrowed
+  fonts.packages = [ pkgs.iosevka-bin pkgs.inter (pkgs.ibm-plex.override { families = [ "sans" ]; }) ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
