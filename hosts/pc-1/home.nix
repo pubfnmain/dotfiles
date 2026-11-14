@@ -8,6 +8,8 @@
     pkgs.telegram-desktop
     # dig; macOS ships it in the base system
     pkgs.dnsutils
+    # image viewer; macOS has Preview
+    pkgs.imv
     # client for the prominence server in minecraft/default.nix
     # status bar, spawned by name from niri/config.kdl
     prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
