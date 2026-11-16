@@ -10,6 +10,8 @@
     pkgs.dnsutils
     # image viewer; macOS has Preview
     pkgs.imv
+    # wallpaper, spawned from niri/config.kdl
+    pkgs.swaybg
     # client for the prominence server in minecraft/default.nix
     # status bar, spawned by name from niri/config.kdl
     prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -47,4 +49,6 @@
 
   # based on upstream's default-config.kdl; niri ignores its built-in defaults once this file exists
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+  # fixed path for swaybg in niri/config.kdl
+  xdg.dataFile."wallpaper.png".source = ../../wallpapers/wallpaper.png;
 }

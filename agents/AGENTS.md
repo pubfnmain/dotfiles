@@ -70,6 +70,6 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Write concise comments. Explain why, not how.
 - Single-edit task: apply the change, commit.
 - Multi-step: commit every step:
-  - Change → run check → commit. Never commit broken.
+  - Change → run check → commit.
   - Fewer real steps beats many micro-steps.
 

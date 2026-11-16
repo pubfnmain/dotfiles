@@ -5,15 +5,18 @@
   home.packages = with pkgs; [
     btop
     claude-code
+    devenv
     just
     nodejs
     obsidian
     pandoc
     postgresql
+    python3
     # toolchains install to ~/.cargo, already on PATH via fish shellInit
     rustup
     # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
     typst
+    unzip
   ];
 
   # global agent instructions, one source shared with other agents
@@ -85,7 +88,28 @@
     nix-direnv.enable = true;
   };
   programs.gh.enable = true;
-  programs.zellij.enable = true;
+  programs.zellij = {
+    enable = true;
+    # zellij ignores the terminal theme for its own UI, so mirror Ghostty's Mellow palette
+    settings.theme = "mellow";
+    themes.mellow = ''
+      themes {
+        mellow {
+          fg "#c9c7cd"
+          bg "#2a2a2d"
+          black "#161617"
+          red "#f5a191"
+          green "#90b99f"
+          yellow "#e6b99d"
+          blue "#aca1cf"
+          magenta "#e29eca"
+          cyan "#ea83a5"
+          white "#c1c0d4"
+          orange "#ffae9f"
+        }
+      }
+    '';
+  };
   programs.zoxide.enable = true;
   programs.go.enable = true;
   programs.git = {
@@ -118,7 +142,12 @@
     # nixvim has no mellow module, load plugin directly to match Ghostty theme
     extraPlugins = [ pkgs.vimPlugins.mellow-nvim ];
     colorscheme = "mellow";
-    plugins.treesitter.enable = true;
+    plugins.treesitter = {
+      enable = true;
+      # nixvim defaults these to off; without highlight, parsers sit unused
+      highlight.enable = true;
+      indent.enable = true;
+    };
     plugins.telescope = {
       enable = true;
       keymaps = {
@@ -139,6 +168,78 @@
     keymaps = [
       { mode = "n"; key = "<leader>gb"; action = "<cmd>Gitsigns blame<CR>"; options.desc = "Git blame (file)"; }
       { mode = "n"; key = "<leader>gl"; action = "<cmd>Gitsigns blame_line<CR>"; options.desc = "Git blame (line popup)"; }
+      # normal mode only, so operator-pending cgn/dgn still work
+      { mode = "n"; key = "gn"; action = "<cmd>bnext<CR>"; options.desc = "Next buffer"; }
+      { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
+    ];
+    # REPL in a right split; quarto sends ```python fences here, and in .py buffers
+    # <leader>sb sends the `# %%` block under the cursor
+    plugins.iron = {
+      enable = true;
+      settings = {
+        config = {
+          scratch_repl = true;
+          repl_open_cmd.__raw = ''require("iron.view").right("40%")'';
+          repl_definition.python = {
+            # runs per REPL start, so it picks up the uv project / nix shell nvim was opened in
+            command.__raw = ''
+              function()
+                if vim.fn.executable("uv") == 1 and vim.fs.root(0, "uv.lock") then
+                  return { "uv", "run", "--with", "ipython", "ipython", "--no-autoindent" }
+                elseif vim.fn.executable("ipython") == 1 then
+                  return { "ipython", "--no-autoindent" }
+                end
+                return { "python3" }
+              end
+            '';
+            format.__raw = ''require("iron.fts.common").bracketed_paste_python'';
+            block_dividers = [ "# %%" "#%%" ];
+          };
+        };
+        keymaps = {
+          toggle_repl = "<leader>sr";
+          restart_repl = "<leader>sR";
+          send_motion = "<leader>sc";
+          visual_send = "<leader>sc";
+          send_line = "<leader>sl";
+          send_code_block = "<leader>sb";
+          send_code_block_and_move = "<leader>sn";
+          send_file = "<leader>sf";
+          interrupt = "<leader>si";
+          clear = "<leader>sx";
+          exit = "<leader>sq";
+        };
+      };
+    };
+    # notebooks authored as plain .md with ```python fences: quarto's runner sends fences to iron,
+    # otter gives LSP inside them
+    plugins.otter.enable = true;
+    plugins.quarto = {
+      enable = true;
+      settings = {
+        # "curly" would only match quarto-style ```{python} fences
+        lspFeatures.chunks = "all";
+        # nixvim's enum lags quarto, which supports "iron"
+        codeRunner = { enabled = true; default_method.__raw = ''"iron"''; };
+      };
+    };
+    autoCmd = [
+      {
+        # quarto only self-activates on .qmd; scope to buffers with real files so hover/doc floats aren't touched
+        event = "FileType";
+        pattern = "markdown";
+        callback.__raw = ''
+          function(args)
+            if vim.bo[args.buf].buftype ~= "" then return end
+            require("quarto").activate()
+            local runner = require("quarto.runner")
+            local map = function(lhs, fn, desc) vim.keymap.set("n", lhs, fn, { buffer = args.buf, desc = desc }) end
+            map("<leader>rc", runner.run_cell, "Run code block")
+            map("<leader>ra", runner.run_above, "Run code blocks above")
+            map("<leader>rA", runner.run_all, "Run all code blocks")
+          end
+        '';
+      }
     ];
     plugins.lspconfig.enable = true;
     plugins.blink-cmp = {
@@ -165,7 +266,15 @@
       ts_ls.enable = true;
       gopls.enable = true;
       rust_analyzer.enable = true;
+      # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
+      # so projects without the plugin installed still format
+      svelte.enable = true;
     };
+    # buffer-local on LspAttach, so plain gd/gD still work without a server
+    lsp.keymaps = [
+      { key = "gd"; lspBufAction = "definition"; options.desc = "Go to definition"; }
+      { key = "gD"; lspBufAction = "declaration"; options.desc = "Go to declaration"; }
+    ];
 
     plugins.conform-nvim = {
       enable = true;

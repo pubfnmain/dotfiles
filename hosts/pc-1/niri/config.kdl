@@ -275,6 +275,8 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-sh-at-startup "while true; do date +\"%a %d %b %H:%M\"; sleep 5; done | ergo -r -f \"Iosevka Extended 14\""
+// image is linked there by xdg.dataFile in home.nix
+spawn-sh-at-startup "swaybg -m fill -i ~/.local/share/wallpaper.png"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

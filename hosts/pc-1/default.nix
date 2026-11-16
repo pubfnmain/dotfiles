@@ -1,5 +1,5 @@
 { pkgs, username, ... }: {
-  imports = [ ./hardware-configuration.nix ./minecraft ];
+  imports = [ ./hardware-configuration.nix ./minecraft /* ./cloudflared.nix */ ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
