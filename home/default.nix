@@ -16,6 +16,9 @@
     typst
   ];
 
+  # global agent instructions, one source shared with other agents
+  home.file.".claude/CLAUDE.md".source = ../agents/AGENTS.md;
+
   # rustup ships without a toolchain; pick stable once, later switches via `rustup default` stick
   home.activation.rustupDefault = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if ! ${pkgs.rustup}/bin/rustup default >/dev/null 2>&1; then
