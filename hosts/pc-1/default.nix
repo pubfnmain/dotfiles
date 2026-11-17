@@ -8,6 +8,7 @@
   time.timeZone = "Asia/Bishkek";
   # iwd only handles wifi auth, dhcpcd (NixOS default) still assigns addresses
   networking.wireless.iwd.enable = true;
+  networking.firewall.allowedUDPPorts = [ 5353 ];  # mDNS for adb discovery
 
   services.tailscale = {
     enable = true;
