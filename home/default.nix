@@ -3,6 +3,8 @@
   home.stateVersion = "25.11";
 
   home.packages = with pkgs; [
+    # adb/fastboot; on pc-1 systemd's uaccess rules grant USB access, no adbusers group needed
+    android-tools
     btop
     claude-code
     devenv
