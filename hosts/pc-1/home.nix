@@ -10,6 +10,8 @@
     pkgs.dnsutils
     # image viewer; macOS has Preview
     pkgs.imv
+    # android IDE, pc-1 only
+    pkgs.android-studio
     # wallpaper, spawned from niri/config.kdl
     pkgs.swaybg
     # client for the prominence server in minecraft/default.nix
