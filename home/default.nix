@@ -24,6 +24,15 @@
   # global agent instructions, one source shared with other agents
   home.file.".claude/CLAUDE.md".source = ../agents/AGENTS.md;
 
+  # merged in rather than linked: claude writes settings.json itself (theme, plugins); empty strings drop commit/PR attribution
+  home.activation.claudeNoAttribution = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    f="$HOME/.claude/settings.json"
+    run mkdir -p "$HOME/.claude"
+    [ -s "$f" ] || echo '{}' > "$f"
+    tmp=$(mktemp)
+    ${pkgs.jq}/bin/jq '.attribution = { commit: "", pr: "" }' "$f" > "$tmp" && cat "$tmp" > "$f"; rm -f "$tmp"
+  '';
+
   # rustup ships without a toolchain; pick stable once, later switches via `rustup default` stick
   home.activation.rustupDefault = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if ! ${pkgs.rustup}/bin/rustup default >/dev/null 2>&1; then
