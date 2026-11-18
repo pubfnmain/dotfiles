@@ -6,7 +6,6 @@
     # adb/fastboot; on pc-1 systemd's uaccess rules grant USB access, no adbusers group needed
     android-tools
     btop
-    claude-code
     devenv
     just
     nodejs
@@ -21,17 +20,18 @@
     unzip
   ];
 
-  # global agent instructions, one source shared with other agents
-  home.file.".claude/CLAUDE.md".source = ../agents/AGENTS.md;
-
-  # merged in rather than linked: claude writes settings.json itself (theme, plugins); empty strings drop commit/PR attribution
-  home.activation.claudeNoAttribution = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    f="$HOME/.claude/settings.json"
-    run mkdir -p "$HOME/.claude"
-    [ -s "$f" ] || echo '{}' > "$f"
-    tmp=$(mktemp)
-    ${pkgs.jq}/bin/jq '.attribution = { commit: "", pr: "" }' "$f" > "$tmp" && cat "$tmp" > "$f"; rm -f "$tmp"
-  '';
+  # settings.json is a read-only store link so removed keys don't linger; in-app /config and /plugin changes won't persist
+  programs.claude-code = {
+    enable = true;
+    # global agent instructions, one source shared with other agents
+    context = ../agents/AGENTS.md;
+    settings = {
+      theme = "dark";
+      enabledPlugins."rust-analyzer-lsp@claude-plugins-official" = true;
+      # empty strings drop the commit trailer and PR footer
+      attribution = { commit = ""; pr = ""; };
+    };
+  };
 
   # rustup ships without a toolchain; pick stable once, later switches via `rustup default` stick
   home.activation.rustupDefault = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
