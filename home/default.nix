@@ -159,6 +159,9 @@
       highlight.enable = true;
       indent.enable = true;
     };
+    plugins.nvim-autopairs.enable = true;
+    # treesitter-based, so it works in jsx/tsx/svelte/html
+    plugins.ts-autotag.enable = true;
     plugins.telescope = {
       enable = true;
       keymaps = {
