@@ -39,6 +39,10 @@
     };
   in
   {
+    packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (system: {
+      web-fonts = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/web-fonts { };
+    });
+
     darwinConfigurations."mac-1" = nix-darwin.lib.darwinSystem {
       inherit specialArgs;
       modules = [
