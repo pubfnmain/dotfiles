@@ -277,7 +277,8 @@
     };
 
     lsp.servers = {
-      ts_ls.enable = true;
+      # TS 7 native LSP; ts_ls needs tsserver.js, which TS 7 no longer ships
+      tsc.enable = true;
       gopls.enable = true;
       rust_analyzer.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
