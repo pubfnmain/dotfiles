@@ -281,9 +281,10 @@
       tsc.enable = true;
       gopls.enable = true;
       rust_analyzer.enable = true;
+      cssls.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
       # so projects without the plugin installed still format
-      svelte.enable = true;
+      # svelte.enable = true;
     };
     # buffer-local on LspAttach, so plain gd/gD still work without a server
     lsp.keymaps = [
