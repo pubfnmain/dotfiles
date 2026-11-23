@@ -44,7 +44,6 @@
     enable = true;
     settings = {
       cursor-style = "block";
-      custom-shader = "shaders/cursor_warp.glsl";
       shell-integration-features = "no-cursor";
       theme = "Mellow";
       window-padding-x = 20;
@@ -59,13 +58,6 @@
       window-decoration = "none";
     };
   };
-  xdg.configFile."ghostty/shaders".source = pkgs.fetchFromGitHub {
-    owner = "sahaj-b";
-    repo = "ghostty-cursor-shaders";
-    rev = "0a274beac8b93ee6ce6b94402b7313a0417b8e38";
-    hash = "sha256-B7B6K7Ee4uJlW8zzLP3ILgddnbcIQyNimY+rVllzbR0=";
-  };
-
   programs.chromium = {
     enable = true;
     # ungoogled-chromium can't install from the Web Store, so pin the crx; bump version, url and hash together
