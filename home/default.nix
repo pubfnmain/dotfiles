@@ -40,22 +40,33 @@
     fi
   '';
 
-  programs.ghostty = {
+  programs.alacritty = {
     enable = true;
     settings = {
-      cursor-style = "block";
-      shell-integration-features = "no-cursor";
-      theme = "Mellow";
-      window-padding-x = 20;
-      window-padding-y = 20;
-      focus-follows-mouse = true;
-      font-size = lib.mkDefault 12;
-      shell-integration = "detect";
-      font-family = "Iosevka Extended";
-      # Iosevka cv47 picks the lowercase l variant, 8 = tailed-serifed
-      font-feature = "cv47=8";
-      font-shaping-break = "no-cursor";
-      window-decoration = "none";
+      window = {
+        padding = { x = 20; y = 20; };
+        decorations = "None";
+      };
+      # no font-feature option, cv47=8 is baked into pkgs/iosevka-extended
+      font = {
+        normal.family = "Iosevka Extended";
+        size = lib.mkDefault 12;
+      };
+      cursor.style.shape = "Block";
+      # Mellow palette, copied from Ghostty's bundled theme
+      colors = {
+        primary = { background = "#161617"; foreground = "#c9c7cd"; };
+        cursor = { text = "#161617"; cursor = "#cac9dd"; };
+        selection = { text = "#c1c0d4"; background = "#2a2a2d"; };
+        normal = {
+          black = "#27272a"; red = "#f5a191"; green = "#90b99f"; yellow = "#e6b99d";
+          blue = "#aca1cf"; magenta = "#e29eca"; cyan = "#ea83a5"; white = "#c1c0d4";
+        };
+        bright = {
+          black = "#424246"; red = "#ffae9f"; green = "#9dc6ac"; yellow = "#f0c5a9";
+          blue = "#b9aeda"; magenta = "#ecaad6"; cyan = "#f591b2"; white = "#cac9dd";
+        };
+      };
     };
   };
   programs.chromium = {
@@ -93,7 +104,7 @@
   programs.gh.enable = true;
   programs.zellij = {
     enable = true;
-    # zellij ignores the terminal theme for its own UI, so mirror Ghostty's Mellow palette
+    # zellij ignores the terminal theme for its own UI, so mirror alacritty's Mellow palette
     settings.theme = "mellow";
     themes.mellow = ''
       themes {
@@ -142,7 +153,7 @@
 
     globals.mapleader = " ";
 
-    # nixvim has no mellow module, load plugin directly to match Ghostty theme
+    # nixvim has no mellow module, load plugin directly to match alacritty theme
     extraPlugins = [ pkgs.vimPlugins.mellow-nvim ];
     colorscheme = "mellow";
     plugins.treesitter = {

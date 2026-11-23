@@ -1,4 +1,4 @@
-# home-manager config for pc-1 only; ghostty itself comes from home/default.nix
+# home-manager config for pc-1 only; alacritty itself comes from home/default.nix
 { pkgs, ergo, prismlauncher, ... }: {
   home.packages = [
     pkgs.wmenu
