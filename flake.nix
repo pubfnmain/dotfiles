@@ -41,6 +41,7 @@
   {
     packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (system: {
       web-fonts = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/web-fonts { };
+      iosevka-extended = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/iosevka-extended { };
     });
 
     darwinConfigurations."mac-1" = nix-darwin.lib.darwinSystem {

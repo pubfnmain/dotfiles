@@ -5,7 +5,8 @@
   programs.fish.enable = true;
 
   # ibm-plex builds every Plex family (mono, serif, CJK...) unless narrowed
-  fonts.packages = [ pkgs.iosevka-bin pkgs.inter (pkgs.ibm-plex.override { families = [ "sans" ]; }) ];
+  # iosevka-extended replaces iosevka-bin: only the Extended family, with cv47 baked in
+  fonts.packages = [ (pkgs.callPackage ../pkgs/iosevka-extended { }) pkgs.inter (pkgs.ibm-plex.override { families = [ "sans" ]; }) ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
