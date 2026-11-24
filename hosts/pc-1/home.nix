@@ -6,6 +6,8 @@
     pkgs.gcc
     # mac-1 uses the native macOS app from the telegram cask instead
     pkgs.telegram-desktop
+    # electron; runs native Wayland via NIXOS_OZONE_WL in default.nix
+    pkgs.discord
     # dig; macOS ships it in the base system
     pkgs.dnsutils
     # image viewer; macOS has Preview
