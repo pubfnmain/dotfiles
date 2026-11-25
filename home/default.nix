@@ -11,6 +11,7 @@
     nodejs
     obsidian
     pandoc
+    pnpm
     postgresql
     python3
     # toolchains install to ~/.cargo, already on PATH via fish shellInit
