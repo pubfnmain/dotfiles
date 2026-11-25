@@ -34,7 +34,11 @@
       home-manager.backupFileExtension = "backup";
       # ergo only builds for x86_64-linux, so modules get the flake and pc-1 picks the package
       home-manager.extraSpecialArgs = { inherit ergo; inherit prismlauncher; };
-      home-manager.sharedModules = [ nixvim.homeModules.nixvim ];
+      home-manager.sharedModules = [
+        nixvim.homeModules.nixvim
+        # acknowledge nixvim runs on our nixpkgs (via follows), silences its pin-mismatch warning
+        { programs.nixvim.nixpkgs.source = nixpkgs; }
+      ];
       home-manager.users.${username} = import ./home;
     };
   in
