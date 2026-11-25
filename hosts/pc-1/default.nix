@@ -29,6 +29,13 @@
     modesetting.enable = true;
   };
 
+  # OpenRGB for motherboard/RAM/ARGB lighting; i2c-dev needed for SMBus devices (RAM, board)
+  services.hardware.openrgb = {
+    enable = true;
+    motherboard = "intel";
+  };
+  hardware.i2c.enable = true;
+
   # TUI login on tty1; lists the niri session that programs.niri registers
   services.displayManager.ly.enable = true;
   programs.niri.enable = true;
