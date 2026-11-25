@@ -36,6 +36,9 @@
   };
   hardware.i2c.enable = true;
 
+  # stub ld.so for generic linux binaries, e.g. pnpm self-downloading the version a project pins
+  programs.nix-ld.enable = true;
+
   # TUI login on tty1; lists the niri session that programs.niri registers
   services.displayManager.ly.enable = true;
   programs.niri.enable = true;
