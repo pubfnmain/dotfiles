@@ -19,6 +19,8 @@
     # yt-dlp merges/remuxes streams through ffmpeg
     pkgs.yt-dlp
     pkgs.ffmpeg
+    # video player; plays URLs through yt-dlp above
+    pkgs.mpv
     # client for the prominence server in minecraft/default.nix
     # status bar, spawned by name from niri/config.kdl
     prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
