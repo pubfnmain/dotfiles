@@ -16,6 +16,9 @@
     pkgs.android-studio
     # wallpaper, spawned from niri/config.kdl
     pkgs.swaybg
+    # yt-dlp merges/remuxes streams through ffmpeg
+    pkgs.yt-dlp
+    pkgs.ffmpeg
     # client for the prominence server in minecraft/default.nix
     # status bar, spawned by name from niri/config.kdl
     prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
