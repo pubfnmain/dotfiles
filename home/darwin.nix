@@ -3,6 +3,8 @@
   home.sessionVariables.CLICOLOR = "1";
 
   programs.alacritty.settings.font.size = 15;
+  # Option keys send Alt (M-) instead of composing special chars
+  programs.alacritty.settings.window.option_as_alt = "Both";
 
   # mkAfter keeps this after the shared paths, matching append order
   # nixpkgs chromium is Linux-only, the app comes from the ungoogled-chromium brew cask
