@@ -44,10 +44,7 @@
   programs.alacritty = {
     enable = true;
     settings = {
-      window = {
-        padding = { x = 20; y = 20; };
-        decorations = "None";
-      };
+      window.padding = { x = 20; y = 20; };
       # no font-feature option, cv47=8 is baked into pkgs/iosevka-extended
       font = {
         normal.family = "Iosevka Extended";

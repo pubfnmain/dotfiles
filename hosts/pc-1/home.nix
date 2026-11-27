@@ -27,6 +27,9 @@
     ergo.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
+  # niri draws no titlebars, drop alacritty's client-side ones; mac-1 keeps native decorations
+  programs.alacritty.settings.window.decorations = "None";
+
   # writes gtk3/4 prefer-dark and dconf color-scheme, which the portal hands to chromium/electron
   gtk = {
     enable = true;
