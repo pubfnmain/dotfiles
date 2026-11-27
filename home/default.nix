@@ -14,6 +14,8 @@
     pnpm
     postgresql
     python3
+    # OpenAPI CLI from npm, packaged locally
+    (callPackage ../pkgs/scalar-cli { })
     # toolchains install to ~/.cargo, already on PATH via fish shellInit
     rustup
     # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install

@@ -1,0 +1,8 @@
+{
+  "name": "scalar-cli-wrapper",
+  "version": "2.21.0",
+  "private": true,
+  "dependencies": {
+    "@scalar/cli": "2.21.0"
+  }
+}
