@@ -154,7 +154,11 @@
     globals.mapleader = " ";
 
     # nixvim has no mellow module, load plugin directly to match alacritty theme
-    extraPlugins = [ pkgs.vimPlugins.mellow-nvim ];
+    extraPlugins = [
+      pkgs.vimPlugins.mellow-nvim
+      # local file tree, see home/nvim/filetree
+      (pkgs.vimUtils.buildVimPlugin { name = "filetree"; src = ./nvim/filetree; })
+    ];
     colorscheme = "mellow";
     plugins.treesitter = {
       enable = true;
@@ -188,6 +192,7 @@
       # normal mode only, so operator-pending cgn/dgn still work
       { mode = "n"; key = "gn"; action = "<cmd>bnext<CR>"; options.desc = "Next buffer"; }
       { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
+      { mode = "n"; key = "<leader>e"; action = "<cmd>FileTree<CR>"; options.desc = "Toggle file tree"; }
     ];
     # REPL in a right split; quarto sends ```python fences here, and in .py buffers
     # <leader>sb sends the `# %%` block under the cursor
@@ -319,6 +324,8 @@
     # buffer list tabline, replaces mini.tabline
     # no '' in Lua below: it would end the Nix string
     extraConfigLua = ''
+      require("filetree").setup()
+
       function _G.BufTabline()
         local parts = {}
         local cur = vim.api.nvim_get_current_buf()
