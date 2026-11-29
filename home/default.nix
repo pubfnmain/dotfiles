@@ -189,6 +189,8 @@
       # normal mode only, so operator-pending cgn/dgn still work
       { mode = "n"; key = "gn"; action = "<cmd>bnext<CR>"; options.desc = "Next buffer"; }
       { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
+      { mode = "n"; key = "<leader>bd"; action = "<cmd>bdelete<CR>"; options.desc = "Delete buffer"; }
+      { mode = "n"; key = "yr"; action.__raw = "function() local r = vim.fn.expand('%') .. ':' .. vim.fn.line('.'); vim.fn.setreg('+', r); print(r) end"; options.desc = "Yank file:line ref"; }
     ];
     # REPL in a right split; quarto sends ```python fences here, and in .py buffers
     # <leader>sb sends the `# %%` block under the cursor
