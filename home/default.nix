@@ -335,6 +335,7 @@
       rust_analyzer.enable = true;
       cssls.enable = true;
       sqls.enable = true;
+      nixd.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
       # so projects without the plugin installed still format
       # svelte.enable = true;
