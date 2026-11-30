@@ -410,6 +410,8 @@
         return table.concat(parts, " ")
       end
       vim.o.ruler = true
+      -- wide ruler shares the cmdline row; truncate long ":w" file messages instead of wrapping into hit-enter
+      vim.opt.shortmess:append("t")
       -- %40( widens the ruler from its default 18 cols, %{%...%} lets the result carry highlights
       -- %l,%c%V is the default ruler position (%V adds virtual col when it differs, e.g. tabs)
       vim.o.rulerformat = "%40(%=%{%v:lua.DiagCounts()%}%*       %l,%c%V%)"
