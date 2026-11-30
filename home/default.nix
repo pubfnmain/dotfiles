@@ -193,6 +193,8 @@
       { mode = "n"; key = "gn"; action = "<cmd>bnext<CR>"; options.desc = "Next buffer"; }
       { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
       { mode = "n"; key = "<leader>e"; action = "<cmd>FileTree<CR>"; options.desc = "Toggle file tree"; }
+      { mode = "n"; key = "<leader>bd"; action = "<cmd>bdelete<CR>"; options.desc = "Delete buffer"; }
+      { mode = "n"; key = "yr"; action.__raw = "function() local r = vim.fn.expand('%') .. ':' .. vim.fn.line('.'); vim.fn.setreg('+', r); print(r) end"; options.desc = "Yank file:line ref"; }
     ];
     # REPL in a right split; quarto sends ```python fences here, and in .py buffers
     # <leader>sb sends the `# %%` block under the cursor
@@ -262,7 +264,49 @@
           end
         '';
       }
+      {
+        # json tags via gomodifytags; normal = struct under cursor, visual = selected fields
+        event = "FileType";
+        pattern = "go";
+        callback.__raw = ''
+          function(args)
+            local function add_json_tags(first, last)
+              local buf = args.buf
+              local file = vim.api.nvim_buf_get_name(buf)
+              if file == "" then file = "unnamed.go" end
+              local src = table.concat(vim.api.nvim_buf_get_lines(buf, 0, -1, false), "\n") .. "\n"
+              local cmd = { "gomodifytags", "-file", file, "-modified", "-format", "source",
+                "-add-tags", "json", "-transform", "camelcase" }
+              if first then
+                vim.list_extend(cmd, { "-line", first .. "," .. last })
+              else
+                -- 0-based byte offset of cursor
+                vim.list_extend(cmd, { "-offset", tostring(vim.fn.line2byte(vim.fn.line(".")) + vim.fn.col(".") - 2) })
+              end
+              -- -modified reads the unsaved buffer as an archive: name, byte size, contents
+              local res = vim.system(cmd, { stdin = file .. "\n" .. #src .. "\n" .. src }):wait()
+              if res.code ~= 0 then
+                vim.notify(vim.trim(res.stderr), vim.log.levels.ERROR)
+                return
+              end
+              local lines = vim.split(res.stdout, "\n")
+              if lines[#lines] == "" then table.remove(lines) end
+              local view = vim.fn.winsaveview()
+              vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+              vim.fn.winrestview(view)
+            end
+            vim.keymap.set("n", "<leader>tj", function() add_json_tags() end,
+              { buffer = args.buf, desc = "Add json tags (struct)" })
+            vim.keymap.set("x", "<leader>tj", function()
+              local a, b = vim.fn.line("v"), vim.fn.line(".")
+              vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "nx", false)
+              add_json_tags(math.min(a, b), math.max(a, b))
+            end, { buffer = args.buf, desc = "Add json tags (selected fields)" })
+          end
+        '';
+      }
     ];
+    extraPackages = [ pkgs.gomodifytags ];
     plugins.lspconfig.enable = true;
     plugins.blink-cmp = {
       enable = true;
@@ -290,6 +334,7 @@
       gopls.enable = true;
       rust_analyzer.enable = true;
       cssls.enable = true;
+      sqls.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
       # so projects without the plugin installed still format
       # svelte.enable = true;
