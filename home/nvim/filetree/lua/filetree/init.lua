@@ -1,4 +1,4 @@
--- minimal file tree: sidebar on the right, files open in the window to its left
+-- minimal file tree: sidebar on the left, files open in the window to its right
 local M = {}
 local uv = vim.uv
 local api = vim.api
@@ -55,10 +55,12 @@ local function target_win()
   if w and api.nvim_win_is_valid(w) and api.nvim_win_get_tabpage(w) == api.nvim_get_current_tabpage() and w ~= state.win then
     return w
   end
-  -- no usable window: split one off to the left of the tree
+  -- no usable window: split one off to the right of the tree
   local placeholder = api.nvim_create_buf(false, true)
   vim.bo[placeholder].bufhidden = "wipe"
-  w = api.nvim_open_win(placeholder, false, { split = "left", win = state.win })
+  w = api.nvim_open_win(placeholder, false, { split = "right", win = state.win })
+  -- split may inherit the tree's winfixbuf, which would block :edit
+  api.nvim_set_option_value("winfixbuf", false, { win = w })
   api.nvim_win_set_width(state.win, width)
   return w
 end
@@ -85,6 +87,10 @@ local function create_buf()
   map("<CR>", activate)
   map("R", render)
   map("q", M.close)
+  -- buffer cycling targets the file window, tree stays put
+  local cycle = function(cmd) return function() api.nvim_win_call(target_win(), function() vim.cmd(cmd) end) end end
+  map("gn", cycle("bnext"))
+  map("gp", cycle("bprevious"))
 end
 
 function M.close()
@@ -98,11 +104,11 @@ function M.toggle()
   local prev = api.nvim_get_current_win()
   state.root = vim.fn.getcwd()
   if not (state.buf and api.nvim_buf_is_valid(state.buf)) then create_buf() end
-  -- win = -1: full-height split at the far right
-  state.win = api.nvim_open_win(state.buf, true, { split = "right", win = -1, width = width })
+  -- win = -1: full-height split at the far left
+  state.win = api.nvim_open_win(state.buf, true, { split = "left", win = -1, width = width })
   state.target = prev
   -- local scope only: windows split off the tree revert to global values once they load a file
-  local opts = { number = false, relativenumber = false, signcolumn = "no", cursorline = true, winfixwidth = true, wrap = false }
+  local opts = { number = false, relativenumber = false, signcolumn = "no", cursorline = true, winfixwidth = true, winfixbuf = true, wrap = false }
   for o, v in pairs(opts) do api.nvim_set_option_value(o, v, { win = state.win, scope = "local" }) end
   render()
 end
