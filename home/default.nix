@@ -337,15 +337,16 @@
       sqls = {
         enable = true;
         # sqls ignores env vars; feed it DATABASE_URL (set per project via direnv), read at nvim startup
-        config.settings.__raw = ''
+        # init_options, not settings: settings arrive after initialize, so sqls would log "no database connection" first
+        config.init_options.__raw = ''
           (function()
             local url = os.getenv("DATABASE_URL")
             local driver = url and ({
               postgres = "postgresql", postgresql = "postgresql",
               mysql = "mysql", sqlite = "sqlite3", sqlite3 = "sqlite3",
             })[url:match("^(%w+)://")]
-            if not driver then return {} end
-            return { sqls = { connections = { { driver = driver, dataSourceName = url } } } }
+            if not driver then return nil end
+            return { connectionConfig = { driver = driver, dataSourceName = url } }
           end)()
         '';
       };
