@@ -361,6 +361,8 @@
           typescript = [ "prettierd" ];
           typescriptreact = [ "prettierd" ];
           json = [ "prettierd" ];
+          # nixd's LSP formatting shells out to nixfmt, missing from PATH -> error + hit-enter on :w
+          nix = [ "nixfmt" ];
         };
         # filetypes without a formatter above fall back to LSP formatting
         format_on_save = { timeout_ms = 500; lsp_format = "fallback"; };
