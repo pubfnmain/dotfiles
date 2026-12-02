@@ -334,7 +334,21 @@
       gopls.enable = true;
       rust_analyzer.enable = true;
       cssls.enable = true;
-      sqls.enable = true;
+      sqls = {
+        enable = true;
+        # sqls ignores env vars; feed it DATABASE_URL (set per project via direnv), read at nvim startup
+        config.settings.__raw = ''
+          (function()
+            local url = os.getenv("DATABASE_URL")
+            local driver = url and ({
+              postgres = "postgresql", postgresql = "postgresql",
+              mysql = "mysql", sqlite = "sqlite3", sqlite3 = "sqlite3",
+            })[url:match("^(%w+)://")]
+            if not driver then return {} end
+            return { sqls = { connections = { { driver = driver, dataSourceName = url } } } }
+          end)()
+        '';
+      };
       nixd.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
       # so projects without the plugin installed still format
