@@ -7,6 +7,7 @@
     android-tools
     btop
     devenv
+    gitu
     just
     nodejs
     obsidian
