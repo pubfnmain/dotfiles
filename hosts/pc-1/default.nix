@@ -77,6 +77,18 @@
       # force Wayland: NIXOS_OZONE_WL doesn't reach chromium in every launch path
       # and the X11 fallback fails, niri doesn't provide an X server
       commandLineArgs = [ "--ozone-platform=wayland" ];
+      # merges with the shared list in home/default.nix; same crx pinning applies
+      extensions = [
+        {
+          id = "fcoeoabgfenejglbffodgkkbkcdhcgfn"; # claude
+          version = "1.0.109";
+          crxPath = pkgs.fetchurl {
+            name = "claude-1.0.109.crx";
+            url = "https://clients2.googleusercontent.com/crx/blobs/ARGaeZLfs02BzU3akEIJvj1zye8eLCCnxIgalMl9RCMQFIvexAN5yllUykaJoeIlvtwmr3o4RNCtWdr4iRCng1SAHuZtgoyHzcXtZPPi9Eep4yv1Ue1OU_FGRiiN505GFb-IAMZSmuU0wMw4Ne1NKLt-nKaSgQdP26-FKA/FCOEOABGFENEJGLBFFODGKKBKCDHCGFN_1_0_109_0.crx";
+            hash = "sha256-A23zTyr7lkf0KQMwCjgdEASwC1oMTbE1DV6Oi4KXoZA=";
+          };
+        }
+      ];
     };
   };
 
