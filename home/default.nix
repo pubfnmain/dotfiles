@@ -334,21 +334,12 @@
       gopls.enable = true;
       rust_analyzer.enable = true;
       cssls.enable = true;
-      sqls = {
+      # reads DATABASE_URL itself (set per project via direnv)
+      postgres_lsp = {
         enable = true;
-        # sqls ignores env vars; feed it DATABASE_URL (set per project via direnv), read at nvim startup
-        # init_options, not settings: settings arrive after initialize, so sqls would log "no database connection" first
-        config.init_options.__raw = ''
-          (function()
-            local url = os.getenv("DATABASE_URL")
-            local driver = url and ({
-              postgres = "postgresql", postgresql = "postgresql",
-              mysql = "mysql", sqlite = "sqlite3", sqlite3 = "sqlite3",
-            })[url:match("^(%w+)://")]
-            if not driver then return nil end
-            return { connectionConfig = { driver = driver, dataSourceName = url } }
-          end)()
-        '';
+        # default requires postgres-language-server.jsonc; attach in any project instead
+        config.root_markers = [ "postgres-language-server.jsonc" ".envrc" ".git" ];
+        config.workspace_required = false;
       };
       nixd.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
