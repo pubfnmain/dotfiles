@@ -7,6 +7,7 @@
     android-tools
     btop
     devenv
+    gitu
     just
     nodejs
     obsidian
@@ -334,7 +335,13 @@
       gopls.enable = true;
       rust_analyzer.enable = true;
       cssls.enable = true;
-      sqls.enable = true;
+      # reads DATABASE_URL itself (set per project via direnv)
+      postgres_lsp = {
+        enable = true;
+        # default requires postgres-language-server.jsonc; attach in any project instead
+        config.root_markers = [ "postgres-language-server.jsonc" ".envrc" ".git" ];
+        config.workspace_required = false;
+      };
       nixd.enable = true;
       # also formats .svelte via its bundled prettier-plugin-svelte (conform's lsp_format fallback),
       # so projects without the plugin installed still format
