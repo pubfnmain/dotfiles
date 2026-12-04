@@ -7,7 +7,7 @@
     android-tools
     btop
     devenv
-    gitu
+    lazygit
     just
     nodejs
     obsidian
