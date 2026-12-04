@@ -24,7 +24,7 @@
   homebrew = {
     enable = true;
     # telegram is the native macOS client, not the Qt telegram-desktop pc-1 gets from nixpkgs
-    casks = [ "affinity" "steam" "telegram" "ungoogled-chromium" ];
+    casks = [ "affinity" "rex-app" "steam" "telegram" "ungoogled-chromium" ];
   };
 
   # Remote Control server for claude.ai/code and the mobile app; sessions die if the Mac sleeps,
