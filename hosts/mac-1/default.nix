@@ -20,6 +20,25 @@
     DefaultSearchProviderSearchURL = "https://www.google.com/search?q={searchTerms}";
     DefaultSearchProviderSuggestURL = "https://www.google.com/complete/search?output=chrome&q={searchTerms}";
   };
+  # Rex keeps settings in user defaults; written on switch, quit Rex first or it may write old values back
+  system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+    "Workspace.darkThemeID" = "merino-dark";
+    "Workspace.lightThemeID" = "merino-light";
+    "Workspace.interfaceStyle" = "useTheme";
+    # width isn't a style option in Rex, so the full face name selects Extended
+    "Workspace.terminalFontName" = "Iosevka Extended";
+    "Workspace.terminalFontPointSize" = 14;
+    "Workspace.tabStyle" = "horizontal";
+    "Workspace.tabBarEdge" = "top";
+    "Workspace.tabIconTintMode" = "off";
+    "Workspace.sidebarPosition" = "left";
+    "Workspace.sidebarCollapsed" = false;
+    "Workspace.activityGrouping" = "priority";
+    "rex.agents.names-sessions" = false;
+    # brew owns updates
+    SUAutomaticallyUpdate = false;
+    SUEnableAutomaticChecks = false;
+  };
   # apps missing from nixpkgs; nix-darwin drives brew but Homebrew itself is installed by hand
   homebrew = {
     enable = true;
