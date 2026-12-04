@@ -1,7 +1,13 @@
-{ pkgs, username, ... }: {
+{ config, pkgs, username, ... }: {
   # users.users.*.shell needs knownUsers, which nix-darwin says not to use for admin users
   system.activationScripts.postActivation.text = ''
     dscl . -create /Users/${username} UserShell /run/current-system/sw/bin/fish
+    # nix-darwin's tailscale module has no extraSetFlags; prefs persist in tailscaled state.
+    # Daemon may still be starting on first switch, so retry briefly and never fail activation
+    for _ in 1 2 3 4 5; do
+      ${config.services.tailscale.package}/bin/tailscale set --accept-routes && break
+      sleep 1
+    done || true
   '';
 
   system.primaryUser = username;
