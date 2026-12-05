@@ -33,7 +33,7 @@
     "Workspace.interfaceStyle" = "useTheme";
     # width isn't a style option in Rex, so the full face name selects Extended
     "Workspace.terminalFontName" = "Iosevka Extended";
-    "Workspace.terminalFontPointSize" = 14;
+    "Workspace.terminalFontPointSize" = 15;
     "Workspace.tabStyle" = "horizontal";
     "Workspace.tabBarEdge" = "top";
     "Workspace.tabIconTintMode" = "off";
@@ -49,13 +49,24 @@
   homebrew = {
     enable = true;
     # telegram is the native macOS client, not the Qt telegram-desktop pc-1 gets from nixpkgs
-    casks = [ "affinity" "rex-app" "steam" "telegram" "ungoogled-chromium" ];
+    casks = [
+      "affinity"
+      "rex-app"
+      "steam"
+      "telegram"
+      "ungoogled-chromium"
+    ];
   };
 
   # Remote Control server for claude.ai/code and the mobile app; sessions die if the Mac sleeps,
   # caffeinate -i blocks idle sleep while it runs (lid-close sleep still wins)
   launchd.user.agents.claude-remote-control.serviceConfig = {
-    ProgramArguments = [ "/usr/bin/caffeinate" "-i" "${pkgs.claude-code}/bin/claude" "remote-control" ];
+    ProgramArguments = [
+      "/usr/bin/caffeinate"
+      "-i"
+      "${pkgs.claude-code}/bin/claude"
+      "remote-control"
+    ];
     WorkingDirectory = "/Users/${username}";
     # launchd agents get a bare PATH; give spawned sessions the same tools as the shell
     EnvironmentVariables.PATH = "/Users/${username}/.cargo/bin:/etc/profiles/per-user/${username}/bin:/run/current-system/sw/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
