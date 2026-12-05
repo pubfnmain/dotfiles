@@ -5,6 +5,12 @@
   # personal Rex server as user unit `rex`, also enables programs.rex (terminfo, ssh guard);
   # survives logout via linger in default.nix; reach from mac-1 as ssh://pubfnmain@pc-1
   services.rex.enable = true;
+  # rex's own tailscale node (not tailscaled) for the iPhone app: https://rex-pc-1.<tailnet>.ts.net;
+  # first start prints a sign-in link in `rex server status`; owner account only by default
+  services.rex.tailscale = {
+    enable = true;
+    hostname = "rex-pc-1";
+  };
   # rex's ssh guard lands in ~/.ssh/config, so remote hosts without xterm-rex get a known TERM
   programs.ssh = {
     enable = true;
