@@ -48,6 +48,8 @@
   # apps missing from nixpkgs; nix-darwin drives brew but Homebrew itself is installed by hand
   homebrew = {
     enable = true;
+    # zap removes casks dropped from the list below, including their app data
+    onActivation.cleanup = "zap";
     # telegram is the native macOS client, not the Qt telegram-desktop pc-1 gets from nixpkgs
     casks = [
       "affinity"
