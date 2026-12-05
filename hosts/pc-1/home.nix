@@ -1,5 +1,17 @@
 # home-manager config for pc-1 only; alacritty itself comes from home/default.nix
-{ pkgs, ergo, prismlauncher, ... }: {
+{ pkgs, ergo, prismlauncher, rex, ... }: {
+  imports = [ rex.homeManagerModules.default ];
+
+  # personal Rex server as user unit `rex`, also enables programs.rex (terminfo, ssh guard);
+  # survives logout via linger in default.nix; reach from mac-1 as ssh://pubfnmain@pc-1
+  services.rex.enable = true;
+  # rex's ssh guard lands in ~/.ssh/config, so remote hosts without xterm-rex get a known TERM
+  programs.ssh = {
+    enable = true;
+    # no ~/.ssh/config existed before, so no legacy defaults to keep
+    enableDefaultConfig = false;
+  };
+
   home.packages = [
     pkgs.wmenu
     # gcc provides cc, which rustc links with; macOS gets it from the Xcode CLT

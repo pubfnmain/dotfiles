@@ -21,9 +21,13 @@
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
     nix-minecraft.inputs.nixpkgs.follows = "nixpkgs";
+
+    # prebuilt release binary; `nix flake update rex` moves to the newest stable
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, ergo, nix-minecraft, prismlauncher }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, ergo, nix-minecraft, prismlauncher, rex }:
   let
     username = "pubfnmain";
     specialArgs = { inherit self username; };
@@ -33,7 +37,7 @@
       home-manager.useUserPackages = true;
       home-manager.backupFileExtension = "backup";
       # ergo only builds for x86_64-linux, so modules get the flake and pc-1 picks the package
-      home-manager.extraSpecialArgs = { inherit ergo; inherit prismlauncher; };
+      home-manager.extraSpecialArgs = { inherit ergo; inherit prismlauncher; inherit rex; };
       home-manager.sharedModules = [
         nixvim.homeModules.nixvim
         # acknowledge nixvim runs on our nixpkgs (via follows), silences its pin-mismatch warning
