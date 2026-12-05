@@ -58,6 +58,8 @@
       "telegram"
       "ungoogled-chromium"
     ];
+    # needs App Store sign-in; brew bundle cleanup never removes mas apps
+    masApps.Xcode = 497799835;
   };
 
   # Remote Control server for claude.ai/code and the mobile app; sessions die if the Mac sleeps,
