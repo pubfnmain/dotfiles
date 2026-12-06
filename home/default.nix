@@ -22,6 +22,7 @@
     # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
     typst
     unzip
+    yt-dlp
   ];
 
   # settings.json is a read-only store link so removed keys don't linger; in-app /config and /plugin changes won't persist
