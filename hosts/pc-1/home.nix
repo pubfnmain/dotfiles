@@ -1,5 +1,20 @@
 # home-manager config for pc-1 only; alacritty itself comes from home/default.nix
-{ pkgs, ergo, prismlauncher, ... }: {
+{ pkgs, ergo, prismlauncher, rex, ... }: {
+  imports = [ rex.homeManagerModules.default ];
+
+  # personal Rex server as user unit `rex`, also enables programs.rex (terminfo, ssh guard);
+  # survives logout via linger in default.nix; reach from mac-1 as ssh://pubfnmain@pc-1
+  services.rex.enable = true;
+  # tailnet access via system tailscaled's Serve (rex-tailscale-serve in default.nix), not a
+  # separate rex node; reach from iPhone as https://pc-1.<tailnet>.ts.net:7297
+  services.rex.extraListen = [ "tailnet-serve:///run/user/1000/rex-serve.sock" ];
+  # rex's ssh guard lands in ~/.ssh/config, so remote hosts without xterm-rex get a known TERM
+  programs.ssh = {
+    enable = true;
+    # no ~/.ssh/config existed before, so no legacy defaults to keep
+    enableDefaultConfig = false;
+  };
+
   home.packages = [
     pkgs.wmenu
     # gcc provides cc, which rustc links with; macOS gets it from the Xcode CLT
