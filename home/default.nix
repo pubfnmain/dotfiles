@@ -22,7 +22,11 @@
     # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
     typst
     unzip
+    # yt-dlp merges/remuxes streams through ffmpeg
     yt-dlp
+    ffmpeg
+    # video player; plays URLs through yt-dlp above
+    mpv
   ];
 
   # settings.json is a read-only store link so removed keys don't linger; in-app /config and /plugin changes won't persist
