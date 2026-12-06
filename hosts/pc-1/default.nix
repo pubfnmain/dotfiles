@@ -24,25 +24,6 @@
     settings.Macs = null;
   };
 
-  # maps tailnet HTTPS :7297 to the home-manager rex server's Serve socket (hosts/pc-1/home.nix);
-  # rex's NixOS module has this unit, its home-manager module doesn't. 7297 not 443 so caddy's
-  # port stays free. Waits for tailscaled to be online; Serve config persists, stop removes it
-  systemd.services.rex-tailscale-serve = {
-    description = "Rex Tailscale Serve";
-    after = [ "tailscaled.service" ];
-    requires = [ "tailscaled.service" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStartPre = "${pkgs.tailscale}/bin/tailscale wait";
-      ExecStart = "${pkgs.tailscale}/bin/tailscale serve --bg --https=7297 unix:/run/user/1000/rex-serve.sock";
-      ExecStop = "${pkgs.tailscale}/bin/tailscale serve --https=7297 off";
-      Restart = "on-failure";
-      RestartSec = 5;
-    };
-  };
-
   # proprietary userspace on the open kernel modules (required for this Blackwell card);
   # replaces nouveau, which has no HDMI 2.1 FRL and caps the Dell at 4K 60 Hz
   services.xserver.videoDrivers = [ "nvidia" ];
