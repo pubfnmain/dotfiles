@@ -18,7 +18,11 @@
     # loosens rp_filter so replies arriving over tailscale0 for subnet routes aren't dropped
     useRoutingFeatures = "client";
   };
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    # NixOS limits MACs to 3 etm algos; null falls back to OpenSSH defaults so older clients connect
+    settings.Macs = null;
+  };
 
   # maps tailnet HTTPS :7297 to the home-manager rex server's Serve socket (hosts/pc-1/home.nix);
   # rex's NixOS module has this unit, its home-manager module doesn't. 7297 not 443 so caddy's
