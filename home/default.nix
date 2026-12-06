@@ -9,6 +9,7 @@
     devenv
     lazygit
     just
+    k9s
     nodejs
     obsidian
     pandoc
