@@ -261,6 +261,16 @@
     nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "tree-sitter-http";
     autoCmd = [
       {
+        # buffer-local so it doesn't shadow quarto's <leader>r* maps in markdown
+        event = "FileType";
+        pattern = "http";
+        callback.__raw = ''
+          function(args)
+            vim.keymap.set("n", "<leader>r", "<cmd>Rest run<CR>", { buffer = args.buf, desc = "Run request" })
+          end
+        '';
+      }
+      {
         # quarto only self-activates on .qmd; scope to buffers with real files so hover/doc floats aren't touched
         event = "FileType";
         pattern = "markdown";
