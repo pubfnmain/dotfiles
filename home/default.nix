@@ -206,6 +206,7 @@
       { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
       { mode = "n"; key = "<leader>e"; action = "<cmd>FileTree<CR>"; options.desc = "Toggle file tree"; }
       { mode = "n"; key = "<leader>bd"; action = "<cmd>bdelete<CR>"; options.desc = "Delete buffer"; }
+      { mode = [ "n" "x" ]; key = "<leader>ca"; action.__raw = "vim.lsp.buf.code_action"; options.desc = "LSP code action"; }
       { mode = "n"; key = "yr"; action.__raw = "function() local r = vim.fn.expand('%') .. ':' .. vim.fn.line('.'); vim.fn.setreg('+', r); print(r) end"; options.desc = "Yank file:line ref"; }
     ];
     # REPL in a right split; quarto sends ```python fences here, and in .py buffers
