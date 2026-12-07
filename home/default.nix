@@ -438,16 +438,23 @@
         vim.api.nvim_win_set_buf(win, buf)
       end
 
-      -- file windows only: keeps filetree, neogit, REPL and floats free of the buffer list
-      vim.api.nvim_create_autocmd("BufWinEnter", {
-        callback = function()
-          if vim.api.nvim_win_get_config(0).relative ~= "" then return end
-          vim.opt_local.winbar = vim.bo.buftype == "" and "%!v:lua.BufWinbar()" or ""
-        end,
-      })
-      -- only the focused window's winbar redraws on its own; refresh the rest when the list changes
+      -- file windows only (keeps filetree, neogit, REPL and floats free of the buffer list),
+      -- and only once 2+ buffers are listed; an empty local winbar hides the row
+      local function sync_winbars()
+        local listed = #vim.tbl_filter(function(b) return vim.bo[b].buflisted end, vim.api.nvim_list_bufs())
+        for _, win in ipairs(vim.api.nvim_list_wins()) do
+          if vim.api.nvim_win_get_config(win).relative == "" then
+            local file = vim.bo[vim.api.nvim_win_get_buf(win)].buftype == ""
+            local value = (file and listed >= 2) and "%!v:lua.BufWinbar()" or ""
+            vim.api.nvim_set_option_value("winbar", value, { scope = "local", win = win })
+          end
+        end
+      end
+      vim.api.nvim_create_autocmd("BufWinEnter", { callback = sync_winbars })
+      -- BufDelete fires while the buffer is still listed, so recount after it; redraw because
+      -- only the focused window's winbar refreshes on its own
       vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufModifiedSet", "BufFilePost" }, {
-        callback = function() vim.schedule(function() vim.cmd("redrawstatus!") end) end,
+        callback = function() vim.schedule(function() sync_winbars(); vim.cmd("redrawstatus!") end) end,
       })
 
       -- tab pages, labelled by their focused window's file
@@ -466,7 +473,8 @@
         return table.concat(parts) .. "%#TabLineFill#%=%#TabLine# " .. cwd .. " "
       end
 
-      vim.o.showtabline = 2
+      -- only with 2+ tab pages
+      vim.o.showtabline = 1
       vim.o.tabline = "%!v:lua.TabTabline()"
 
       -- no statusline, so the ruler (right side of cmdline) shows buffer diagnostic counts
