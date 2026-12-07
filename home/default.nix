@@ -254,6 +254,11 @@
         codeRunner = { enabled = true; default_method.__raw = ''"iron"''; };
       };
     };
+    # HTTP client for .http files, run requests with :Rest run
+    plugins.rest.enable = true;
+    # its tree-sitter-http rock has no upstream license, so nixpkgs marks it unfree;
+    # nixvim's own pkgs doesn't inherit the global allowUnfree
+    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "tree-sitter-http";
     autoCmd = [
       {
         # quarto only self-activates on .qmd; scope to buffers with real files so hover/doc floats aren't touched
