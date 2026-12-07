@@ -7,7 +7,6 @@
     android-tools
     btop
     devenv
-    lazygit
     just
     k9s
     nodejs
@@ -198,9 +197,12 @@
       # inline blame for the cursor line
       settings.current_line_blame = true;
     };
+    # git UI inside nvim, replaces lazygit
+    plugins.neogit.enable = true;
     keymaps = [
       { mode = "n"; key = "<leader>gb"; action = "<cmd>Gitsigns blame<CR>"; options.desc = "Git blame (file)"; }
       { mode = "n"; key = "<leader>gl"; action = "<cmd>Gitsigns blame_line<CR>"; options.desc = "Git blame (line popup)"; }
+      { mode = "n"; key = "<leader>gg"; action = "<cmd>Neogit<CR>"; options.desc = "Neogit"; }
       # normal mode only, so operator-pending cgn/dgn still work
       { mode = "n"; key = "gn"; action = "<cmd>bnext<CR>"; options.desc = "Next buffer"; }
       { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
