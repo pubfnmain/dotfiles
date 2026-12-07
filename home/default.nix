@@ -266,7 +266,8 @@
         pattern = "http";
         callback.__raw = ''
           function(args)
-            vim.keymap.set("n", "<leader>r", "<cmd>Rest run<CR>", { buffer = args.buf, desc = "Run request" })
+            vim.keymap.set("n", "<leader>rr", "<cmd>Rest run<CR>", { buffer = args.buf, desc = "Run request" })
+            vim.keymap.set("n", "<leader>rl", "<cmd>Rest logs<CR>", { buffer = args.buf, desc = "Rest logs" })
           end
         '';
       }
