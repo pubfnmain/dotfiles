@@ -407,14 +407,16 @@
       };
     };
 
-    # buffer list tabline, replaces mini.tabline
+    # tab row in tabline, buffer list in winbar; replaces mini.tabline
     # no '' in Lua below: it would end the Nix string
     extraConfigLua = ''
       require("filetree").setup()
 
-      function _G.BufTabline()
+      -- buffer list lives in each window's winbar, below the tab row
+      function _G.BufWinbar()
         local parts = {}
-        local cur = vim.api.nvim_get_current_buf()
+        -- winbar is drawn for every window; %! sets statusline_winid to the one being drawn
+        local cur = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
         for _, buf in ipairs(vim.api.nvim_list_bufs()) do
           if vim.bo[buf].buflisted then
             local name = vim.api.nvim_buf_get_name(buf)
@@ -423,20 +425,49 @@
             if vim.bo[buf].modified then name = name .. " +" end
             local hl = buf == cur and "%#TabLineSel#" or "%#TabLine#"
             -- %N@fn@ makes label clickable, passes buf as minwid; %% escapes % in names
-            table.insert(parts, hl .. "%" .. buf .. "@v:lua.BufTablineClick@ " .. name:gsub("%%", "%%%%") .. " %T")
+            table.insert(parts, hl .. "%" .. buf .. "@v:lua.BufWinbarClick@ " .. name:gsub("%%", "%%%%") .. " %T")
           end
+        end
+        return table.concat(parts) .. "%#TabLineFill#"
+      end
+
+      function _G.BufWinbarClick(buf)
+        -- open in the clicked window, not whichever one has focus
+        local win = vim.fn.getmousepos().winid
+        vim.api.nvim_set_current_win(win)
+        vim.api.nvim_win_set_buf(win, buf)
+      end
+
+      -- file windows only: keeps filetree, neogit, REPL and floats free of the buffer list
+      vim.api.nvim_create_autocmd("BufWinEnter", {
+        callback = function()
+          if vim.api.nvim_win_get_config(0).relative ~= "" then return end
+          vim.opt_local.winbar = vim.bo.buftype == "" and "%!v:lua.BufWinbar()" or ""
+        end,
+      })
+      -- only the focused window's winbar redraws on its own; refresh the rest when the list changes
+      vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufModifiedSet", "BufFilePost" }, {
+        callback = function() vim.schedule(function() vim.cmd("redrawstatus!") end) end,
+      })
+
+      -- tab pages, labelled by their focused window's file
+      function _G.TabTabline()
+        local parts = {}
+        local cur = vim.api.nvim_get_current_tabpage()
+        for i, tab in ipairs(vim.api.nvim_list_tabpages()) do
+          local name = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(vim.api.nvim_tabpage_get_win(tab)))
+          name = name == "" and "[No Name]" or vim.fn.fnamemodify(name, ":t")
+          local hl = tab == cur and "%#TabLineSel#" or "%#TabLine#"
+          -- %NT makes label switch to tab N on click
+          table.insert(parts, hl .. "%" .. i .. "T " .. i .. ":" .. name:gsub("%%", "%%%%") .. " %T")
         end
         -- %= pushes cwd to the right corner
         local cwd = vim.fn.fnamemodify(vim.fn.getcwd(), ":~"):gsub("%%", "%%%%")
         return table.concat(parts) .. "%#TabLineFill#%=%#TabLine# " .. cwd .. " "
       end
 
-      function _G.BufTablineClick(buf)
-        vim.api.nvim_set_current_buf(buf)
-      end
-
       vim.o.showtabline = 2
-      vim.o.tabline = "%!v:lua.BufTabline()"
+      vim.o.tabline = "%!v:lua.TabTabline()"
 
       -- no statusline, so the ruler (right side of cmdline) shows buffer diagnostic counts
       function _G.DiagCounts()
