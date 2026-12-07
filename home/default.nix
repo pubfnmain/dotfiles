@@ -307,7 +307,7 @@
               if file == "" then file = "unnamed.go" end
               local src = table.concat(vim.api.nvim_buf_get_lines(buf, 0, -1, false), "\n") .. "\n"
               local cmd = { "gomodifytags", "-file", file, "-modified", "-format", "source",
-                "-add-tags", "json", "-transform", "camelcase" }
+                "-add-tags", "json", "-transform", "snakecase" }
               if first then
                 vim.list_extend(cmd, { "-line", first .. "," .. last })
               else
