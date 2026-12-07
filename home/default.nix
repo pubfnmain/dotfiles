@@ -18,7 +18,6 @@
     python3
     # OpenAPI CLI from npm, packaged locally; hiPrio wins bin/scalar over git's bundled scalar
     (lib.hiPrio (callPackage ../pkgs/scalar-cli { }))
-    restish
     # toolchains install to ~/.cargo, already on PATH via fish shellInit
     rustup
     # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
