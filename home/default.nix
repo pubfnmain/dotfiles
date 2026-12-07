@@ -102,7 +102,9 @@
     '';
     # an empty fish_greeting function suppresses the startup welcome message
     functions.fish_greeting = "";
-    functions.uuid = "python3 -c 'import uuid; print(uuid.uuid4())'";
+    functions.uuid4 = "python3 -c 'import uuid; print(uuid.uuid4())'";
+    # uuid7 needs python 3.14+
+    functions.uuid7 = "python3 -c 'import uuid; print(uuid.uuid7())'";
   };
   # fish hook is on by default once fish is enabled; nix-direnv caches `use flake` shells
   programs.direnv = {
