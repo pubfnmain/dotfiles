@@ -156,6 +156,8 @@
       swapfile = false;
       # no statusline, tabline and cmdline cover what it showed
       laststatus = 0;
+      # vertical splits (incl. rest.nvim results) open on the right
+      splitright = true;
     };
 
     globals.mapleader = " ";
