@@ -15,6 +15,7 @@
     pandoc
     pnpm
     postgresql
+    posting
     python3
     # OpenAPI CLI from npm, packaged locally; hiPrio wins bin/scalar over git's bundled scalar
     (lib.hiPrio (callPackage ../pkgs/scalar-cli { }))
