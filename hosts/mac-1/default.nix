@@ -1,4 +1,10 @@
-{ config, pkgs, username, ... }: {
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
+{
   # users.users.*.shell needs knownUsers, which nix-darwin says not to use for admin users
   system.activationScripts.postActivation.text = ''
     dscl . -create /Users/${username} UserShell /run/current-system/sw/bin/fish
