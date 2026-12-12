@@ -59,6 +59,7 @@
     # telegram is the native macOS client, not the Qt telegram-desktop pc-1 gets from nixpkgs
     casks = [
       "affinity"
+      "discord"
       "rex-app"
       "steam"
       "telegram"
