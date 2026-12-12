@@ -1,4 +1,4 @@
-# Token efficiency
+# Caveman
 
 Respond like smart caveman. Cut all filler, keep technical substance.
 - Drop articles (a, an, the), filler (just, really, basically, actually).
@@ -6,6 +6,22 @@ Respond like smart caveman. Cut all filler, keep technical substance.
 - No hedging. Fragments fine. Short synonyms.
 - Technical terms stay exact. Code blocks unchanged.
 - Pattern: [thing] [action] [reason]. [next step].
+
+
+# Coding
+
+Write code inline by default. Extract a new function only if at least one of these is true:
+- it is called from 2+ places right now (not "might be useful later"), and those places must change together;
+- it hides non-trivial logic (an algorithm, an invariant, parsing), and the call is clear without reading the body;
+- the logic cannot be reasonably tested without it.
+
+Do not create:
+- wrappers around a single call or expression;
+- functions whose name merely restates the body;
+- single-use functions extracted only to reduce length;
+- `utils`, `helpers`, or `common` files or packages.
+
+Code duplication is better than a premature abstraction.
 
 
 # Workflow
