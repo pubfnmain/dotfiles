@@ -62,6 +62,13 @@
   };
 
   programs.steam.enable = true;
+  # Proton Wineland: native Wayland via winewayland; v3 build since this CPU has AVX2
+  programs.steam.extraCompatPackages = [
+    (pkgs.fetchzip {
+      url = "https://github.com/nanomatters/proton-salkim/releases/download/wineland-11.0-20261211-hf1/proton-wineland-11.0-20261211-hf1-x86_64_v3.tar.xz";
+      hash = "sha256-jPFE9tRZtNf3SNGouhM85JAbDL43SH/4nOng3dw38vQ=";
+    })
+  ];
   # steam's client is X11-only; niri starts xwayland-satellite on demand when it's on PATH
   environment.systemPackages = [ pkgs.xwayland-satellite ];
 
