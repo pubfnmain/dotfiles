@@ -1,4 +1,4 @@
-{ pkgs, username, ... }: {
+{ config, pkgs, username, ... }: {
   imports = [ ./hardware-configuration.nix ./minecraft /* ./cloudflared.nix */ ];
 
   boot.loader.systemd-boot.enable = true;
@@ -31,6 +31,8 @@
   hardware.nvidia = {
     open = true;
     modesetting.enable = true;
+    # new feature branch: newest game/Vulkan fixes for Blackwell; stable lags behind
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
   # OpenRGB for motherboard/RAM/ARGB lighting; i2c-dev needed for SMBus devices (RAM, board)
