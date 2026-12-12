@@ -22,6 +22,8 @@
     # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
     typst
     unzip
+    # official 7-Zip (7zz) built with unfree RAR extraction
+    _7zz-rar
     # yt-dlp merges/remuxes streams through ffmpeg
     yt-dlp
     ffmpeg
