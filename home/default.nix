@@ -7,6 +7,7 @@
     android-tools
     btop
     devenv
+    dust
     just
     k9s
     nodejs
