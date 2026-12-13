@@ -68,6 +68,12 @@
     Install.WantedBy = [ "default.target" ];
   };
 
+  # writes ~/.config/MangoHud/MangoHud.conf; package also comes from default.nix systemPackages
+  programs.mangohud = {
+    enable = true;
+    settings.position = "top-right";
+  };
+
   # based on upstream's default-config.kdl; niri ignores its built-in defaults once this file exists
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
   # fixed path for swaybg in niri/config.kdl
