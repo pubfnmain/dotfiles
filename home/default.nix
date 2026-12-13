@@ -10,6 +10,7 @@
     dust
     just
     k9s
+    kubectl
     nodejs
     obsidian
     pandoc
