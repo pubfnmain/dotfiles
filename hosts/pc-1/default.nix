@@ -69,8 +69,14 @@
       hash = "sha256-jPFE9tRZtNf3SNGouhM85JAbDL43SH/4nOng3dw38vQ=";
     })
   ];
+  # gamemoderun: CPU governor/scheduler tweaks while a game runs; renice needs the daemon's polkit rules
+  programs.gamemode.enable = true;
   # steam's client is X11-only; niri starts xwayland-satellite on demand when it's on PATH
-  environment.systemPackages = [ pkgs.xwayland-satellite ];
+  # mangohud: fps/frametime overlay, launch option `mangohud %command%`
+  environment.systemPackages = [
+    pkgs.xwayland-satellite
+    pkgs.mangohud
+  ];
 
   # Google as default search; recommended (not managed) so it stays changeable in settings
   programs.chromium = {

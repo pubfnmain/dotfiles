@@ -110,6 +110,9 @@ output "Dell Inc. DELL S2725QS B2ZPT84" {
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
     position x=0 y=0
+
+    // VRR only while a window rule asks for it; always-on flickers some panels on the desktop
+    variable-refresh-rate on-demand=true
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -324,6 +327,12 @@ window-rule {
     // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
+}
+
+// Steam games (Proton sets app-id steam_app_<id>, also under winewayland)
+window-rule {
+    match app-id=r#"^steam_app_"#
+    variable-refresh-rate true
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
