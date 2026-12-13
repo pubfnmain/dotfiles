@@ -22,6 +22,8 @@
     pkgs.discord
     # dig; macOS ships it in the base system
     pkgs.dnsutils
+    # openssl CLI; macOS ships LibreSSL's
+    pkgs.openssl
     # image viewer; macOS has Preview
     pkgs.imv
     # android IDE, pc-1 only
