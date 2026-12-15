@@ -41,6 +41,8 @@
     context = ../agents/AGENTS.md;
     settings = {
       theme = "dark";
+      # /voice cannot write the read-only settings.json
+      voice.enabled = true;
       enabledPlugins."rust-analyzer-lsp@claude-plugins-official" = true;
       enabledPlugins."frontend-design@claude-plugins-official" = true;
       # empty strings drop the commit trailer and PR footer; sessionUrl drops the Claude-Session link added in web/RC sessions
