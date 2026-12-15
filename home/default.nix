@@ -213,7 +213,7 @@
     opts = {
       number = true;
       relativenumber = true;
-      # default 2-space indent (css etc.); per-language overrides in files."after/ftplugin/*"
+      # default 2-space indent (css, js etc.); built-in ftplugins set go (tab), python/rust (4)
       expandtab = true;
       shiftwidth = 2;
       # literal tabs (Go, Makefiles) display 4 cols wide; indenting still uses shiftwidth
@@ -228,13 +228,6 @@
     };
 
     globals.mapleader = " ";
-
-    # after/ so these win over built-in ftplugins
-    files = {
-      "after/ftplugin/go.lua".localOpts = { expandtab = false; shiftwidth = 4; tabstop = 4; };
-      "after/ftplugin/python.lua".localOpts = { expandtab = true; shiftwidth = 4; };
-      "after/ftplugin/rust.lua".localOpts = { expandtab = true; shiftwidth = 4; };
-    };
 
     # nixvim has no mellow module, load plugin directly to match alacritty theme
     extraPlugins = [
