@@ -1,5 +1,14 @@
-{ config, pkgs, username, ... }: {
-  imports = [ ./hardware-configuration.nix ./minecraft /* ./cloudflared.nix */ ];
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
+{
+  imports = [
+    ./hardware-configuration.nix
+    ./minecraft # ./cloudflared.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -8,7 +17,7 @@
   time.timeZone = "Asia/Bishkek";
   # iwd only handles wifi auth, dhcpcd (NixOS default) still assigns addresses
   networking.wireless.iwd.enable = true;
-  networking.firewall.allowedUDPPorts = [ 5353 ];  # mDNS for adb discovery
+  networking.firewall.allowedUDPPorts = [ 5353 ]; # mDNS for adb discovery
 
   services.tailscale = {
     enable = true;
@@ -31,7 +40,6 @@
   hardware.nvidia = {
     open = true;
     modesetting.enable = true;
-    # new feature branch: newest game/Vulkan fixes for Blackwell; stable lags behind
     package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
