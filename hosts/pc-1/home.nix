@@ -30,6 +30,8 @@
     pkgs.android-studio
     # database IDE, pc-1 only
     pkgs.jetbrains.datagrip
+    # official Linux beta, packaged from Anthropic's .deb
+    (pkgs.callPackage ../../pkgs/claude-desktop { })
     # wallpaper, spawned from niri/config.kdl
     pkgs.swaybg
     # client for the prominence server in minecraft/default.nix
