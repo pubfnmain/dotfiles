@@ -110,6 +110,11 @@
     functions.uuid4 = "python3 -c 'import uuid; print(uuid.uuid4())'";
     # uuid7 needs python 3.14+
     functions.uuid7 = "python3 -c 'import uuid; print(uuid.uuid7())'";
+    functions.init-cargo-workspace = ''
+      if not test -e Cargo.toml
+        printf '[workspace]\nresolver = "3"\nmembers = []\n' > Cargo.toml
+      end
+    '';
   };
   # fish hook is on by default once fish is enabled; nix-direnv caches `use flake` shells
   programs.direnv = {
