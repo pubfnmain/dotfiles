@@ -171,6 +171,8 @@
       laststatus = 0;
       # vertical splits (incl. rest.nvim results) open on the right
       splitright = true;
+      # yank/paste go through system clipboard (pbcopy on macOS)
+      clipboard = "unnamedplus";
     };
 
     globals.mapleader = " ";
