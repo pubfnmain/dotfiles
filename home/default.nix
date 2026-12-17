@@ -81,18 +81,6 @@
       };
     };
   };
-  programs.zed-editor = {
-    enable = true;
-    userSettings = {
-      # family comes from fonts.packages (modules/common.nix), cv47 already baked in
-      buffer_font_family = "Iosevka Extended";
-      terminal.font_family = "Iosevka Extended";
-      vim_mode = true;
-      # skip Restricted Mode prompt on every new project
-      session.trust_all_worktrees = true;
-      project_panel.dock = "left";
-    };
-  };
   programs.chromium = {
     enable = true;
     # ungoogled-chromium can't install from the Web Store, so pin the crx; bump version, url and hash together
