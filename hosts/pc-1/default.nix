@@ -126,6 +126,10 @@
     shell = pkgs.fish;
     # starts user services at boot without a login, for claude-remote-control in home.nix
     linger = true;
+    # key login from mac-1, no password prompt
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGnmn85OI2CspCtp/p7zPgGQskoKwwo5m8LhpFb6fnH2 pubfnmain@mac-01"
+    ];
   };
 
   system.stateVersion = "25.11";
