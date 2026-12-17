@@ -154,6 +154,14 @@
       init.defaultBranch = "main";
     };
   };
+  programs.jujutsu = {
+    enable = true;
+    # jj doesn't read git's user config
+    settings.user = {
+      name = config.programs.git.settings.user.name;
+      email = config.programs.git.settings.user.email;
+    };
+  };
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
