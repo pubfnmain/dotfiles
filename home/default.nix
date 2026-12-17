@@ -87,6 +87,7 @@
       # family comes from fonts.packages (modules/common.nix), cv47 already baked in
       buffer_font_family = "Iosevka Extended";
       terminal.font_family = "Iosevka Extended";
+      vim_mode = true;
     };
   };
   programs.chromium = {
