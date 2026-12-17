@@ -25,6 +25,10 @@
   system.defaults.NSGlobalDomain.AppleInterfaceStyle = "Dark";
   system.defaults.NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = false;
 
+  # hidutil mapping; nix-darwin's activate-system daemon reapplies it at boot
+  system.keyboard.enableKeyMapping = true;
+  system.keyboard.remapCapsLockToControl = true;
+
   # Google as default search; unforced user defaults load as recommended policy, changeable in settings
   system.defaults.CustomUserPreferences."org.chromium.Chromium" = {
     DefaultSearchProviderEnabled = true;
