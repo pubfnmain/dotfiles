@@ -276,7 +276,11 @@
       };
     };
     # renders headings, code blocks, tables in markdown buffers
-    plugins.render-markdown.enable = true;
+    plugins.render-markdown = {
+      enable = true;
+      # keep cursor line rendered instead of revealing raw markdown
+      settings.anti_conceal.enabled = false;
+    };
     # HTTP client for .http files, run requests with :Rest run
     plugins.rest.enable = true;
     # its tree-sitter-http rock has no upstream license, so nixpkgs marks it unfree;
