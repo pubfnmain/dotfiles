@@ -88,6 +88,9 @@
       buffer_font_family = "Iosevka Extended";
       terminal.font_family = "Iosevka Extended";
       vim_mode = true;
+      # skip Restricted Mode prompt on every new project
+      session.trust_all_worktrees = true;
+      project_panel.dock = "right";
     };
   };
   programs.chromium = {
