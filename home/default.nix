@@ -83,26 +83,6 @@
       };
     };
   };
-  # keyboard-driven, Lisp-extensible browser; its webkitgtk is broken on darwin
-  programs.nyxt = {
-    enable = pkgs.stdenv.hostPlatform.isLinux;
-    # theme slots only cover Nyxt's own UI (prompt, status bar, internal pages), not web pages
-    config = ''
-      (in-package #:nyxt-user)
-      (setf (theme:font-family theme:+dark-theme+) "Iosevka Extended")
-      (define-configuration browser
-        ((theme theme:+dark-theme+)))
-
-      ;; no config option for decorations; GTK3 draws its own titlebar on Wayland regardless of niri's prefer-no-csd.
-      ;; the gtk window is built async on the GTK thread, so queue there too to run after it exists
-      (defun undecorate-window (window)
-        (ffi-within-renderer-thread *browser*
-          (lambda ()
-            (setf (gtk:gtk-window-decorated (nyxt/renderer/gtk::gtk-object window)) nil))))
-      (define-configuration browser
-        ((window-make-hook (hooks:add-hook %slot-value% 'undecorate-window))))
-    '';
-  };
   programs.chromium = {
     enable = true;
     # ungoogled-chromium can't install from the Web Store, so pin the crx; bump version, url and hash together
