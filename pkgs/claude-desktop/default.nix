@@ -7,6 +7,9 @@
 , libuuid, libglvnd, nss, nspr, systemd, xdg-utils, libx11, libxcomposite, libxdamage
 , libxext, libxfixes, libxrandr, libxtst, libxcb, libxshmfence, pango, cairo, expat, dbus
 , libseccomp, libcap_ng, pipewire
+# the app narrows PATH to root-owned system dirs, so xdg-open can't find a browser from a user profile;
+# xdg-open tries $BROWSER before giving up, so pass the browser package to get an absolute path
+, browser ? null
 }:
 stdenv.mkDerivation rec {
   pname = "claude-desktop";
@@ -42,6 +45,7 @@ stdenv.mkDerivation rec {
       "''${gappsWrapperArgs[@]}" \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd systemd ]} \
       --prefix PATH : ${lib.makeBinPath [ xdg-utils ]} \
+      ${lib.optionalString (browser != null) "--set-default BROWSER ${lib.getExe browser}"} \
       --add-flags "--ozone-platform-hint=auto --enable-wayland-ime"
     runHook postInstall
   '';

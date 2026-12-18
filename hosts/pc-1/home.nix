@@ -1,5 +1,5 @@
 # home-manager config for pc-1 only; alacritty itself comes from home/default.nix
-{ pkgs, ergo, prismlauncher, rex, ... }: {
+{ config, pkgs, ergo, prismlauncher, rex, ... }: {
   imports = [ rex.homeManagerModules.default ];
 
   # personal Rex server as user unit `rex`, also enables programs.rex (terminfo, ssh guard);
@@ -31,7 +31,7 @@
     # database IDE, pc-1 only
     pkgs.jetbrains.datagrip
     # official Linux beta, packaged from Anthropic's .deb
-    (pkgs.callPackage ../../pkgs/claude-desktop { })
+    (pkgs.callPackage ../../pkgs/claude-desktop { browser = config.programs.chromium.finalPackage; })
     # wallpaper, spawned from niri/config.kdl
     pkgs.swaybg
     # client for the prominence server in minecraft/default.nix
