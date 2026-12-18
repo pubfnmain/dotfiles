@@ -32,7 +32,9 @@
     ffmpeg
     # video player; plays URLs through yt-dlp above
     mpv
-  ];
+  ]
+  # keyboard-driven, Lisp-extensible browser; its webkitgtk is broken on darwin
+  ++ lib.optionals pkgs.stdenv.isLinux [ nyxt ];
 
   # settings.json is a read-only store link so removed keys don't linger; in-app /config and /plugin changes won't persist
   programs.claude-code = {
