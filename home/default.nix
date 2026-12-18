@@ -144,6 +144,45 @@
       }
     '';
   };
+  programs.emacs = {
+    enable = true;
+    extraPackages = epkgs: with epkgs; [
+      magit
+      evil
+      ef-themes
+      ghostel
+      # eglot only attaches in these major modes; Emacs has none built in for nix
+      nix-mode
+      go-mode
+      rust-mode
+    ];
+    extraConfig = ''
+      ;;; -*- lexical-binding: t -*-
+      ;; Emacs 31 warns about files without the cookie above
+
+      (set-face-attribute 'default nil :family "Iosevka Extended" :height 120)
+
+      ;; no foo~ backups, #foo# auto-saves or .#foo lockfiles next to edited files
+      (setq make-backup-files nil
+            auto-save-default nil
+            create-lockfiles nil)
+
+      (require 'ef-themes)
+      (load-theme 'ef-dream t)
+
+      (require 'evil)
+      (evil-mode 1)
+
+      ;; absolute store paths: Emacs.app launched from Finder doesn't inherit the shell PATH
+      (with-eval-after-load 'eglot
+        (add-to-list 'eglot-server-programs '(nix-mode "${pkgs.nixd}/bin/nixd"))
+        (add-to-list 'eglot-server-programs '(go-mode "${pkgs.gopls}/bin/gopls"))
+        (add-to-list 'eglot-server-programs '(rust-mode "${pkgs.rust-analyzer}/bin/rust-analyzer")))
+      (add-hook 'nix-mode-hook #'eglot-ensure)
+      (add-hook 'go-mode-hook #'eglot-ensure)
+      (add-hook 'rust-mode-hook #'eglot-ensure)
+    '';
+  };
   programs.zoxide.enable = true;
   programs.go.enable = true;
   programs.git = {
