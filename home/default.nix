@@ -32,9 +32,7 @@
     ffmpeg
     # video player; plays URLs through yt-dlp above
     mpv
-  ]
-  # keyboard-driven, Lisp-extensible browser; its webkitgtk is broken on darwin
-  ++ lib.optionals pkgs.stdenv.isLinux [ nyxt ];
+  ];
 
   # settings.json is a read-only store link so removed keys don't linger; in-app /config and /plugin changes won't persist
   programs.claude-code = {
@@ -84,6 +82,17 @@
         };
       };
     };
+  };
+  # keyboard-driven, Lisp-extensible browser; its webkitgtk is broken on darwin
+  programs.nyxt = {
+    enable = pkgs.stdenv.hostPlatform.isLinux;
+    # theme slots only cover Nyxt's own UI (prompt, status bar, internal pages), not web pages
+    config = ''
+      (in-package #:nyxt-user)
+      (setf (theme:font-family theme:+dark-theme+) "Iosevka Extended")
+      (define-configuration browser
+        ((theme theme:+dark-theme+)))
+    '';
   };
   programs.chromium = {
     enable = true;
