@@ -92,6 +92,15 @@
       (setf (theme:font-family theme:+dark-theme+) "Iosevka Extended")
       (define-configuration browser
         ((theme theme:+dark-theme+)))
+
+      ;; no config option for decorations; GTK3 draws its own titlebar on Wayland regardless of niri's prefer-no-csd.
+      ;; the gtk window is built async on the GTK thread, so queue there too to run after it exists
+      (defun undecorate-window (window)
+        (ffi-within-renderer-thread *browser*
+          (lambda ()
+            (setf (gtk:gtk-window-decorated (nyxt/renderer/gtk::gtk-object window)) nil))))
+      (define-configuration browser
+        ((window-make-hook (hooks:add-hook %slot-value% 'undecorate-window))))
     '';
   };
   programs.chromium = {

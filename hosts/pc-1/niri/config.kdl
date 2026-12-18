@@ -14,7 +14,7 @@ input {
 
             // For example:
             layout "us,ru"
-            options "grp:alt_shift_toggle"
+            options "grp:alt_shift_toggle,ctrl:nocaps"
 
             // If this section is empty, niri will fetch xkb settings
             // from org.freedesktop.locale1. You can control these using
