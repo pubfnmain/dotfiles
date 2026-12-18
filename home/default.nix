@@ -161,6 +161,7 @@
       ;; Emacs 31 warns about files without the cookie above
 
       (set-face-attribute 'default nil :family "Iosevka Extended" :height 140)
+      (tool-bar-mode -1)
 
       ;; no foo~ backups, #foo# auto-saves or .#foo lockfiles next to edited files
       (setq make-backup-files nil
