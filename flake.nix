@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # separate pin so yt-dlp can track site breakage fixes without bumping everything: `nix flake update nixpkgs-yt-dlp`
+    nixpkgs-yt-dlp.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     prismlauncher.url = "github:Diegiwg/PrismLauncher-Cracked";
     prismlauncher.inputs.nixpkgs.follows = "nixpkgs";
@@ -27,10 +29,12 @@
     rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager, nixvim, ergo, nix-minecraft, prismlauncher, rex }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, nixpkgs-yt-dlp, home-manager, nixvim, ergo, nix-minecraft, prismlauncher, rex }:
   let
     username = "pubfnmain";
     specialArgs = { inherit self username; };
+
+    ytDlpOverlay = { nixpkgs.overlays = [ (final: prev: { yt-dlp = nixpkgs-yt-dlp.legacyPackages.${prev.stdenv.hostPlatform.system}.yt-dlp; }) ]; };
 
     homeManager = {
       home-manager.useGlobalPkgs = true;
@@ -57,6 +61,7 @@
       modules = [
         ./modules/common.nix
         ./hosts/mac-1
+        ytDlpOverlay
         home-manager.darwinModules.home-manager
         homeManager
       ];
@@ -67,6 +72,7 @@
       modules = [
         ./modules/common.nix
         ./hosts/pc-1
+        ytDlpOverlay
         nix-minecraft.nixosModules.minecraft-servers
         { nixpkgs.overlays = [ nix-minecraft.overlay ]; }
         home-manager.nixosModules.home-manager
