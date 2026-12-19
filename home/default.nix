@@ -189,6 +189,11 @@
 
       (nyan-mode 1)
       (require 'telephone-line)
+      ;; rhs reserve counts chars; nyan's images aren't char-wide, so rhs fell short of edge
+      (advice-add 'telephone-line-width :override
+        (lambda (values _num-separators _separator)
+          (/ (string-pixel-width (format-mode-line values))
+             (float (frame-char-width)))))
       ;; telephone-line replaces mode-line-format, so nyan only shows via its segment
       (setq telephone-line-rhs
             '((nil    . (telephone-line-nyan-segment
