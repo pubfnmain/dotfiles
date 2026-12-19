@@ -155,7 +155,6 @@
       evil
       ef-themes
       ghostel
-      telephone-line
       nyan-mode
       corfu
       dashboard
@@ -188,40 +187,6 @@
       (dirvish-override-dired-mode)
 
       (nyan-mode 1)
-      (require 'telephone-line)
-      ;; rhs reserve counts chars; nyan's images aren't char-wide, so rhs fell short of edge
-      (advice-add 'telephone-line-width :override
-        (lambda (values _num-separators _separator)
-          (/ (string-pixel-width (format-mode-line values))
-             (float (frame-char-width)))))
-      ;; telephone-line replaces mode-line-format, so nyan only shows via its segment
-      (setq telephone-line-rhs
-            '((nil    . (telephone-line-nyan-segment
-                         telephone-line-flycheck-segment
-                         telephone-line-misc-info-segment))
-              (accent . (telephone-line-major-mode-segment))
-              (evil   . (telephone-line-airline-position-segment))))
-      ;; ef-themes doesn't style telephone-line; its faces hardcode grey/red3/etc.
-      (defun my/telephone-line-ef-faces ()
-        ;; theme boxes mode-line; inherited box outlines every segment and separator
-        (dolist (f '(mode-line mode-line-active mode-line-inactive))
-          (set-face-attribute f nil :box nil))
-        (ef-themes-with-colors
-          ;; bg-active is light gray; on purple mode-line empty accent chevrons read as borders
-          (set-face-attribute 'telephone-line-accent-active nil :foreground fg-main :background bg-magenta-subtle)
-          (set-face-attribute 'telephone-line-accent-inactive nil :foreground fg-dim :background bg-inactive)
-          (set-face-attribute 'telephone-line-evil nil :foreground fg-main)
-          (set-face-attribute 'telephone-line-evil-normal nil :background bg-blue-intense)
-          (set-face-attribute 'telephone-line-evil-insert nil :background bg-green-intense)
-          (set-face-attribute 'telephone-line-evil-visual nil :background bg-yellow-intense)
-          (set-face-attribute 'telephone-line-evil-replace nil :background bg-red-intense)
-          (set-face-attribute 'telephone-line-evil-motion nil :background bg-cyan-intense)
-          (set-face-attribute 'telephone-line-evil-operator nil :background bg-magenta-intense)
-          (set-face-attribute 'telephone-line-evil-emacs nil :background bg-magenta-intense)))
-      (my/telephone-line-ef-faces)
-      ;; re-apply when switching via ef-themes-toggle/rotate
-      (add-hook 'ef-themes-after-load-theme-hook #'my/telephone-line-ef-faces)
-      (telephone-line-mode 1)
 
       (require 'dashboard)
       (dashboard-setup-startup-hook)
