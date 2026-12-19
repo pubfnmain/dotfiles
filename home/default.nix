@@ -165,6 +165,8 @@
       (set-face-attribute 'default nil :family "Iosevka Extended" :height 140)
       (tool-bar-mode -1)
       (add-to-list 'default-frame-alist '(undecorated . t))
+      (setq display-line-numbers-type 'relative)
+      (global-display-line-numbers-mode 1)
 
       ;; no foo~ backups, #foo# auto-saves or .#foo lockfiles next to edited files
       (setq make-backup-files nil
