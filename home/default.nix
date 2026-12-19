@@ -151,6 +151,7 @@
     extraPackages = epkgs: with epkgs; [
       magit
       dirvish
+      agent-shell
       evil
       ef-themes
       ghostel
@@ -190,6 +191,8 @@
       (add-hook 'nix-mode-hook #'eglot-ensure)
       (add-hook 'go-mode-hook #'eglot-ensure)
       (add-hook 'rust-mode-hook #'eglot-ensure)
+
+      (setq agent-shell-anthropic-claude-acp-command '("${pkgs.claude-agent-acp}/bin/claude-agent-acp"))
     '';
   };
   programs.zoxide.enable = true;
