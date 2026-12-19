@@ -207,7 +207,8 @@
         (dolist (f '(mode-line mode-line-active mode-line-inactive))
           (set-face-attribute f nil :box nil))
         (ef-themes-with-colors
-          (set-face-attribute 'telephone-line-accent-active nil :foreground fg-main :background bg-active)
+          ;; bg-active is light gray; on purple mode-line empty accent chevrons read as borders
+          (set-face-attribute 'telephone-line-accent-active nil :foreground fg-main :background bg-magenta-subtle)
           (set-face-attribute 'telephone-line-accent-inactive nil :foreground fg-dim :background bg-inactive)
           (set-face-attribute 'telephone-line-evil nil :foreground fg-main)
           (set-face-attribute 'telephone-line-evil-normal nil :background bg-blue-intense)
