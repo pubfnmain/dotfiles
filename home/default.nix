@@ -162,6 +162,7 @@
       nix-mode
       go-mode
       rust-mode
+      markdown-mode
     ];
     extraConfig = ''
       ;;; -*- lexical-binding: t -*-
