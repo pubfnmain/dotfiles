@@ -155,7 +155,7 @@
       evil
       ef-themes
       ghostel
-      doom-modeline
+      telephone-line
       dashboard
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
@@ -185,7 +185,8 @@
 
       (dirvish-override-dired-mode)
 
-      (doom-modeline-mode 1)
+      (require 'telephone-line)
+      (telephone-line-mode 1)
 
       (require 'dashboard)
       (dashboard-setup-startup-hook)
@@ -194,10 +195,13 @@
       (with-eval-after-load 'eglot
         (add-to-list 'eglot-server-programs '(nix-mode "${pkgs.nixd}/bin/nixd"))
         (add-to-list 'eglot-server-programs '(go-mode "${pkgs.gopls}/bin/gopls"))
-        (add-to-list 'eglot-server-programs '(rust-mode "${pkgs.rust-analyzer}/bin/rust-analyzer")))
+        (add-to-list 'eglot-server-programs '(rust-mode "${pkgs.rust-analyzer}/bin/rust-analyzer"))
+        (add-to-list 'eglot-server-programs '((c-mode c-ts-mode c++-mode c++-ts-mode) "${pkgs.clang-tools}/bin/clangd")))
       (add-hook 'nix-mode-hook #'eglot-ensure)
       (add-hook 'go-mode-hook #'eglot-ensure)
       (add-hook 'rust-mode-hook #'eglot-ensure)
+      (add-hook 'c-mode-hook #'eglot-ensure)
+      (add-hook 'c++-mode-hook #'eglot-ensure)
 
       (setq agent-shell-anthropic-claude-acp-command '("${pkgs.claude-agent-acp}/bin/claude-agent-acp"))
       (setq agent-shell-anthropic-default-session-mode-id "auto")
