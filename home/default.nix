@@ -193,6 +193,10 @@
       (add-hook 'go-mode-hook (lambda () (setq indent-tabs-mode t)))
 
       (require 'ef-themes)
+      ;; ef-themes (built on modus) override markdown/org heading faces, so heading
+      ;; sizes must come from here; read at load-theme time
+      (setq modus-themes-headings
+            '((1 . (2.0)) (2 . (1.7)) (3 . (1.4)) (4 . (1.1)) (t . (1.0))))
       (load-theme 'ef-dream t)
 
       (require 'evil)
