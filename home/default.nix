@@ -288,6 +288,9 @@
        '("z" . meow-pop-selection)
        '("'" . repeat)
        '("<escape>" . ignore))
+      ;; ghostel would start in normal state, where SPC is leader and letters are commands;
+      ;; insert passes keys to the terminal, ESC still drops to normal to move over scrollback
+      (add-to-list 'meow-mode-state-list '(ghostel-mode . insert))
       (meow-global-mode 1)
 
       (dirvish-override-dired-mode)
