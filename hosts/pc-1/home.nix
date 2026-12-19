@@ -42,6 +42,8 @@
 
   # niri draws no titlebars, drop alacritty's client-side ones; mac-1 keeps native decorations
   programs.alacritty.settings.window.decorations = "None";
+  # default emacs is Lucid/X11 via xwayland-satellite; pgtk talks Wayland natively
+  programs.emacs.package = pkgs.emacs-pgtk;
 
   # writes gtk3/4 prefer-dark and dconf color-scheme, which the portal hands to chromium/electron
   gtk = {
