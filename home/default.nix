@@ -213,6 +213,21 @@
       (setq agent-shell-anthropic-claude-acp-command '("${pkgs.claude-agent-acp}/bin/claude-agent-acp"))
       (setq agent-shell-anthropic-default-session-mode-id "auto")
       (setq agent-shell-preferred-agent-config 'claude-code)
+
+      ;; a running Emacs keeps the load-path of the store path it started from,
+      ;; so ask the current profile's emacs where the new site-lisp lives
+      (defun reload-emacs-config ()
+        "Reload home-manager config and packages from the current profile."
+        (interactive)
+        (let* ((default-el (string-trim (shell-command-to-string
+                                         "emacs --batch --eval '(princ (locate-library \"default.el\" t))'")))
+               (dir (file-name-directory default-el)))
+          (unless (file-exists-p default-el)
+            (user-error "default.el not found: %s" default-el))
+          (load (expand-file-name "subdirs.el" dir) nil t)
+          (dolist (f (file-expand-wildcards (expand-file-name "elpa/*/*-autoloads.el" dir)))
+            (load f nil t))
+          (load default-el)))
     '';
   };
   programs.zoxide.enable = true;
