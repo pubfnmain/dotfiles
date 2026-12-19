@@ -18,19 +18,13 @@
     pnpm
     postgresql
     python3
-    # OpenAPI CLI from npm, packaged locally; hiPrio wins bin/scalar over git's bundled scalar
     (lib.hiPrio (callPackage ../pkgs/scalar-cli { }))
-    # toolchains install to ~/.cargo, already on PATH via fish shellInit
     rustup
-    # PDF engine for pandoc (--pdf-engine=typst), lighter than a TeX install
     typst
     unzip
-    # official 7-Zip (7zz) built with unfree RAR extraction
     _7zz-rar
-    # yt-dlp merges/remuxes streams through ffmpeg
     yt-dlp
     ffmpeg
-    # video player; plays URLs through yt-dlp above
     mpv
   ];
 
@@ -174,8 +168,9 @@
       ;;; -*- lexical-binding: t -*-
       ;; Emacs 31 warns about files without the cookie above
 
-      (set-face-attribute 'default nil :family "Iosevka Extended" :height 140)
+      (set-face-attribute 'default nil :family "Iosevka Extended" :height 120)
       (tool-bar-mode -1)
+      (menu-bar-mode -1)
       (add-to-list 'default-frame-alist '(undecorated . t))
       (setq display-line-numbers-type 'relative)
       (global-display-line-numbers-mode 1)
@@ -198,6 +193,7 @@
       (setq modus-themes-headings
             '((1 . (2.0)) (2 . (1.7)) (3 . (1.4)) (4 . (1.1)) (t . (1.0))))
       (load-theme 'ef-dream t)
+      (scroll-bar-mode -1)
 
       ;; meow ships no default keys; this is its qwerty template
       (require 'meow)
