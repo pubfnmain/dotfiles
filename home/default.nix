@@ -179,6 +179,13 @@
             auto-save-default nil
             create-lockfiles nil)
 
+      ;; literal tabs display 4 cols wide; spaces elsewhere, tabs in C and Go
+      (setq-default tab-width 4
+                    indent-tabs-mode nil)
+      (add-hook 'c-mode-common-hook
+                (lambda () (setq indent-tabs-mode t c-basic-offset 4)))
+      (add-hook 'go-mode-hook (lambda () (setq indent-tabs-mode t)))
+
       (require 'ef-themes)
       (load-theme 'ef-dream t)
 
