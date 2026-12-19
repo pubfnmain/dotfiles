@@ -281,8 +281,8 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-sh-at-startup "while true; do date +\"%a %d %b %H:%M\"; sleep 5; done | ergo -r -f \"Iosevka Extended 14\""
-// image is linked there by xdg.dataFile in home.nix
-spawn-sh-at-startup "swaybg -m fill -i ~/.local/share/wallpaper.png"
+// images are linked there by xdg.dataFile in home.nix; -o names are connectors from `niri msg outputs`
+spawn-sh-at-startup "swaybg -o HDMI-A-1 -m fill -i ~/.local/share/wallpapers/wallpaper.png -o DP-2 -m fill -i ~/.local/share/wallpapers/meow-wallpaper-4k-dark.png"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

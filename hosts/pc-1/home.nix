@@ -82,6 +82,6 @@
 
   # based on upstream's default-config.kdl; niri ignores its built-in defaults once this file exists
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
-  # fixed path for swaybg in niri/config.kdl
-  xdg.dataFile."wallpaper.png".source = ../../wallpapers/meow-wallpaper-4k-dark.png;
+  # whole dir, so swaybg in niri/config.kdl can pick a different image per output
+  xdg.dataFile."wallpapers".source = ../../wallpapers;
 }
