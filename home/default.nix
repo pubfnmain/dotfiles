@@ -221,6 +221,7 @@
 
       (setq agent-shell-anthropic-claude-acp-command '("${pkgs.claude-agent-acp}/bin/claude-agent-acp"))
       (setq agent-shell-anthropic-default-session-mode-id "auto")
+      (setq agent-shell-preferred-agent-config 'claude-code)
     '';
   };
   programs.zoxide.enable = true;
