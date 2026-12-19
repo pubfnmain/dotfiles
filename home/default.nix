@@ -207,6 +207,8 @@
        ;; SPC j/k reach the motion-mode commands that j/k above shadow
        '("j" . "H-j")
        '("k" . "H-k")
+       ;; g is taken by meow-cancel-selection, so vim's gd lives here; M-, jumps back
+       '("d" . xref-find-definitions)
        '("1" . meow-digit-argument)
        '("2" . meow-digit-argument)
        '("3" . meow-digit-argument)
