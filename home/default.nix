@@ -157,6 +157,7 @@
       ghostel
       telephone-line
       nyan-mode
+      corfu
       dashboard
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
@@ -199,6 +200,12 @@
 
       (require 'dashboard)
       (dashboard-setup-startup-hook)
+
+      ;; popup as you type; default corfu waits for an explicit completion-at-point
+      (setq corfu-auto t
+            corfu-auto-delay 0.2
+            corfu-auto-prefix 2)
+      (global-corfu-mode 1)
 
       ;; absolute store paths: Emacs.app launched from Finder doesn't inherit the shell PATH
       (with-eval-after-load 'eglot
