@@ -200,6 +200,7 @@
       (add-hook 'rust-mode-hook #'eglot-ensure)
 
       (setq agent-shell-anthropic-claude-acp-command '("${pkgs.claude-agent-acp}/bin/claude-agent-acp"))
+      (setq agent-shell-anthropic-default-session-mode-id "auto")
     '';
   };
   programs.zoxide.enable = true;
