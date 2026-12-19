@@ -152,7 +152,7 @@
       magit
       dirvish
       agent-shell
-      evil
+      meow
       ef-themes
       ghostel
       nyan-mode
@@ -199,8 +199,98 @@
             '((1 . (2.0)) (2 . (1.7)) (3 . (1.4)) (4 . (1.1)) (t . (1.0))))
       (load-theme 'ef-dream t)
 
-      (require 'evil)
-      (evil-mode 1)
+      ;; meow ships no default keys; this is its qwerty template
+      (require 'meow)
+      (setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty)
+      ;; special modes (magit, dired) run in motion state: native keys stay, only j/k move
+      (meow-motion-define-key
+       '("j" . meow-next)
+       '("k" . meow-prev)
+       '("<escape>" . ignore))
+      (meow-leader-define-key
+       ;; SPC j/k reach the motion-mode commands that j/k above shadow
+       '("j" . "H-j")
+       '("k" . "H-k")
+       '("1" . meow-digit-argument)
+       '("2" . meow-digit-argument)
+       '("3" . meow-digit-argument)
+       '("4" . meow-digit-argument)
+       '("5" . meow-digit-argument)
+       '("6" . meow-digit-argument)
+       '("7" . meow-digit-argument)
+       '("8" . meow-digit-argument)
+       '("9" . meow-digit-argument)
+       '("0" . meow-digit-argument)
+       '("/" . meow-keypad-describe-key)
+       '("?" . meow-cheatsheet))
+      (meow-normal-define-key
+       '("0" . meow-expand-0)
+       '("9" . meow-expand-9)
+       '("8" . meow-expand-8)
+       '("7" . meow-expand-7)
+       '("6" . meow-expand-6)
+       '("5" . meow-expand-5)
+       '("4" . meow-expand-4)
+       '("3" . meow-expand-3)
+       '("2" . meow-expand-2)
+       '("1" . meow-expand-1)
+       '("-" . negative-argument)
+       '(";" . meow-reverse)
+       '("," . meow-inner-of-thing)
+       '("." . meow-bounds-of-thing)
+       '("[" . meow-beginning-of-thing)
+       '("]" . meow-end-of-thing)
+       '("a" . meow-append)
+       '("A" . meow-open-below)
+       '("b" . meow-back-word)
+       '("B" . meow-back-symbol)
+       '("c" . meow-change)
+       '("d" . meow-delete)
+       '("D" . meow-backward-delete)
+       '("e" . meow-next-word)
+       '("E" . meow-next-symbol)
+       '("f" . meow-find)
+       '("g" . meow-cancel-selection)
+       '("G" . meow-grab)
+       '("h" . meow-left)
+       '("H" . meow-left-expand)
+       '("i" . meow-insert)
+       '("I" . meow-open-above)
+       '("j" . meow-next)
+       '("J" . meow-next-expand)
+       '("k" . meow-prev)
+       ;; K shows eglot docs where eglot runs, else meow's prev-expand
+       '("K" . (lambda (arg)
+                 (interactive "P")
+                 (if (and (fboundp 'eglot-managed-p) (eglot-managed-p))
+                     (eldoc-box-help-at-point)
+                   (meow-prev-expand arg))))
+       '("l" . meow-right)
+       '("L" . meow-right-expand)
+       '("m" . meow-join)
+       '("n" . meow-search)
+       '("o" . meow-block)
+       '("O" . meow-to-block)
+       '("p" . meow-yank)
+       '("q" . meow-quit)
+       '("Q" . meow-goto-line)
+       '("r" . meow-replace)
+       '("R" . meow-swap-grab)
+       '("s" . meow-kill)
+       '("t" . meow-till)
+       '("u" . meow-undo)
+       '("U" . meow-undo-in-selection)
+       '("v" . meow-visit)
+       '("w" . meow-mark-word)
+       '("W" . meow-mark-symbol)
+       '("x" . meow-line)
+       '("X" . meow-goto-line)
+       '("y" . meow-save)
+       '("Y" . meow-sync-grab)
+       '("z" . meow-pop-selection)
+       '("'" . repeat)
+       '("<escape>" . ignore))
+      (meow-global-mode 1)
 
       (dirvish-override-dired-mode)
 
@@ -227,10 +317,6 @@
       (add-hook 'flycheck-mode-hook #'flycheck-inline-mode)
       ;; eldoc still fills its doc buffer (eldoc-box reads it), just not the echo area
       (setq eldoc-display-functions '(eldoc-display-in-buffer))
-      (with-eval-after-load 'eglot
-        (evil-define-key 'normal eglot-mode-map "K" #'eldoc-box-help-at-point))
-      ;; evil only picks up minor-mode bindings after a keymap refresh
-      (add-hook 'eglot-managed-mode-hook #'evil-normalize-keymaps)
       (add-hook 'nix-mode-hook #'eglot-ensure)
       (add-hook 'go-mode-hook #'eglot-ensure)
       (add-hook 'rust-mode-hook #'eglot-ensure)
