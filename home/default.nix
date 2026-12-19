@@ -198,6 +198,9 @@
               (evil   . (telephone-line-airline-position-segment))))
       ;; ef-themes doesn't style telephone-line; its faces hardcode grey/red3/etc.
       (defun my/telephone-line-ef-faces ()
+        ;; theme boxes mode-line; inherited box outlines every segment and separator
+        (dolist (f '(mode-line mode-line-active mode-line-inactive))
+          (set-face-attribute f nil :box nil))
         (ef-themes-with-colors
           (set-face-attribute 'telephone-line-accent-active nil :foreground fg-main :background bg-active)
           (set-face-attribute 'telephone-line-accent-inactive nil :foreground fg-dim :background bg-inactive)
