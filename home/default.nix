@@ -163,6 +163,7 @@
       flycheck-eglot
       flycheck-inline
       eldoc-box
+      envrc
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
       go-mode
@@ -250,6 +251,12 @@
           (dolist (f (file-expand-wildcards (expand-file-name "elpa/*/*-autoloads.el" dir)))
             (load f nil t))
           (load default-el)))
+
+      ;; per-buffer env from the project's .envrc (use flake / use devenv), so eglot
+      ;; servers see the devShell; store path because Finder-launched Emacs lacks PATH.
+      ;; last in config: its hook then runs before eglot-ensure and other mode hooks
+      (setq envrc-direnv-executable "${config.programs.direnv.package}/bin/direnv")
+      (envrc-global-mode)
     '';
   };
   programs.zoxide.enable = true;
