@@ -158,6 +158,9 @@
       nyan-mode
       corfu
       dashboard
+      flycheck
+      # eglot reports to flymake; this routes its diagnostics into flycheck
+      flycheck-eglot
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
       go-mode
@@ -202,7 +205,7 @@
       ;; popup as you type; default corfu waits for an explicit completion-at-point
       (setq corfu-auto t
             corfu-auto-delay 0.2
-            corfu-auto-prefix 2)
+            corfu-auto-prefix 1)
       (global-corfu-mode 1)
 
       ;; absolute store paths: Emacs.app launched from Finder doesn't inherit the shell PATH
@@ -211,6 +214,8 @@
         (add-to-list 'eglot-server-programs '(go-mode "${pkgs.gopls}/bin/gopls"))
         (add-to-list 'eglot-server-programs '(rust-mode "${pkgs.rust-analyzer}/bin/rust-analyzer"))
         (add-to-list 'eglot-server-programs '((c-mode c-ts-mode c++-mode c++-ts-mode) "${pkgs.clang-tools}/bin/clangd")))
+      (global-flycheck-mode 1)
+      (global-flycheck-eglot-mode 1)
       (add-hook 'nix-mode-hook #'eglot-ensure)
       (add-hook 'go-mode-hook #'eglot-ensure)
       (add-hook 'rust-mode-hook #'eglot-ensure)
