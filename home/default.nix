@@ -155,6 +155,8 @@
       evil
       ef-themes
       ghostel
+      doom-modeline
+      dashboard
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
       go-mode
@@ -182,6 +184,11 @@
       (evil-mode 1)
 
       (dirvish-override-dired-mode)
+
+      (doom-modeline-mode 1)
+
+      (require 'dashboard)
+      (dashboard-setup-startup-hook)
 
       ;; absolute store paths: Emacs.app launched from Finder doesn't inherit the shell PATH
       (with-eval-after-load 'eglot
