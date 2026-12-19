@@ -233,6 +233,13 @@
       (add-hook 'c-mode-hook #'eglot-ensure)
       (add-hook 'c++-mode-hook #'eglot-ensure)
 
+      ;; gfm-mode for all markdown: GitHub dialect (fenced code, tables, task lists)
+      (add-to-list 'auto-mode-alist '("\\.\\(md\\|markdown\\)\\'" . gfm-mode))
+      (setq markdown-command "${pkgs.pandoc}/bin/pandoc"
+            markdown-header-scaling t
+            markdown-fontify-code-blocks-natively t
+            markdown-hide-markup t)
+
       (setq agent-shell-anthropic-claude-acp-command '("${pkgs.claude-agent-acp}/bin/claude-agent-acp"))
       (setq agent-shell-anthropic-default-session-mode-id "auto")
       (setq agent-shell-preferred-agent-config 'claude-code)
