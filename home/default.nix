@@ -156,6 +156,7 @@
       ef-themes
       ghostel
       telephone-line
+      nyan-mode
       dashboard
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
@@ -185,7 +186,15 @@
 
       (dirvish-override-dired-mode)
 
+      (nyan-mode 1)
       (require 'telephone-line)
+      ;; telephone-line replaces mode-line-format, so nyan only shows via its segment
+      (setq telephone-line-rhs
+            '((nil    . (telephone-line-nyan-segment
+                         telephone-line-flycheck-segment
+                         telephone-line-misc-info-segment))
+              (accent . (telephone-line-major-mode-segment))
+              (evil   . (telephone-line-airline-position-segment))))
       (telephone-line-mode 1)
 
       (require 'dashboard)
