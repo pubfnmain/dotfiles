@@ -150,6 +150,7 @@
     enable = true;
     extraPackages = epkgs: with epkgs; [
       magit
+      dirvish
       evil
       ef-themes
       ghostel
@@ -178,6 +179,8 @@
 
       (require 'evil)
       (evil-mode 1)
+
+      (dirvish-override-dired-mode)
 
       ;; absolute store paths: Emacs.app launched from Finder doesn't inherit the shell PATH
       (with-eval-after-load 'eglot
