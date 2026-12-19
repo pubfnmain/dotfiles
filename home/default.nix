@@ -161,6 +161,8 @@
       flycheck
       # eglot reports to flymake; this routes its diagnostics into flycheck
       flycheck-eglot
+      flycheck-inline
+      eldoc-box
       # eglot only attaches in these major modes; Emacs has none built in for nix
       nix-mode
       go-mode
@@ -216,6 +218,14 @@
         (add-to-list 'eglot-server-programs '((c-mode c-ts-mode c++-mode c++-ts-mode) "${pkgs.clang-tools}/bin/clangd")))
       (global-flycheck-mode 1)
       (global-flycheck-eglot-mode 1)
+      ;; errors under the offending line instead of the echo area
+      (add-hook 'flycheck-mode-hook #'flycheck-inline-mode)
+      ;; eldoc still fills its doc buffer (eldoc-box reads it), just not the echo area
+      (setq eldoc-display-functions '(eldoc-display-in-buffer))
+      (with-eval-after-load 'eglot
+        (evil-define-key 'normal eglot-mode-map "K" #'eldoc-box-help-at-point))
+      ;; evil only picks up minor-mode bindings after a keymap refresh
+      (add-hook 'eglot-managed-mode-hook #'evil-normalize-keymaps)
       (add-hook 'nix-mode-hook #'eglot-ensure)
       (add-hook 'go-mode-hook #'eglot-ensure)
       (add-hook 'rust-mode-hook #'eglot-ensure)
