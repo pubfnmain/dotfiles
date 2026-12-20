@@ -152,6 +152,7 @@
       ef-themes
       ghostel
       nyan-mode
+      indent-bars
       corfu
       dashboard
       flycheck
@@ -211,6 +212,12 @@
       (dirvish-override-dired-mode)
 
       (nyan-mode 1)
+
+      ;; character bars: stipple bars render poorly on pgtk/Wayland
+      (setq indent-bars-prefer-character t
+            indent-bars-treesit-support t
+            indent-bars-no-descend-string t)
+      (add-hook 'prog-mode-hook #'indent-bars-mode)
 
       (require 'dashboard)
       (dashboard-setup-startup-hook)
