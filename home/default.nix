@@ -216,6 +216,9 @@
       ;; doom-modeline draws nyan-mode inside its buffer-position segment
       (doom-modeline-mode 1)
 
+      ;; buffer list as tabs atop each window
+      (global-tab-line-mode 1)
+
       ;; character bars: stipple bars render poorly on pgtk/Wayland
       (setq indent-bars-prefer-character t
             indent-bars-treesit-support t
