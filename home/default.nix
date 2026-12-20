@@ -152,6 +152,7 @@
       ef-themes
       ghostel
       nyan-mode
+      doom-modeline
       indent-bars
       corfu
       dashboard
@@ -212,6 +213,8 @@
       (dirvish-override-dired-mode)
 
       (nyan-mode 1)
+      ;; doom-modeline draws nyan-mode inside its buffer-position segment
+      (doom-modeline-mode 1)
 
       ;; character bars: stipple bars render poorly on pgtk/Wayland
       (setq indent-bars-prefer-character t

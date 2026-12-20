@@ -6,7 +6,8 @@
 
   # ibm-plex builds every Plex family (mono, serif, CJK...) unless narrowed
   # iosevka-extended replaces iosevka-bin: only the Extended family, with cv47 baked in
-  fonts.packages = [ (pkgs.callPackage ../pkgs/iosevka-extended { }) pkgs.inter (pkgs.ibm-plex.override { families = [ "sans" ]; }) ];
+  # nerd-fonts.symbols-only: icon glyphs for emacs doom-modeline (nerd-icons)
+  fonts.packages = [ (pkgs.callPackage ../pkgs/iosevka-extended { }) pkgs.inter (pkgs.ibm-plex.override { families = [ "sans" ]; }) pkgs.nerd-fonts.symbols-only ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
