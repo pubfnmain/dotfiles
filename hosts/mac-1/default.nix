@@ -44,7 +44,7 @@
     # width isn't a style option in Rex, so the full face name selects Extended
     "Workspace.terminalFontName" = "Iosevka Extended";
     "Workspace.terminalFontPointSize" = 15;
-    "Workspace.tabStyle" = "horizontal";
+    "Workspace.tabStyle" = "vertical";
     "Workspace.tabBarEdge" = "top";
     "Workspace.tabIconTintMode" = "off";
     "Workspace.sidebarPosition" = "left";
