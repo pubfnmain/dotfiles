@@ -7,7 +7,8 @@ launched from Finder doesn't inherit the shell PATH.
 
 * Basics
 Emacs 31 warns about files without the lexical-binding cookie; this block must
-stay first so the cookie lands on line one of the tangled file.
+stay first so the cookie lands on line one of the tangled file. macOS keeps
+its title bar: undecorated frames there lose traffic lights and window drag.
 
 #+begin_src emacs-lisp
 ;;; -*- lexical-binding: t -*-
@@ -15,7 +16,8 @@ stay first so the cookie lands on line one of the tangled file.
 (set-face-attribute 'default nil :family "Iosevka Extended" :height 120)
 (tool-bar-mode -1)
 (menu-bar-mode -1)
-(add-to-list 'default-frame-alist '(undecorated . t))
+(unless (eq system-type 'darwin)
+  (add-to-list 'default-frame-alist '(undecorated . t)))
 (setq display-line-numbers-type 'relative)
 (global-display-line-numbers-mode 1)
 #+end_src
