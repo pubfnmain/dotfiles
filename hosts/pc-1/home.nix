@@ -52,6 +52,12 @@
       # niri draws no titlebars, drop foot's client-side ones too
       csd.preferred = "none";
       cursor.style = "block";
+      # escape sequences tmux maps via user-keys, see programs.tmux in home/default.nix
+      text-bindings = {
+        "\\x1b[9001~" = "Mod4+d";
+        "\\x1b[9002~" = "Mod4+Shift+d";
+        "\\x1b[9003~" = "Mod4+t";
+      };
       # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups
       colors-dark = {
         background = "161617";

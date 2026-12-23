@@ -99,26 +99,31 @@
     nix-direnv.enable = true;
   };
   programs.gh.enable = true;
-  programs.zellij = {
+  programs.tmux = {
     enable = true;
-    # zellij ignores the terminal theme for its own UI, so mirror foot's Mellow palette
-    settings.theme = "mellow";
-    themes.mellow = ''
-      themes {
-        mellow {
-          fg "#c9c7cd"
-          bg "#2a2a2d"
-          black "#161617"
-          red "#f5a191"
-          green "#90b99f"
-          yellow "#e6b99d"
-          blue "#aca1cf"
-          magenta "#e29eca"
-          cyan "#ea83a5"
-          white "#c1c0d4"
-          orange "#ffae9f"
-        }
-      }
+    mouse = true;
+    baseIndex = 1;
+    escapeTime = 0;
+    terminal = "tmux-256color";
+    extraConfig = ''
+      # foot text-bindings send these for Super+d / Super+Shift+d / Super+t; tmux has no Super modifier
+      set -s user-keys[0] "\e[9001~"
+      set -s user-keys[1] "\e[9002~"
+      set -s user-keys[2] "\e[9003~"
+      bind -n User0 split-window -h -c "#{pane_current_path}"
+      bind -n User1 split-window -v -c "#{pane_current_path}"
+      bind -n User2 new-window -c "#{pane_current_path}"
+
+      set -g renumber-windows on
+      set -as terminal-features ",foot*:RGB"
+
+      # Mellow palette, mirrors foot's colors
+      set -g status-style "bg=#161617,fg=#c9c7cd"
+      set -g window-status-current-style "bg=#2a2a2d,fg=#aca1cf,bold"
+      set -g pane-border-style "fg=#27272a"
+      set -g pane-active-border-style "fg=#aca1cf"
+      set -g message-style "bg=#2a2a2d,fg=#c9c7cd"
+      set -g mode-style "bg=#2a2a2d,fg=#c9c7cd"
     '';
   };
   programs.zoxide.enable = true;
