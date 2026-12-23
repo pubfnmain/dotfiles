@@ -31,6 +31,7 @@
     # LSP servers for kak-lsp; nvim's live on nvim's PATH only. rust-analyzer comes from rustup
     gopls
     nixd
+    clang-tools
     typescript-language-server
     vscode-langservers-extracted
   ];
@@ -126,6 +127,10 @@
       bind -n User0 split-window -h -c "#{pane_current_path}"
       bind -n User1 split-window -v -c "#{pane_current_path}"
       bind -n User2 new-window -c "#{pane_current_path}"
+      bind h select-pane -L
+      bind j select-pane -D
+      bind k select-pane -U
+      bind l select-pane -R
 
       set -g renumber-windows on
       set -g status-position top
