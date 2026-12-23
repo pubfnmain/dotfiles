@@ -1,6 +1,6 @@
 # home-manager config shared by every host, OS-specific bits live in sibling files
 { config, lib, pkgs, ... }: {
-  imports = [ ./emacs ];
+  # imports = [ ./emacs ];
 
   home.stateVersion = "25.11";
 
