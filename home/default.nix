@@ -107,6 +107,7 @@
     mouse = true;
     baseIndex = 1;
     escapeTime = 0;
+    focusEvents = true;
     prefix = "C-Space";
     terminal = "tmux-256color";
     # restore layout after reboot; continuum must come after resurrect
