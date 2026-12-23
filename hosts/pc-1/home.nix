@@ -1,4 +1,4 @@
-# home-manager config for pc-1 only; kitty itself comes from home/default.nix
+# home-manager config for pc-1 only
 { config, pkgs, ergo, prismlauncher, rex, ... }: {
   imports = [ rex.homeManagerModules.default ];
 
@@ -40,8 +40,34 @@
     ergo.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  # niri draws no titlebars, drop kitty's client-side ones; mac-1 keeps native decorations
-  programs.kitty.settings.hide_window_decorations = true;
+  # foot is Wayland-only, so it lives here rather than in home/default.nix; mac-1 has no managed terminal
+  programs.foot = {
+    enable = true;
+    settings = {
+      main = {
+        # no font-feature needed, cv47=8 is baked into pkgs/iosevka-extended
+        font = "Iosevka Extended:size=12";
+        pad = "20x20";
+      };
+      # niri draws no titlebars, drop foot's client-side ones too
+      csd.preferred = "none";
+      cursor.style = "block";
+      # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups
+      colors-dark = {
+        background = "161617";
+        foreground = "c9c7cd";
+        # text color, then cursor color
+        cursor = "27272a c9c7cd";
+        # foot needs both selection colors or neither, so foreground is Normal's fg
+        selection-foreground = "c9c7cd";
+        selection-background = "2a2a2d";
+        regular0 = "27272a"; regular1 = "f5a191"; regular2 = "90b99f"; regular3 = "e6b99d";
+        regular4 = "aca1cf"; regular5 = "e29eca"; regular6 = "ea83a5"; regular7 = "c1c0d4";
+        bright0 = "353539"; bright1 = "ffae9f"; bright2 = "9dc6ac"; bright3 = "f0c5a9";
+        bright4 = "b9aeda"; bright5 = "ecaad6"; bright6 = "f591b2"; bright7 = "cac9dd";
+      };
+    };
+  };
   # default emacs is Lucid/X11 via xwayland-satellite; pgtk talks Wayland natively
   programs.emacs.package = pkgs.emacs-pgtk;
 

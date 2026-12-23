@@ -58,34 +58,6 @@
     fi
   '';
 
-  programs.kitty = {
-    enable = true;
-    # no font-feature needed, cv47=8 is baked into pkgs/iosevka-extended
-    font = { name = "Iosevka Extended"; size = lib.mkDefault 12; };
-    # shell integration would switch cursor to a bar at the prompt
-    shellIntegration.mode = "no-rc no-cursor";
-    settings = {
-      window_padding_width = 20;
-      cursor_shape = "block";
-      # keep ligatures from merging across the cursor cell
-      disable_ligatures = "cursor";
-      focus_follows_mouse = true;
-      # trail starts once cursor stayed put 3ms, kitty's suggested value
-      cursor_trail = 3;
-      # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups
-      background = "#161617";
-      foreground = "#c9c7cd";
-      cursor = "#c9c7cd";
-      cursor_text_color = "#27272a";
-      selection_background = "#2a2a2d";
-      # none keeps each cell's own foreground
-      selection_foreground = "none";
-      color0 = "#27272a"; color1 = "#f5a191"; color2 = "#90b99f"; color3 = "#e6b99d";
-      color4 = "#aca1cf"; color5 = "#e29eca"; color6 = "#ea83a5"; color7 = "#c1c0d4";
-      color8 = "#353539"; color9 = "#ffae9f"; color10 = "#9dc6ac"; color11 = "#f0c5a9";
-      color12 = "#b9aeda"; color13 = "#ecaad6"; color14 = "#f591b2"; color15 = "#cac9dd";
-    };
-  };
   programs.chromium = {
     enable = true;
     # ungoogled-chromium can't install from the Web Store, so pin the crx; bump version, url and hash together
@@ -129,7 +101,7 @@
   programs.gh.enable = true;
   programs.zellij = {
     enable = true;
-    # zellij ignores the terminal theme for its own UI, so mirror kitty's Mellow palette
+    # zellij ignores the terminal theme for its own UI, so mirror foot's Mellow palette
     settings.theme = "mellow";
     themes.mellow = ''
       themes {
@@ -165,8 +137,6 @@
     extraConfig = ''
       eval %sh{kak-lsp}
       lsp-enable
-      # show the real terminal cursor so kitty's cursor trail can animate it
-      set -add global ui_options terminal_cursor_native=true
       # tab cycles completion only while menu open, so plain tab still indents
       hook global InsertCompletionShow .* %{
         map window insert <tab> <c-n>
@@ -222,7 +192,7 @@
 
     globals.mapleader = " ";
 
-    # nixvim has no mellow module, load plugin directly to match kitty theme
+    # nixvim has no mellow module, load plugin directly to match foot theme
     extraPlugins = [
       pkgs.vimPlugins.mellow-nvim
       # local file tree, see home/nvim/filetree

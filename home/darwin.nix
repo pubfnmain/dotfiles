@@ -1,12 +1,6 @@
 { lib, ... }: {
-  # enables BSD ls colors, its default LSCOLORS is ANSI so it follows the kitty theme
+  # enables BSD ls colors, its default LSCOLORS is ANSI so it follows the terminal theme
   home.sessionVariables.CLICOLOR = "1";
-
-  programs.kitty = {
-    font.size = 15;
-    # Option keys send Alt (M-) instead of composing special chars
-    settings.macos_option_as_alt = true;
-  };
 
   # mkAfter keeps this after the shared paths, matching append order
   # nixpkgs chromium is Linux-only, the app comes from the ungoogled-chromium brew cask
