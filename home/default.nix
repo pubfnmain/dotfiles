@@ -143,6 +143,16 @@
     '';
   };
   programs.zoxide.enable = true;
+  # second editor alongside nvim; nvim stays $EDITOR
+  programs.kakoune = {
+    enable = true;
+    config = {
+      # mirror nvim: relative numbers, 2-space indent, tabs 4 cols wide
+      numberLines = { enable = true; relative = true; };
+      indentWidth = 2;
+      tabStop = 4;
+    };
+  };
   programs.go.enable = true;
   programs.git = {
     enable = true;
