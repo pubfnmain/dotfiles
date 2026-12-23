@@ -73,7 +73,7 @@
       # keep ligatures from merging across the cursor cell
       font-shaping-break = "no-cursor";
       focus-follows-mouse = true;
-      custom-shader = "shaders/cursor_warp.glsl";
+      custom-shader = "shaders/neovide_cursor.glsl";
       theme = "mellow";
     };
     # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups;
@@ -91,12 +91,7 @@
       ];
     };
   };
-  xdg.configFile."ghostty/shaders".source = pkgs.fetchFromGitHub {
-    owner = "sahaj-b";
-    repo = "ghostty-cursor-shaders";
-    rev = "0a274beac8b93ee6ce6b94402b7313a0417b8e38";
-    hash = "sha256-B7B6K7Ee4uJlW8zzLP3ILgddnbcIQyNimY+rVllzbR0=";
-  };
+  xdg.configFile."ghostty/shaders/neovide_cursor.glsl".source = ./ghostty/neovide_cursor.glsl;
   programs.chromium = {
     enable = true;
     # ungoogled-chromium can't install from the Web Store, so pin the crx; bump version, url and hash together
