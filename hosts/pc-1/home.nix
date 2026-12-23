@@ -48,6 +48,8 @@
         # no font-feature needed, cv47=8 is baked into pkgs/iosevka-extended
         font = "Iosevka Extended:size=12";
         pad = "20x20";
+        # -A attaches to "main" if it exists, so closing foot only detaches
+        shell = "tmux new-session -A -s main";
       };
       # niri draws no titlebars, drop foot's client-side ones too
       csd.preferred = "none";

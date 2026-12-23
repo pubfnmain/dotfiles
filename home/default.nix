@@ -106,6 +106,17 @@
     escapeTime = 0;
     prefix = "C-Space";
     terminal = "tmux-256color";
+    # restore layout after reboot; continuum must come after resurrect
+    plugins = with pkgs.tmuxPlugins; [
+      resurrect
+      {
+        plugin = continuum;
+        extraConfig = ''
+          set -g @continuum-restore 'on'
+          set -g @continuum-save-interval '10'
+        '';
+      }
+    ];
     extraConfig = ''
       # foot text-bindings send these for Super+d / Super+Shift+d / Super+t; tmux has no Super modifier
       set -s user-keys[0] "\e[9001~"
