@@ -77,6 +77,7 @@
   programs.fish = {
     enable = true;
     shellAliases.cd = "z";
+    shellAliases.vi = "kak";
     # -P edits PATH directly, fish_user_paths always precedes PATH so -a alone wouldn't append
     shellInit = ''
       fish_add_path -P "$HOME/.cargo/bin"
@@ -127,6 +128,9 @@
       bind -n User2 new-window -c "#{pane_current_path}"
 
       set -g renumber-windows on
+      set -g status-position top
+      set -g status-left ""
+      set -g status-justify centre
       set -as terminal-features ",foot*:RGB"
 
       # Mellow palette, mirrors foot's colors
@@ -142,6 +146,12 @@
   # second editor alongside nvim; nvim stays $EDITOR
   programs.kakoune = {
     enable = true;
+    # menu scrollbar is hardcoded in terminal_ui.cc, no option disables it; blank its glyphs
+    package = pkgs.kakoune-unwrapped.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace src/terminal_ui.cc --replace-fail 'is_mark ? "█" : "░"' 'is_mark ? " " : " "'
+      '';
+    });
     config = {
       # mirror nvim: relative numbers, 2-space indent, tabs 4 cols wide
       numberLines = { enable = true; relative = true; };
@@ -187,7 +197,7 @@
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
-    viAlias = true;
+    viAlias = false;
     vimAlias = true;
 
     opts = {
