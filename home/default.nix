@@ -26,6 +26,7 @@
     unzip
     _7zz-rar
     yt-dlp
+    duckdb
     ffmpeg
     mpv
     # LSP servers for kak-lsp; nvim's live on nvim's PATH only. rust-analyzer comes from rustup
