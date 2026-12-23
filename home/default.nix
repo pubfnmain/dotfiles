@@ -28,6 +28,11 @@
     yt-dlp
     ffmpeg
     mpv
+    # LSP servers for kak-lsp; nvim's live on nvim's PATH only. rust-analyzer comes from rustup
+    gopls
+    nixd
+    typescript-language-server
+    vscode-langservers-extracted
   ];
 
   # settings.json is a read-only store link so removed keys don't linger; in-app /config and /plugin changes won't persist
@@ -152,6 +157,12 @@
       indentWidth = 2;
       tabStop = 4;
     };
+    # wrapper puts kak-lsp on PATH; its built-in server table picks a server per filetype
+    plugins = [ pkgs.kakounePlugins.kakoune-lsp ];
+    extraConfig = ''
+      eval %sh{kak-lsp}
+      lsp-enable
+    '';
   };
   programs.go.enable = true;
   programs.git = {
