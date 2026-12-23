@@ -171,6 +171,8 @@
     extraConfig = ''
       eval %sh{kak-lsp}
       lsp-enable
+      # show the real terminal cursor so ghostty's cursor shader can animate it
+      set -add global ui_options terminal_cursor_native=true
       # tab cycles completion only while menu open, so plain tab still indents
       hook global InsertCompletionShow .* %{
         map window insert <tab> <c-n>
