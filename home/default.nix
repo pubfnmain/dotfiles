@@ -104,6 +104,7 @@
     mouse = true;
     baseIndex = 1;
     escapeTime = 0;
+    prefix = "C-Space";
     terminal = "tmux-256color";
     extraConfig = ''
       # foot text-bindings send these for Super+d / Super+Shift+d / Super+t; tmux has no Super modifier
