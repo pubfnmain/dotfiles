@@ -1,17 +1,11 @@
-{ lib, pkgs, ... }: {
-  # enables BSD ls colors, its default LSCOLORS is ANSI so it follows the ghostty theme
+{ lib, ... }: {
+  # enables BSD ls colors, its default LSCOLORS is ANSI so it follows the kitty theme
   home.sessionVariables.CLICOLOR = "1";
 
-  programs.ghostty = {
-    # pkgs.ghostty is Linux-only
-    package = pkgs.ghostty-bin;
-    settings = {
-      # nix owns the version, stop Sparkle updating the app
-      auto-update = "off";
-      font-size = 15;
-      # Option keys send Alt (M-) instead of composing special chars
-      macos-option-as-alt = true;
-    };
+  programs.kitty = {
+    font.size = 15;
+    # Option keys send Alt (M-) instead of composing special chars
+    settings.macos_option_as_alt = true;
   };
 
   # mkAfter keeps this after the shared paths, matching append order

@@ -58,40 +58,34 @@
     fi
   '';
 
-  programs.ghostty = {
+  programs.kitty = {
     enable = true;
+    # no font-feature needed, cv47=8 is baked into pkgs/iosevka-extended
+    font = { name = "Iosevka Extended"; size = lib.mkDefault 12; };
+    # shell integration would switch cursor to a bar at the prompt
+    shellIntegration.mode = "no-rc no-cursor";
     settings = {
-      window-padding-x = 20;
-      window-padding-y = 20;
-      # no font-feature needed, cv47=8 is baked into pkgs/iosevka-extended
-      font-family = "Iosevka Extended";
-      font-size = lib.mkDefault 12;
-      cursor-style = "block";
-      # shell integration would switch cursor to a bar at the prompt
-      shell-integration = "detect";
-      shell-integration-features = "no-cursor";
+      window_padding_width = 20;
+      cursor_shape = "block";
       # keep ligatures from merging across the cursor cell
-      font-shaping-break = "no-cursor";
-      focus-follows-mouse = true;
-      custom-shader = "shaders/neovide_cursor.glsl";
-      theme = "mellow";
-    };
-    # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups;
-    # lowercase name so it doesn't clash with Ghostty's bundled "Mellow"
-    themes.mellow = {
+      disable_ligatures = "cursor";
+      focus_follows_mouse = true;
+      # trail starts once cursor stayed put 3ms, kitty's suggested value
+      cursor_trail = 3;
+      # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups
       background = "#161617";
       foreground = "#c9c7cd";
-      cursor-color = "#c9c7cd";
-      cursor-text = "#27272a";
-      selection-background = "#2a2a2d";
-      selection-foreground = "cell-foreground";
-      palette = [
-        "0=#27272a" "1=#f5a191" "2=#90b99f" "3=#e6b99d" "4=#aca1cf" "5=#e29eca" "6=#ea83a5" "7=#c1c0d4"
-        "8=#353539" "9=#ffae9f" "10=#9dc6ac" "11=#f0c5a9" "12=#b9aeda" "13=#ecaad6" "14=#f591b2" "15=#cac9dd"
-      ];
+      cursor = "#c9c7cd";
+      cursor_text_color = "#27272a";
+      selection_background = "#2a2a2d";
+      # none keeps each cell's own foreground
+      selection_foreground = "none";
+      color0 = "#27272a"; color1 = "#f5a191"; color2 = "#90b99f"; color3 = "#e6b99d";
+      color4 = "#aca1cf"; color5 = "#e29eca"; color6 = "#ea83a5"; color7 = "#c1c0d4";
+      color8 = "#353539"; color9 = "#ffae9f"; color10 = "#9dc6ac"; color11 = "#f0c5a9";
+      color12 = "#b9aeda"; color13 = "#ecaad6"; color14 = "#f591b2"; color15 = "#cac9dd";
     };
   };
-  xdg.configFile."ghostty/shaders/neovide_cursor.glsl".source = ./ghostty/neovide_cursor.glsl;
   programs.chromium = {
     enable = true;
     # ungoogled-chromium can't install from the Web Store, so pin the crx; bump version, url and hash together
@@ -135,7 +129,7 @@
   programs.gh.enable = true;
   programs.zellij = {
     enable = true;
-    # zellij ignores the terminal theme for its own UI, so mirror ghostty's Mellow palette
+    # zellij ignores the terminal theme for its own UI, so mirror kitty's Mellow palette
     settings.theme = "mellow";
     themes.mellow = ''
       themes {
@@ -171,7 +165,7 @@
     extraConfig = ''
       eval %sh{kak-lsp}
       lsp-enable
-      # show the real terminal cursor so ghostty's cursor shader can animate it
+      # show the real terminal cursor so kitty's cursor trail can animate it
       set -add global ui_options terminal_cursor_native=true
       # tab cycles completion only while menu open, so plain tab still indents
       hook global InsertCompletionShow .* %{
@@ -228,7 +222,7 @@
 
     globals.mapleader = " ";
 
-    # nixvim has no mellow module, load plugin directly to match ghostty theme
+    # nixvim has no mellow module, load plugin directly to match kitty theme
     extraPlugins = [
       pkgs.vimPlugins.mellow-nvim
       # local file tree, see home/nvim/filetree

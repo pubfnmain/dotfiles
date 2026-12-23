@@ -1,4 +1,4 @@
-# home-manager config for pc-1 only; ghostty itself comes from home/default.nix
+# home-manager config for pc-1 only; kitty itself comes from home/default.nix
 { config, pkgs, ergo, prismlauncher, rex, ... }: {
   imports = [ rex.homeManagerModules.default ];
 
@@ -40,8 +40,8 @@
     ergo.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
-  # niri draws no titlebars, drop ghostty's client-side ones; mac-1 keeps native decorations
-  programs.ghostty.settings.window-decoration = "none";
+  # niri draws no titlebars, drop kitty's client-side ones; mac-1 keeps native decorations
+  programs.kitty.settings.hide_window_decorations = true;
   # default emacs is Lucid/X11 via xwayland-satellite; pgtk talks Wayland natively
   programs.emacs.package = pkgs.emacs-pgtk;
 
