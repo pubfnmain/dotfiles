@@ -1,10 +1,18 @@
-{ lib, ... }: {
-  # enables BSD ls colors, its default LSCOLORS is ANSI so it follows the alacritty theme
+{ lib, pkgs, ... }: {
+  # enables BSD ls colors, its default LSCOLORS is ANSI so it follows the ghostty theme
   home.sessionVariables.CLICOLOR = "1";
 
-  programs.alacritty.settings.font.size = 15;
-  # Option keys send Alt (M-) instead of composing special chars
-  programs.alacritty.settings.window.option_as_alt = "Both";
+  programs.ghostty = {
+    # pkgs.ghostty is Linux-only
+    package = pkgs.ghostty-bin;
+    settings = {
+      # nix owns the version, stop Sparkle updating the app
+      auto-update = "off";
+      font-size = 15;
+      # Option keys send Alt (M-) instead of composing special chars
+      macos-option-as-alt = true;
+    };
+  };
 
   # mkAfter keeps this after the shared paths, matching append order
   # nixpkgs chromium is Linux-only, the app comes from the ungoogled-chromium brew cask

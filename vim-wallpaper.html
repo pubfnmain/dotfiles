@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vim</title>
+<style>
+  /* Local Iosevka Extended files, so the render never falls back to another face */
+  @font-face { font-family: "Iosevka Ex"; font-weight: 100; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Thin-Extended.ttf"); }
+  @font-face { font-family: "Iosevka Ex"; font-weight: 200; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Extralight-Extended.ttf"); }
+  @font-face { font-family: "Iosevka Ex"; font-weight: 300; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Light-Extended.ttf"); }
+  @font-face { font-family: "Iosevka Ex"; font-weight: 400; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Extended.ttf"); }
+  @font-face { font-family: "Iosevka Ex"; font-weight: 500; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Medium-Extended.ttf"); }
+  @font-face { font-family: "Iosevka Ex"; font-weight: 600; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Semibold-Extended.ttf"); }
+  @font-face { font-family: "Iosevka Ex"; font-weight: 400; font-style: italic; src: url("file:///nix/store/dx2crm89g3y7x700ldkimg8nv8p3myn8-iosevka-extended/share/fonts/truetype/Iosevka-Extended-Italic.ttf"); }
+
+  :root {
+    --ground: #12292c;   /* petrol */
+    --ink:    #dbe4de;   /* pale sage */
+    --dim:    #7f9a95;
+    --faint:  #2b4447;
+    --verb:   #f0b46a;   /* operators */
+    --mod:    #c7a2d9;   /* i / a / counts */
+    --noun:   #8ec6e6;   /* motions + text objects */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 3840px; height: 2160px; overflow: hidden;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Iosevka Ex", "Iosevka Extended", monospace;
+    font-weight: 300;
+    font-size: 29px;
+    line-height: 1.5;
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "liga" 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .frame {
+    position: absolute; inset: 0;
+    padding: 190px 200px 0 220px;
+    display: grid;
+    grid-template-columns: 720px 1fr;
+    column-gap: 170px;
+  }
+
+  /* ---------- hero: the grammar ---------- */
+  .grammar { display: flex; flex-direction: column; }
+
+  .word {
+    display: grid;
+    grid-template-columns: 280px auto;
+    align-items: baseline;
+  }
+  .word b {
+    font-weight: 100;
+    font-size: 360px;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .word span {
+    font-weight: 400;
+    font-size: 46px;
+  }
+  .word span em {
+    display: block;
+    font-style: normal;
+    font-weight: 300;
+    font-size: 30px;
+    color: var(--dim);
+  }
+
+  .v { color: var(--verb); }
+  .m { color: var(--mod); }
+  .n { color: var(--noun); }
+
+  .thesis {
+    margin-top: 64px;
+    font-size: 34px;
+    line-height: 1.55;
+    font-weight: 300;
+    max-width: 30ch;
+  }
+
+  .examples {
+    margin-top: 56px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 7ch auto;
+    row-gap: 6px;
+    font-size: 32px;
+  }
+  .examples kbd { font: inherit; font-weight: 600; }
+  .examples span { color: var(--dim); }
+
+  /* ---------- reference ---------- */
+  .ref {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    align-content: start;
+    padding-top: 22px;
+  }
+
+  section + section { margin-top: 58px; }
+
+  h2 {
+    font-weight: 500;
+    font-size: 29px;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  h2 small {
+    font-size: inherit;
+    font-weight: 300;
+    color: var(--dim);
+    margin-left: 0.6ch;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: var(--k, 8ch) max-content;
+    column-gap: 1.2ch;
+  }
+  dt { font-weight: 600; white-space: nowrap; }
+  dd { color: var(--dim); white-space: nowrap; }
+  dt i { font-style: normal; color: var(--dim); font-weight: 300; }
+
+  /* ---------- statusline ---------- */
+  .status {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 92px;
+    padding: 0 200px 0 220px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 2px solid var(--faint);
+    font-size: 28px;
+    color: var(--dim);
+  }
+  .status strong { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="grammar">
+    <div class="word"><b class="v">c</b><span class="v">change<em>verb</em></span></div>
+    <div class="word"><b class="m">i</b><span class="m">inside<em>modifier</em></span></div>
+    <div class="word"><b class="n">w</b><span class="n">word<em>noun</em></span></div>
+
+    <p class="thesis">Every edit is a sentence. Learn the parts and the combinations come free.</p>
+
+    <ul class="examples">
+      <li style="display:contents"><kbd><span class="v" style="color:var(--verb)">d</span><span class="m" style="color:var(--mod)">a</span><span class="n" style="color:var(--noun)">p</span></kbd><span>delete a paragraph</span></li>
+      <li style="display:contents"><kbd><span style="color:var(--verb)">y</span><span style="color:var(--mod)">i</span><span style="color:var(--noun)">"</span></kbd><span>yank inside quotes</span></li>
+      <li style="display:contents"><kbd><span style="color:var(--verb)">c</span><span style="color:var(--noun)">t;</span></kbd><span>change until the next ;</span></li>
+      <li style="display:contents"><kbd><span style="color:var(--verb)">d</span><span style="color:var(--mod)">3</span><span style="color:var(--noun)">w</span></kbd><span>delete three words</span></li>
+      <li style="display:contents"><kbd><span style="color:var(--verb)">gU</span><span style="color:var(--mod)">i</span><span style="color:var(--noun)">w</span></kbd><span>uppercase the word</span></li>
+      <li style="display:contents"><kbd><span style="color:var(--verb)">&gt;</span><span style="color:var(--mod)">i</span><span style="color:var(--noun)">{</span></kbd><span>indent the block</span></li>
+    </ul>
+  </div>
+
+  <div class="ref">
+
+    <!-- column 1: verbs + modifiers -->
+    <div>
+      <section>
+        <h2>Verbs <small>wait for a noun</small></h2>
+        <dl>
+          <dt class="v">d</dt><dd>delete</dd>
+          <dt class="v">c</dt><dd>change</dd>
+          <dt class="v">y</dt><dd>yank (copy)</dd>
+          <dt class="v">&gt; &lt;</dt><dd>indent, dedent</dd>
+          <dt class="v">=</dt><dd>auto-indent</dd>
+          <dt class="v">gu gU</dt><dd>lower, upper case</dd>
+          <dt class="v">g~</dt><dd>toggle case</dd>
+          <dt class="v">gq</dt><dd>wrap to textwidth</dd>
+          <dt class="v">!</dt><dd>filter through shell</dd>
+          <dt class="v">zf</dt><dd>create fold</dd>
+          <dt class="v">dd <i>cc yy</i></dt><dd>verb twice: line</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Modifiers</h2>
+        <dl>
+          <dt class="m">i</dt><dd>inside the object</dd>
+          <dt class="m">a</dt><dd>around, with space</dd>
+          <dt class="m">3</dt><dd>count, before either</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Objects <small>after i or a</small></h2>
+        <dl>
+          <dt class="n">w W</dt><dd>word, WORD</dd>
+          <dt class="n">s p</dt><dd>sentence, paragraph</dd>
+          <dt class="n">" ' `</dt><dd>quoted string</dd>
+          <dt class="n">( b</dt><dd>parentheses</dd>
+          <dt class="n">{ B</dt><dd>braces</dd>
+          <dt class="n">[ &lt;</dt><dd>brackets, angles</dd>
+          <dt class="n">t</dt><dd>xml / html tag</dd>
+        </dl>
+      </section>
+    </div>
+
+    <!-- column 2: motions -->
+    <div>
+      <section>
+        <h2>Motions <small>nouns that move</small></h2>
+        <dl>
+          <dt class="n">h j k l</dt><dd>left down up right</dd>
+          <dt class="n">w b e</dt><dd>word start, back, end</dd>
+          <dt class="n">W B E</dt><dd>same, by WORD</dd>
+          <dt class="n">0 ^ $</dt><dd>line start, text, end</dd>
+          <dt class="n">gg G</dt><dd>first, last line</dd>
+          <dt class="n">42G</dt><dd>line 42</dd>
+          <dt class="n">{ }</dt><dd>paragraph back, fwd</dd>
+          <dt class="n">( )</dt><dd>sentence back, fwd</dd>
+          <dt class="n">%</dt><dd>matching bracket</dd>
+          <dt class="n">f<i>x</i> F<i>x</i></dt><dd>onto x, fwd / back</dd>
+          <dt class="n">t<i>x</i> T<i>x</i></dt><dd>until x, fwd / back</dd>
+          <dt class="n">; ,</dt><dd>repeat f/t, reverse</dd>
+          <dt class="n">H M L</dt><dd>screen top, mid, low</dd>
+          <dt class="n">* #</dt><dd>word under cursor</dd>
+          <dt class="n">n N</dt><dd>next, prev match</dd>
+          <dt class="n">`<i>a</i></dt><dd>to mark a</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Scrolling</h2>
+        <dl>
+          <dt>&lt;C-d&gt;</dt><dd>half page down</dd>
+          <dt>&lt;C-u&gt;</dt><dd>half page up</dd>
+          <dt>zz zt zb</dt><dd>cursor to mid, top, low</dd>
+          <dt>&lt;C-o&gt;</dt><dd>older jump</dd>
+          <dt>&lt;C-i&gt;</dt><dd>newer jump</dd>
+        </dl>
+      </section>
+    </div>
+
+    <!-- column 3: insert, edit, visual -->
+    <div style="--k:6ch">
+      <section>
+        <h2>Into insert</h2>
+        <dl>
+          <dt>i a</dt><dd>before, after cursor</dd>
+          <dt>I A</dt><dd>line start, line end</dd>
+          <dt>o O</dt><dd>new line below, above</dd>
+          <dt>s S</dt><dd>replace char, line</dd>
+          <dt>C</dt><dd>change to line end</dd>
+          <dt>gi</dt><dd>where you last typed</dd>
+          <dt>&lt;Esc&gt;</dt><dd>back to normal</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Small edits</h2>
+        <dl>
+          <dt>x</dt><dd>delete char</dd>
+          <dt>r<i>x</i></dt><dd>replace char with x</dd>
+          <dt>R</dt><dd>overwrite mode</dd>
+          <dt>J</dt><dd>join lines</dd>
+          <dt>~</dt><dd>toggle case of char</dd>
+          <dt>p P</dt><dd>paste after, before</dd>
+          <dt>u</dt><dd>undo</dd>
+          <dt>&lt;C-r&gt;</dt><dd>redo</dd>
+          <dt>.</dt><dd>repeat last change</dd>
+          <dt>&lt;C-a&gt;</dt><dd>increment number</dd>
+          <dt>&lt;C-x&gt;</dt><dd>decrement number</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Visual <small>select, then verb</small></h2>
+        <dl>
+          <dt>v</dt><dd>by character</dd>
+          <dt>V</dt><dd>by line</dd>
+          <dt>&lt;C-v&gt;</dt><dd>by block</dd>
+          <dt>o</dt><dd>jump to other end</dd>
+          <dt>gv</dt><dd>reselect last</dd>
+        </dl>
+      </section>
+    </div>
+
+    <!-- column 4: search, registers, windows, files -->
+    <div style="--k:10ch">
+      <section>
+        <h2>Search, replace</h2>
+        <dl>
+          <dt>/<i>pat</i> ?<i>pat</i></dt><dd>forward, backward</dd>
+          <dt>:%s/a/b/g</dt><dd>replace in file</dd>
+          <dt>:s/a/b/gc</dt><dd>line, confirm each</dd>
+          <dt>&amp;</dt><dd>repeat last :s</dd>
+          <dt>:noh</dt><dd>clear highlight</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Registers, macros</h2>
+        <dl>
+          <dt>"<i>a</i>y</dt><dd>yank into a</dd>
+          <dt>"+p</dt><dd>paste clipboard</dd>
+          <dt>q<i>a</i> q</dt><dd>record into a, stop</dd>
+          <dt>@<i>a</i> @@</dt><dd>play a, play again</dd>
+          <dt>m<i>a</i></dt><dd>set mark a</dd>
+          <dt>:reg</dt><dd>list registers</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Windows, buffers</h2>
+        <dl>
+          <dt>&lt;C-w&gt;s v</dt><dd>split, vsplit</dd>
+          <dt>&lt;C-w&gt;hjkl</dt><dd>move between</dd>
+          <dt>&lt;C-w&gt;=</dt><dd>equal sizes</dd>
+          <dt>&lt;C-w&gt;q</dt><dd>close window</dd>
+          <dt>:ls</dt><dd>list buffers</dd>
+          <dt>:bn :bp</dt><dd>next, prev buffer</dd>
+          <dt>gt gT</dt><dd>next, prev tab</dd>
+        </dl>
+      </section>
+      <section>
+        <h2>Files</h2>
+        <dl>
+          <dt>:e <i>file</i></dt><dd>open</dd>
+          <dt>:w</dt><dd>write</dd>
+          <dt>:q :q!</dt><dd>quit, force quit</dd>
+          <dt>ZZ</dt><dd>save and quit</dd>
+          <dt>:e!</dt><dd>revert to saved</dd>
+        </dl>
+      </section>
+    </div>
+
+  </div>
+</div>
+
+<div class="status">
+  <span><strong>-- NORMAL --</strong></span>
+  <span>:help <i style="font-style:normal;color:var(--ink)">{topic}</i> knows the rest</span>
+</div>
+</body>
+</html>
