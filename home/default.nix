@@ -68,17 +68,17 @@
         size = lib.mkDefault 12;
       };
       cursor.style.shape = "Block";
-      # Mellow palette, copied from Ghostty's bundled theme
+      # Mellow palette, from mellow.nvim's colors.lua and Cursor/Visual groups
       colors = {
         primary = { background = "#161617"; foreground = "#c9c7cd"; };
-        cursor = { text = "#161617"; cursor = "#cac9dd"; };
-        selection = { text = "#c1c0d4"; background = "#2a2a2d"; };
+        cursor = { text = "#27272a"; cursor = "#c9c7cd"; };
+        selection = { text = "CellForeground"; background = "#2a2a2d"; };
         normal = {
           black = "#27272a"; red = "#f5a191"; green = "#90b99f"; yellow = "#e6b99d";
           blue = "#aca1cf"; magenta = "#e29eca"; cyan = "#ea83a5"; white = "#c1c0d4";
         };
         bright = {
-          black = "#424246"; red = "#ffae9f"; green = "#9dc6ac"; yellow = "#f0c5a9";
+          black = "#353539"; red = "#ffae9f"; green = "#9dc6ac"; yellow = "#f0c5a9";
           blue = "#b9aeda"; magenta = "#ecaad6"; cyan = "#f591b2"; white = "#cac9dd";
         };
       };
@@ -156,6 +156,7 @@
       numberLines = { enable = true; relative = true; };
       indentWidth = 2;
       tabStop = 4;
+      colorScheme = "mellow";
     };
     # wrapper puts kak-lsp on PATH; its built-in server table picks a server per filetype
     plugins = [ pkgs.kakounePlugins.kakoune-lsp ];
@@ -173,6 +174,8 @@
       }
     '';
   };
+  # kakoune picks up user colorschemes from ~/.config/kak/colors
+  xdg.configFile."kak/colors/mellow.kak".source = ./kakoune/mellow.kak;
   programs.go.enable = true;
   programs.git = {
     enable = true;
