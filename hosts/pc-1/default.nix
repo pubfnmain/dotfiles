@@ -1,5 +1,6 @@
 {
   config,
+  options,
   pkgs,
   username,
   ...
@@ -52,6 +53,8 @@
 
   # stub ld.so for generic linux binaries, e.g. pnpm self-downloading the version a project pins
   programs.nix-ld.enable = true;
+  # keep the default libs and add libcuda, so pip CUDA wheels (torch) find the driver
+  programs.nix-ld.libraries = options.programs.nix-ld.libraries.default ++ [ config.hardware.nvidia.package ];
 
   # TUI login on tty1; lists the niri session that programs.niri registers
   services.displayManager.ly.enable = true;
@@ -84,6 +87,12 @@
   environment.systemPackages = [
     pkgs.xwayland-satellite
     pkgs.mangohud
+    # fermion-research is a closed PyPI wheel, not in nixpkgs; uv fetches it into its cache on first run.
+    # uv-managed python is a generic linux binary, so it runs on nix-ld and sees the libs above.
+    # bump the pin by hand: `fermion serve neutrino-2` for the OpenAI API on :8000
+    (pkgs.writeShellScriptBin "fermion" ''
+      exec ${pkgs.uv}/bin/uv tool run --managed-python --python 3.13 --from fermion-research==0.3.28 fermion "$@"
+    '')
   ];
 
   # Google as default search; recommended (not managed) so it stays changeable in settings
