@@ -21,6 +21,7 @@
     postgresql
     python3
     uv
+    python3Packages.pip
     (lib.hiPrio (callPackage ../pkgs/scalar-cli { }))
     rustup
     typst
