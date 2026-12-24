@@ -54,7 +54,15 @@
   # stub ld.so for generic linux binaries, e.g. pnpm self-downloading the version a project pins
   programs.nix-ld.enable = true;
   # keep the default libs and add libcuda, so pip CUDA wheels (torch) find the driver
-  programs.nix-ld.libraries = options.programs.nix-ld.libraries.default ++ [ config.hardware.nvidia.package ];
+  # GUI libs: prebuilt tern dlopens wayland/xcb and needs vulkan or GL to render
+  programs.nix-ld.libraries = options.programs.nix-ld.libraries.default ++ [
+    config.hardware.nvidia.package
+    pkgs.wayland
+    pkgs.libxkbcommon
+    pkgs.xorg.libxcb
+    pkgs.vulkan-loader
+    pkgs.libGL
+  ];
 
   # TUI login on tty1; lists the niri session that programs.niri registers
   services.displayManager.ly.enable = true;
