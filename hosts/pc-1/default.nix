@@ -87,12 +87,6 @@
   environment.systemPackages = [
     pkgs.xwayland-satellite
     pkgs.mangohud
-    # fermion-research is a closed PyPI wheel, not in nixpkgs; uv fetches it into its cache on first run.
-    # uv-managed python is a generic linux binary, so it runs on nix-ld and sees the libs above.
-    # bump the pin by hand: `fermion serve neutrino-2` for the OpenAI API on :8000
-    (pkgs.writeShellScriptBin "fermion" ''
-      exec ${pkgs.uv}/bin/uv tool run --managed-python --python 3.13 --from fermion-research==0.3.28 fermion "$@"
-    '')
   ];
 
   # Google as default search; recommended (not managed) so it stays changeable in settings
