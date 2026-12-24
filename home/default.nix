@@ -20,6 +20,7 @@
     pnpm
     postgresql
     python3
+    uv
     (lib.hiPrio (callPackage ../pkgs/scalar-cli { }))
     rustup
     typst
