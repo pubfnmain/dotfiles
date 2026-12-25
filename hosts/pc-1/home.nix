@@ -34,8 +34,6 @@
     (pkgs.callPackage ../../pkgs/claude-desktop { browser = config.programs.chromium.finalPackage; })
     # wallpaper, spawned from niri/config.kdl
     pkgs.swaybg
-    # oh-my-pi coding agent, pc-1 only
-    (pkgs.callPackage ../../pkgs/omp { })
     # client for the prominence server in minecraft/default.nix
     # status bar, spawned by name from niri/config.kdl
     prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
