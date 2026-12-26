@@ -26,10 +26,6 @@
     pkgs.openssl
     # image viewer; macOS has Preview
     pkgs.imv
-    # android IDE, pc-1 only
-    pkgs.android-studio
-    # database IDE, pc-1 only
-    pkgs.jetbrains.datagrip
     # wallpaper, spawned from niri/config.kdl
     pkgs.swaybg
     # client for the prominence server in minecraft/default.nix
