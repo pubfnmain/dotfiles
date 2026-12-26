@@ -75,6 +75,15 @@
           hash = "sha256-HJlRefdYYxBMim44nhBQVoqCwNLAfWrPa2JwPSSUMMk=";
         };
       }
+      {
+        id = "ddkjiahejlhfcafbddmgiahcphecmpfh"; # ublock origin lite
+        version = "2026.1223.54";
+        crxPath = pkgs.fetchurl {
+          name = "ublock-origin-lite-2026.1223.54.crx";
+          url = "https://clients2.googleusercontent.com/crx/blobs/AVFY1MNzBUmg12i5Dc0gHXaeUabUHCacFyljmvfEbWWgdQHpDfpCi-F8f0Kk_TFScgtWAe-C0NANkTg9gGyzQB40yUwK8DMmPfF-ge6iBM18pTIVNteeGnLyZ-QGk_os3mNmAMZSmuVv7mays9pu8zS_1RO-BvVqX2kRRw/DDKJIAHEJLHFCAFBDDMGIAHCPHECMPFH_2026_1223_54_0.crx";
+          hash = "sha256-8/nnN9nbf54QOsAQ069g4qv7LZ6OwEkXcH1JzDT7w8w=";
+        };
+      }
     ];
   };
 
