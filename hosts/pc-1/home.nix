@@ -1,5 +1,5 @@
 # home-manager config for pc-1 only
-{ pkgs, ergo, prismlauncher, rex, ... }: {
+{ config, pkgs, ergo, prismlauncher, rex, ... }: {
   imports = [ rex.homeManagerModules.default ];
 
   # personal Rex server as user unit `rex`, also enables programs.rex (terminfo, ssh guard);
@@ -72,6 +72,8 @@
   };
   # pc-1 only; no extensions, chromium is the main browser
   programs.firefox.enable = true;
+  # no legacy ~/.mozilla profile existed, so take the XDG default and silence the stateVersion warning
+  programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
   # # default emacs is Lucid/X11 via xwayland-satellite; pgtk talks Wayland natively
   # programs.emacs.package = pkgs.emacs-pgtk;
 
