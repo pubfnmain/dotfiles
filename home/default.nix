@@ -217,7 +217,7 @@
       # literal tabs (Go, Makefiles) display 4 cols wide; indenting still uses shiftwidth
       tabstop = 4;
       swapfile = false;
-      # no statusline, tabline and cmdline cover what it showed
+      # no statusline, cmdline ruler covers what it showed
       laststatus = 0;
       # vertical splits (incl. rest.nvim results) open on the right
       splitright = true;
@@ -230,8 +230,6 @@
     # nixvim has no mellow module, load plugin directly to match foot theme
     extraPlugins = [
       pkgs.vimPlugins.mellow-nvim
-      # local file tree, see home/nvim/filetree
-      (pkgs.vimUtils.buildVimPlugin { name = "filetree"; src = ./nvim/filetree; })
     ];
     colorscheme = "mellow";
     plugins.treesitter = {
@@ -269,7 +267,6 @@
       # normal mode only, so operator-pending cgn/dgn still work
       { mode = "n"; key = "gn"; action = "<cmd>bnext<CR>"; options.desc = "Next buffer"; }
       { mode = "n"; key = "gp"; action = "<cmd>bprevious<CR>"; options.desc = "Previous buffer"; }
-      { mode = "n"; key = "<leader>e"; action = "<cmd>FileTree<CR>"; options.desc = "Toggle file tree"; }
       { mode = "n"; key = "<leader>bd"; action = "<cmd>bdelete<CR>"; options.desc = "Delete buffer"; }
       { mode = [ "n" "x" ]; key = "<leader>ca"; action.__raw = "vim.lsp.buf.code_action"; options.desc = "LSP code action"; }
       { mode = "n"; key = "yr"; action.__raw = "function() local r = vim.fn.expand('%') .. ':' .. vim.fn.line('.'); vim.fn.setreg('+', r); print(r) end"; options.desc = "Yank file:line ref"; }
@@ -470,76 +467,8 @@
       };
     };
 
-    # tab row in tabline, buffer list in winbar; replaces mini.tabline
     # no '' in Lua below: it would end the Nix string
     extraConfigLua = ''
-      require("filetree").setup()
-
-      -- buffer list lives in each window's winbar, below the tab row
-      function _G.BufWinbar()
-        local parts = {}
-        -- winbar is drawn for every window; %! sets statusline_winid to the one being drawn
-        local cur = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
-        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-          if vim.bo[buf].buflisted then
-            local name = vim.api.nvim_buf_get_name(buf)
-            -- relative to cwd, falls back to ~/... for files outside it; fnamemodify("") would yield cwd
-            name = name == "" and "[No Name]" or vim.fn.fnamemodify(name, ":~:.")
-            if vim.bo[buf].modified then name = name .. " +" end
-            local hl = buf == cur and "%#TabLineSel#" or "%#TabLine#"
-            -- %N@fn@ makes label clickable, passes buf as minwid; %% escapes % in names
-            table.insert(parts, hl .. "%" .. buf .. "@v:lua.BufWinbarClick@ " .. name:gsub("%%", "%%%%") .. " %T")
-          end
-        end
-        return table.concat(parts) .. "%#TabLineFill#"
-      end
-
-      function _G.BufWinbarClick(buf)
-        -- open in the clicked window, not whichever one has focus
-        local win = vim.fn.getmousepos().winid
-        vim.api.nvim_set_current_win(win)
-        vim.api.nvim_win_set_buf(win, buf)
-      end
-
-      -- file windows only (keeps filetree, neogit, REPL and floats free of the buffer list),
-      -- and only once 2+ buffers are listed; an empty local winbar hides the row
-      local function sync_winbars()
-        local listed = #vim.tbl_filter(function(b) return vim.bo[b].buflisted end, vim.api.nvim_list_bufs())
-        for _, win in ipairs(vim.api.nvim_list_wins()) do
-          if vim.api.nvim_win_get_config(win).relative == "" then
-            local file = vim.bo[vim.api.nvim_win_get_buf(win)].buftype == ""
-            local value = (file and listed >= 2) and "%!v:lua.BufWinbar()" or ""
-            vim.api.nvim_set_option_value("winbar", value, { scope = "local", win = win })
-          end
-        end
-      end
-      vim.api.nvim_create_autocmd("BufWinEnter", { callback = sync_winbars })
-      -- BufDelete fires while the buffer is still listed, so recount after it; redraw because
-      -- only the focused window's winbar refreshes on its own
-      vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufModifiedSet", "BufFilePost" }, {
-        callback = function() vim.schedule(function() sync_winbars(); vim.cmd("redrawstatus!") end) end,
-      })
-
-      -- tab pages, labelled by their focused window's file
-      function _G.TabTabline()
-        local parts = {}
-        local cur = vim.api.nvim_get_current_tabpage()
-        for i, tab in ipairs(vim.api.nvim_list_tabpages()) do
-          local name = vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(vim.api.nvim_tabpage_get_win(tab)))
-          name = name == "" and "[No Name]" or vim.fn.fnamemodify(name, ":t")
-          local hl = tab == cur and "%#TabLineSel#" or "%#TabLine#"
-          -- %NT makes label switch to tab N on click
-          table.insert(parts, hl .. "%" .. i .. "T " .. i .. ":" .. name:gsub("%%", "%%%%") .. " %T")
-        end
-        -- %= pushes cwd to the right corner
-        local cwd = vim.fn.fnamemodify(vim.fn.getcwd(), ":~"):gsub("%%", "%%%%")
-        return table.concat(parts) .. "%#TabLineFill#%=%#TabLine# " .. cwd .. " "
-      end
-
-      -- only with 2+ tab pages
-      vim.o.showtabline = 1
-      vim.o.tabline = "%!v:lua.TabTabline()"
-
       -- no statusline, so the ruler (right side of cmdline) shows buffer diagnostic counts
       function _G.DiagCounts()
         local count = vim.diagnostic.count(0)
