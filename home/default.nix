@@ -150,6 +150,9 @@
       set -g status-left ""
       set -g status-justify centre
       set -as terminal-features ",foot*:RGB"
+      # pass modified keys (C-Enter, S-Enter...) through to apps; foot speaks modifyOtherKeys
+      set -s extended-keys on
+      set -as terminal-features ",foot*:extkeys"
 
       # Mellow palette, mirrors foot's colors
       set -g status-style "bg=#161617,fg=#c9c7cd"
