@@ -74,6 +74,8 @@
       };
     };
   };
+  # pc-1 only; no extensions, chromium is the main browser
+  programs.firefox.enable = true;
   # # default emacs is Lucid/X11 via xwayland-satellite; pgtk talks Wayland natively
   # programs.emacs.package = pkgs.emacs-pgtk;
 
