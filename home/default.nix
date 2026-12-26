@@ -148,6 +148,7 @@
       set -g renumber-windows on
       set -g status-position top
       set -g status-left ""
+      set -g status-right ""
       set -g status-justify centre
       set -as terminal-features ",foot*:RGB"
       # pass modified keys (C-Enter, S-Enter...) through to apps; foot speaks modifyOtherKeys
